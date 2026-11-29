@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>継続学習の学習ダイナミクス</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2609.33620v1">継続学習の学習ダイナミクス： データ帰属、忘却、可塑性喪失に関する統一的見解</a></center></h1>
+
+<p>
+本論文（『Learning Dynamics of Continual Learning: A Unified View of Data Attribution, Forgetting, and Plasticity Loss』）の学術的・技術的な位置づけは、「これまで別個の課題として扱われてきたLLMの継続学習における3大問題（データ帰属・破局的忘却・可塑性の喪失）を、単一の『学習ダイナミクス（更新と振る舞いの相互作用）』という統一的な理論枠組みで結びつけた研究」です。
+</p>
+
+<p>
+既存の先行研究と比較した際の具体的な位置づけは、以下の3つの観点に集約されます。
+</p>
+
+<h3>1. 「分断されていた3つの研究領域」の統合</h3>
+
+<p>
+従来の機械学習・LLM研究では、継続的なアップデートに伴う課題が独立した問題として別々に研究されていました。
+</p>
+
+<p>
+<strong>データ帰属（Data Attribution）</strong><br>
+どの学習データを選ぶべきか（例：Influence Functions, LESS, DataInfなど）
+</p>
+
+<p>
+,strong>破局的忘却（Catastrophic Forgetting）</strong><br>
+学習によって既存の知識や振る舞いがどう壊れるか（例：EWC, リハーサルなど）
+</p>
+
+<p>
+<strong>可塑性の喪失（Plasticity Loss）</strong><br>
+長期的な学習の末に、新しいタスクを学ぶ能力がどう失われるか（例：上位層のリセットなど）
+本論文は、あるトークン \(u\) からの学習が別の予測 \(o\) の確信度をどう変化させるかという局所的な相互作用 \(\Delta_t(o, u)\) を軸に据えることで、これら3つを「学習ライフサイクルの異なる時間軸・フェーズにおける現象」として一貫して説明しています。
+</p>
+
+<h3>2. LLMスケールで計算可能な「構造化・ホワイトボックス化」の実現</h3>
+
+<p>
+先行する学習ダイナミクス研究（Ren & Sutherland, 2025など）は事例（サンプル）単位の粗い分析であり、かつ大規模なパラメータのヤコビアン計算が必要となるため、LLMの継続学習で何度も計測するには計算コストが高すぎるという課題がありました。
+</p>
+
+<p>
+本論文は、モデルの構造（Softmax力・共有リードアウト層・残差接続）を明示的に分解し、残差ストリームの主経路（恒等パス）のみを近似的に保持することで、逆伝播（バックプロパゲーション）を一切使わず、順伝播（フォワードパス）の計算量だけで相互作用を高速に推定できる手法を導出しました。
+</p>
+
+<h3>3. メカニズムに基づいた実践的な介入策（レシピ）の提示</h3>
+
+<p>
+単なる現象の理論的説明にとどまらず、導出した2つの相互作用チャネル（直接的な語彙空間の相互作用 CH1 と、共有リードアウトを介した広範な相互作用 CH2）の性質から、それぞれに最適な制御手法を導き出しています。
+</p>
+
+<p>
+<strong>データ選択</strong><br>
+語彙の重複が小さいクロスリンガル環境などでも、CH2 を組み合わせることで勾配ベースの既存手法（LESSやDataInf）を上回る精度と計算効率を達成しました。
+</p>
+
+<p>
+<strong>忘却の制御</strong><br>
+「強い負の力が一点に集中する衝突（Collision）」には極端な更新エネルギー（\(E_{u}\)）のマスキングが有効であり、「弱い負の相互作用が蓄積する侵食（Erosion）」には応答フォーマットの分離（例：デプロイ時とファインチューニング時でテンプレートを変える）が有効であることを示しました。
+</p>
+
+<p>
+<strong>可塑性の診断と回復</strong><br>
+共有リードアウト層の信号伝達率 \(R_{\mathcal{D}}\) の低下が将来の学習能力低下を予測することを示し、リードアウト層のリセットによって可塑性が部分的に回復することを実証しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+総じて、本論文は「デプロイ後もユーザーからのフィードバックやツール利用を通じて自己改善・継続学習し続けるエージェント型LLM」の時代を見据え、モデルの重みを安全かつ持続的に更新するための基礎理論と実用的な診断ツールを提供したマイルストーン的な位置づけにあります。
+</p>
+    </body>
+</html>
