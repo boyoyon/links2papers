@@ -156,6 +156,7 @@
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
 ・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
 ・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
+・2026/02/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない</a><br>
 ●2025年<br>
 ・2025/09/06★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
 ・2025/06/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250619_learning_model_successors.html">モデル後継関数の学習(継続学習・生涯学習のニュータイプ？)</a><br>
