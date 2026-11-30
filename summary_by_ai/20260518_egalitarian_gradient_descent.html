@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>平等主義的勾配降下法</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2510.04930v3">平等主義的勾配降下法：<br>理解を加速させるためのシンプルなアプローチ</a></center></h1>
+
+<p>
+この論文「Egalitarian Gradient Descent: A Simple Approach to Accelerated Grokking」の位置づけは、ニューラルネットワークの汎化遅延現象（Grokking）の原因を勾配のスペクトル（特異値）の偏りから理論的に解明し、それを解消するシンプルでハイパーパラメータ不要な最適化手法「EGD」を提案した研究です。
+</p>
+
+<p>
+従来の研究や関連手法と比較した本論文の具体的な立ち位置は以下の通りです。
+</p>
+
+<h3>1. 「なぜGrokking（遅延汎化）が起きるのか」に対する理論的アプローチ</h3>
+
+<p>
+<strong>従来の研究</strong><br>
+これまでGrokkingは、重みノルムと損失のトレードオフ、遅延カーネル領域からの脱却（Kernel Escape）、あるいは回路の効率性など、現象論的・経験的な観点から多く分析されてきました。
+</p>
+
+<p>
+<sgtrong>本論文の位置づけ</sgtrong><br>
+本研究は、学習中の勾配行列の特異値スペクトル（主方向ごとの学習速度の非対称性）に着目しました。条件数の悪い損失地形では、特異値が大きい方向（高速モード）ばかりが先に進み、特異値が小さい重要な方向（低速モード）の学習が停滞することがGrokking（テスト精度のプラトー）の直接的な原因であることを理論的・実験的に示しています。
+</p>
+
+<h3>2. 既存のGrokking加速手法（Grokfast）に対する優位性</h3>
+
+<p>
+Grokkingを早める代表的な先行研究として、勾配にローパスフィルタをかけて低周波成分を増幅する Grokfast（Lee et al., 2024）があります。本論文の提案手法 EGD（Egalitarian Gradient Descent：平等主義的勾配降下法） は、Grokfastの課題を解決する上位互換的な位置づけにあります。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{比較項目} & \text{Grokfast（先行研究）} & \text{EGD（本論文の提案手法）} \\
+\hline
+
+\text{アプローチ} & \text{過去の勾配履歴を用いた周波数} & \text{特異値分解（SVD）による勾配のホワイ} \\
+\text{} & \text{フィルタリング} & \text{トニング（すべての主方向の速度を1に} \\
+\text{} & \text{（経験的・ヒューリスティック）} & \text{均一化）} \\
+\hline
+
+\text{理論的保証} & \text{経験的な有効性にとどまる} & \text{スペクトル解析に基づき、プラトー期間} \\
+\text{} & \text{} & \text{が劇的に短縮される理論的保証がある} \\
+\hline
+
+\text{追加メモリ} & \text{過去の勾配を保持するバッファ} & \text{不要（現在の勾配のみで計算可能）} \\
+\text{} & \text{（またはEMA）が必要} & \text{} \\
+\hline
+
+\text{ハイパー} & \text{フィルタの減衰率や増幅率などの} & \text{不要（完全なハイパーパラメータフリー）} \\
+\text{パラメータ} & \text{調整が必要} & \text{} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 他の最適化アルゴリズム（自然勾配法・Muon）との学術的つながり</h3>
+
+<p>
+<strong>自然勾配法（NGD）との関係</strong><br>
+EGDの更新式 \(\tilde{G} = (GG^\top)^{-1/2}G\) は、経験的フィッシャー情報行列 \(F = GG^\top\) を用いた自然勾配法（\(F^{-1}G\)）をホワイトニング（\(F^{1/2}\) を乗算）したものに相当し、情報幾何学的な最適化手法の系譜に連なります。
+</p>
+
+<p>
+<strong>Muonオプティマイザとの関係</strong><br>
+近年LLMの事前学習などで注目されている Muon（Newton-Schulz反復を用いて更新行列を直交化する手法）と、幾何学的に同じ「勾配の特異値を均一化する」という操作を行っています。Muonが経験的な設計から生まれたのに対し、EGDはGrokkingのスペクトル理論から導出された点が特徴であり、さらに乱択SVD（RSVD）を用いることで計算コストの削減や低ランク構造の活用が可能であることを示しています。
+</p>
+
+<h3>4. 応用範囲の広がり（非定常環境・強化学習への貢献）</h3>
+
+<p>
+モジュラー算術やスパースパリティ問題といったベンチマークだけでなく、MNISTやCIFAR-10、Transformerモデルにおいても有効性を実証しています。特に「データの分布が途中で変化する非定常環境（強化学習などで発生）」において、AdamやRMSpropなどの既存オプティマイザにEGDを組み合わせることで適応速度が大幅に向上することを示しており、単なる「Grokking対策」を超えた汎用的な最適化プリミティブとしての価値を提示しています。
+</p>
+    </body>
+</html>

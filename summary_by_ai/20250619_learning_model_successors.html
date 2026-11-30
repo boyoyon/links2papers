@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>モデル後継関数の学習</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="">モデル後継関数の学習</a></center></h1>
+
+<p>
+この論文『Learning Model Successors』（Yingshan Chang, Yonatan Bisk / カーネギーメロン大学、2025年6月改訂）の学術的な位置づけは、「簡単な問題から難しい問題への外挿（Easy-to-Hard Generalization / 長さ・論理・アルゴリズムの外挿）」という現象を「帰納的学習（Inductive Learning）」という新しい学習パラダイムとして数理的に定式化し、既存のドメイン汎化や生涯学習などの枠組みと統合・差別化した理論的・概念的論文です。
+</p>
+
+<p>
+具体的には、以下の3つの観点からその位置づけが明確になります。
+</p>
+
+<h3>1. 研究背景と問題意識（なぜこの論文が必要とされたか）</h3>
+
+<p>
+これまで、LLMやニューラルネットワークにおける「系列長の外挿（Length Generalization）」や「ネスト構造の深さへの汎化」などの失敗は、タスクごとの個別課題として断片的に議論されてきました。
+</p>
+
+<p>
+著者らは、これらの根本原因を「データ内のパターン発見にとどまり、モデル（仮説空間）自体の変化の法則（高次の帰納的原理）を学習できていないこと」にあると指摘しています。
+</p>
+
+<h3>2. 既存パラダイムとの比較における位置づけ</h3>
+
+<p>
+本論文では、既存の機械学習の枠組みを整理し、提案する「帰納的学習（Inductive Learning）」の立ち位置を以下のように明確化しています（論文内 Table 2 / Table 3）。
+
+\[
+\begin{array}{|l|l|l|l|l|}
+\hline
+\text{学習パラダイム} & \text{最適仮説} & \text{モデルの} & \text{データの進化} & \text{未知の高難易度データへの対応} \\
+\text{} & \text{（モデル）の進化} & \text{容量増加} & \text{・複雑化} & \text{} \\
+\hline
+
+\text{分布シフト下での学習} & \text{なし（静的）} & \text{なし} & \text{あり} & \text{訓練とテストで共通の不変性} \\
+\text{(転移学習・ドメイン汎化} & \text{} & \text{} & \text{} & \text{（Invariance）が必要} \\
+\text{・ゼロショット)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{生涯学習 / 継続学習} & \text{あり} & \text{あり} & \text{あり} & \text{常に新しい難易度のデータ供給} \\
+\text{(Lifelong /} & \text{} & \text{} & \text{} & \text{が必要} \\
+\text{Continual Learning)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{見通し学習} & \text{あり} & \text{不要} & \text{あり} & \text{時間軸に沿った確率過程の予測} \\
+\text{(Prospective } & \text{} & \text{} & \text{} & \text{に特化} \\
+\text{Learning)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{帰納的学習} & \text{あり} & \text{あり} & \text{あり} & \text{高難易度データなしで、モデル} \\
+\text{（本論文の提案）} & \text{} & \text{} & \text{} & \text{自体の後継関数（Model} \\
+\text{(Inductive Learning)} & \text{} & \text{} & \text{} & \text{Successor）を生成して外挿} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 本論文の主な貢献（Contribution）</h3>
+
+<p>
+① <strong>「モデルの後継（Model Successors）」の定式化</strong><br>
+ペアノの公理を援用して難易度の進行を定義し、データからモデルを作る「ベース学習器（\(L^{\text{Base}}\)）」と、モデル列の規則性から次の難易度のモデルを生成するメタ学習器「帰納的学習器（\(L^{\text{Ind}}\)）」の2段階フレームワークを構築しました。
+</p>
+
+<p>
+② <strong>概念と用語の統一</strong><br>
+「表現可能性（Expressivity）」「学習可能性（Learnability）」「汎化可能性（Generalizability）」を厳密に区別し、さらに高難易度領域での性能低下を測る指標として「緩やかな劣化（Graceful Degradation: DGR）」を導入しました。
+</p>
+
+<p>
+③ ,strong>既存技術への橋渡し（実装へのロードマップ）</strong><br>
+全く新しい手法を一から作るのではなく、ニューラルアーキテクチャ探索（NAS）、カリキュラム学習、アダプター（LoRA等のPEFT）、記号的メタプログラム探索などの既存技術を「モデル後継の学習」に転用するための指針を提示しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+汎用的な大規模モデルが抱える「推論時の計算量増加（Inference-time scaling / CoT等）だけでは解決できない構造的な外挿の限界」に対し、「推論時にモデル自身の構造・パラメータを進化させる」という新しい研究アジェンダを提唱するポジションペーパー兼・基礎理論論文としての位置づけを持ちます。
+</p>
+    </body>
+</html>
