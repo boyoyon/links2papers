@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>方向性のある混同</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2604.21909v1">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる誘導バイアスを明らかにする</a></center></h1>
+
+<p>
+この論文「Directional Confusions Reveal Divergent Inductive Biases Through Rate-Distortion Geometry in Human and Machine Vision」の学術的・技術的な位置づけは、「人間とAIの視覚認識における『間違い方の方向性（非対称性）』を情報理論（レート・歪み理論）の枠組みで幾何学的に解析し、単なる正答率（Accuracy）や全体的なエラー量では見えない帰納的バイアス（Inductive Bias）の根本的な違いを明らかにした研究」です。
+</p>
+
+<p>
+従来の研究との比較や貢献の観点から、以下の4つのポイントで位置づけることができます。
+</p>
+
+<h3>1. 従来のAI評価指標（正答率・対称的なエラー評価）へのアンチテーゼ</h3>
+
+<p>
+これまでの画像認識モデルの評価（特に分布外汎化・OOD評価）は、主に「どれだけの頻度で間違えるか（AccuracyやTop-\(k\)エラー）」や、間違いを対称的なものとして扱う集計指標に頼ってきました。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+「誰を誰と見間違えるか（AをBと間違えるが、BをAとは間違えないという非対称性・方向性）」に着目しています。人間とAIが同じ正答率を達成していても、エラーの構造が質的に全く異なる（二重解離している）ことを実証しました。
+</p>
+
+<h3>2. 認知科学の知見と機械学習の理論的統合</h3>
+
+<p>
+本研究は、認知科学・心理学の伝統的な知見と、最新の深層学習の理論を橋渡ししています。
+</p>
+
+<p>
+<strong>人間（認知科学の知見と一致）</strong><br>
+プロトタイプ効果や特徴の顕著性（Tverskyら）に基づき、多くのクラス間で「広く・弱い（broad–weak）」非対称な混同（グラデーションのある類似性空間）を示します。
+</p>
+
+<p style="padding-left:4em;">
+人間は画像が劣化しても、クラス間の「細かな意味や形のグラデーション（類似性）」を保ったまま判断するため、特定の答えに極端に偏ることなく、多くのクラス間で少しずつ方向性のある迷いが生じます。
+</p>
+
+<p>
+<strong>AI（機械学習の知見と一致）</strong><br>
+単純性バイアス（Simplicity bias）やニューラル崩壊（Neural collapse）により、特定の支配的なクラスへ一方向に吸い込まれる「狭く・強い（sparse–strong / sink-like）」崩壊型のエラーを示します。この傾向は古いCNNだけでなく、Vision Transformer（ViT）やCLIPなどの最新アーキテクチャでも共通していることを示しました。
+</p>
+
+<p style="padding-left:4em;">
+AIの「単純性バイアス（テクスチャなど単純な特徴に頼る癖）」や「ニューラル崩壊」が原因です（例：ノイズが乗ると「シマウマ」を「バーコード」と一方向に誤認識するが、逆は全く起きない。あるいは、あらゆる犬種が「ラブラドール」という1つの支配的なクラスに吸い込まれる）。
+</p>
+
+<h3>3. レート・歪み（Rate-Distortion: RD）幾何学による定式化</h3>
+
+<p>
+非対称な混同行列を対称的な距離空間に無理やり押し込めるのではなく、システムを「ノイズのある通信路」と見なすレート・歪み（RD）理論を適用した点が手法上の核です。
+</p>
+
+<p>
+• 混同行列からRDフロンティアの幾何学的特徴（効率 \(\text{AUC}\)、傾き \(\beta \)、曲率 \(\kappa \)）を抽出するフレームワーク（著者らの先行研究 Caglar et al., 2026 を発展させたもの）を用いています。
+</p>
+
+<p>
+• シミュレーションにより、全体的な非対称性の大きさ（スカラー値）が同じであっても、それが「広く弱い」構造か「吸い込み（シンク）型」構造かによって、RD効率（汎化性能のトレードオフ）が真逆の方向にシフトするメカニズムを証明しました。
+</p>
+
+<h3>4. ロバスト性向上（人間らしいAIの学習）への実践的示唆</h3>
+
+<p>
+ノイズ耐性などを高める従来の「ロバスト学習（Robustness training）」は、全体的な非対称性の総量を人間の水準に近づけることはできても、人間特有の「広く弱い」エラー構造までは再現できていないという限界を指摘しました。
+</p>
+
+<p>
+<strong>今後の方向性</strong><br>
+人間と整合した（Human-aligned）ロバストなAIを作るためには、単にエラー率を下げるだけでなく、特定のクラスへの一方向な崩壊（シンク）にペナルティを与え、エラーを広く弱く分散させるような正則化（学習シグナル）を導入すべきだという新しい指針を提示しています。
+</p>
+    </body>
+</html>
