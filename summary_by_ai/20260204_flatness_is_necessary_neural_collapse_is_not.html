@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>平坦性は必要だが、神経崩壊は不要</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2509.17738v3">平坦性は必要だが、神経崩壊は不要：Grokkingによる一般化の再考</a></center></h1>
+
+<p>
+この論文『Flatness is Necessary, Neural Collapse is Not: Rethinking Generalization via Grokking』（arXiv:2509.17738v3）の位置づけは、深層学習における汎化（Generalization）の幾何学的なメカニズムについて、「従来の定説（Neural Collapseの重要性）に疑問を呈し、損失地形の『相対的平坦性（Relative Flatness）』こそが汎化の本質的・必要条件であることを、Grokking（遅延汎化）を用いて因果的に切り分けた研究」です。
+</p>
+
+<p>
+学術的な文脈や先行研究との比較において、以下の4つのポイントにその位置づけが整理できます。
+</p>
+
+<h3>1. 汎化をめぐる「2つの有力仮説」の因果関係の解明</h3>
+
+<p>
+深層学習がなぜ過学習（暗記）を超えて汎化するのかについては、これまで主に2つの幾何学的特徴が注目されてきました。
+</p>
+
+<p>
+<strong>Neural Collapse（NC：ニューラル崩壊）</strong><br>
+学習終盤に同一クラスの特徴量が一点に収束し、クラス間が正単体（シンプレックス）状に綺麗に分離する現象。これまで「汎化の証や原動力」とみなされることが多くありました。
+</p>
+
+<p>
+<strong>Loss Landscape Flatness（損失地形の平坦性）</strong><br>
+パラメータの微小な変化に対して損失が急変しない（平坦な最小解にある）ほど汎化性能が高いという理論。
+</p>
+
+<p>
+<strong>本研究の立ち位置</strong><br>
+従来の研究では、これら2つが「学習の終盤に同時に現れる（相関している）」ため、どちらが原因でどちらが副産物なのかが曖昧でした。本研究はGrokking（暗記完了から遅れて突然汎化が始まる現象）を実験的な「観察窓（プローブ）」として利用し、時間軸と正則化操作によって両者の因果関係を明確に分離しました。
+</p>
+
+<h3>2. 「Neural Collapseは汎化の必要条件ではない」という反証</h3>
+
+<p>
+これまでの多くの理論研究（特に制約なし特徴モデルを用いた研究）では、NCが汎化の最適解・前提条件であるかのように議論されてきました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+<div class="styleBullet">
+<ul><li>
+Grokkingの過程を観察すると、NCは「暗記フェーズ」の早い段階から現れ始め、汎化の開始タイミングとは一致しないことを示しました。
+
+</li><br><li>
+
+さらに、正則化によってNCを意図的に阻害（クラス間の崩壊を防止）しても、モデルは問題なく汎化することを実証しました。
+
+</li><br><li>
+
+理論的にも「古典的なNCの仮定のもとでは、NCが相対的平坦性を導く（十分条件の一つではあるが、必須ではない）」ことを証明し、なぜ両者が頻繁に共起するのかを統一的に説明しました。
+</li></ul></div>
+</p>
+
+<h3>3. 「相対的平坦性（Relative Flatness）」の重要性の確立と実用化</h3>
+
+<p>
+従来の平坦性指標（ヘッセ行列のトレースなど）は、モデルの再パラメータ化（重みのスケーリングなど）によって値が変わってしまう欠点がありました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+<div class="styleBullet">
+<ul><li>
+Petzka et al. (2021) が提唱した再パラメータ化に不変な「相対的平坦性（Relative Flatness）」と、Walter et al. (2024) による計算効率の良い閉形式の上界を採用しました。
+
+</li><br><li>
+
+逆に「平坦性を阻害する（鋭い最小解へ誘導する）正則化」を行うと、通常はGrokkingが起きない画像認識（ResNet / CIFAR-10, ViT / ImageNet-100）や自然言語処理（TinyBERT, DistilGPT2 / SST-5）のタスクでも、人工的にGrokking（遅延汎化）を引き起こせることを示しました。これにより、平坦性が汎化にとって本質的・必要条件であることを強く裏付けています。
+
+</li></ul></div>
+</p>
+
+<h3>4. Grokking研究の新たな活用法の提示</h3>
+
+<p>
+従来のGrokking研究は、主に「なぜGrokkingという奇妙な現象が起きるのか」そのもののメカニズム解明（モジュラー算術などの小規模タスクにおける重み減衰や表現学習の分析）に主眼が置かれていました。
+</p>
+
+<p>
+<strong>本研究の貢献:</strong><br>
+Grokkingを単なる興味深い現象としてではなく、「深層学習全体の汎化理論を検証するための強力な実験ツール（レンズ）」として再定義し、大規模な実データセット・アーキテクチャへの橋渡しを行いました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は、「Neural Collapseが起きれば汎化しやすいのは、それが結果的に『平坦な解』へ導く一経路に過ぎないからであり、汎化の真の鍵は（表現の代表性を前提とした）相対的平坦性にある」と結論づけており、深層学習の理論研究およびモデルの汎化診断指標の設計に新しい視点を提供する位置づけにあります。
+</p>
+    </body>
+</html>
