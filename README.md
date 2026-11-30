@@ -154,7 +154,7 @@
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
-・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう</a><br>
+・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
 ・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
 ●2025年<br>
 ・2025/09/06★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
