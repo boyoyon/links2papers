@@ -31,7 +31,7 @@
 ・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_steering_out_of_loop.html">[WSP] ループから抜け出す：ウェイトスペースプログラミングは推論能力を高めるのか？</a><br>
 　　「新しい能力の獲得ではなく、ほとんどが既存能力の解放（ループの解消）に過ぎない･･･」<br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_on_grokking_and_dynamics_of_generalization.html">Grokking と汎化ダイナミクスについて</a><br>
-　　「特徴表現（カーネル）が一切変化しない線形モデルであっても、「スペクトルモード間の学習速度の差」と「分類マージンが符号を変えるタイミング（crossing times）の集中」だけで、訓練完了から無限に長い遅延の後に、一瞬で分類精度が0から1へ跳ね上がる現象が起きることを数学的に証明しました。」<br>
+　　「特徴表現（カーネル）が一切変化しない線形モデルであっても、「スペクトルモード間の学習速度の差」と「分類マージンが符号を変えるタイミング（crossing times）の集中」だけで、訓練完了から無限に長い遅延の後に、一瞬で分類精度が0から1へ跳ね上がる現象が起きることを数学的に証明しました。」(すごいような、すごくない(無限に長い遅延の後に)ような･･･)<br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mixture_of_loop_transformer.html">Mixture-of-Loops Transformer</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_algebraic_quantization_of_grabity.html">(YOUTUBE解説でみつけた)量子重力理論をAIが解決してしまう (早くもゴミ論文認定されていた･･･)</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_learning_from_natural_images_untangles_number_sense.html">自然画像から学ぶことで数感覚が解き明かされる</a><br>
