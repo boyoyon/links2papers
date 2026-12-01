@@ -28,8 +28,10 @@
 <p>
 ★：追加・変更項目<br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
+・2026/11/27★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_axiomatic_theory_of_spatial_and_spatio_temporal_receptive_fields.html">幾何学的画像変換における関連する予測変動を伴う、空間的および時空間的受容野の公理的理論</a><br>
 ・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_steering_out_of_loop.html">[WSP] ループから抜け出す：ウェイトスペースプログラミングは推論能力を高めるのか？</a><br>
 　　「新しい能力の獲得ではなく、ほとんどが既存能力の解放（ループの解消）に過ぎない･･･」(故障モードがループに嵌っている、でも何でも解消できるならすごいのでは？)<br>
+・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_speed_driven_plasticity.html">速度駆動型塑性によるカオス的変動の調整：動的平均場理論と一般化シュレーディンガー方程式</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_on_grokking_and_dynamics_of_generalization.html">Grokking と汎化ダイナミクスについて</a><br>
 　　「特徴表現（カーネル）が一切変化しない線形モデルであっても、「スペクトルモード間の学習速度の差」と「分類マージンが符号を変えるタイミング（crossing times）の集中」だけで、訓練完了から無限に長い遅延の後に、一瞬で分類精度が0から1へ跳ね上がる現象が起きることを数学的に証明しました。」(すごいような、すごくない(無限に長い遅延の後に)ような･･･)<br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mixture_of_loop_transformer.html">Mixture-of-Loops Transformer</a><br>
