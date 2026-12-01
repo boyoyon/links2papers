@@ -30,7 +30,7 @@
 ・2026/11/27★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_on_grokking_and_dynamics_of_generalization.html">Grokking と汎化ダイナミクスについて</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mixture_of_loop_transformer.html">Mixture-of-Loops Transformer</a><br>
-・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_algebraic_quantization_of_grabity.html">(YOUTUBE解説でみつけた)量子重力理論をAIが解決してしまう</a><br>
+・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_algebraic_quantization_of_grabity.html">(YOUTUBE解説でみつけた)量子重力理論をAIが解決してしまう (早くもゴミ論文認定されていた･･･)</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_learning_from_natural_images_untangles_number_sense.html">自然画像から学ぶことで数感覚が解き明かされる</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mesh_for_every_moment.html">あらゆる瞬間にぴったりのメッシュ</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_what_is_a_theory_worth.html">LLM の学習者にとって理論の価値とは何か？ 文脈における理論の測定、誘導、および統合</a><br>
