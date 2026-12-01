@@ -27,7 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: Yamada modified Reinforcement Learning ?)</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
 ・2026/11/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
 ・2026/11/27★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_axiomatic_theory_of_spatial_and_spatio_temporal_receptive_fields.html">幾何学的画像変換における関連する予測変動を伴う、空間的および時空間的受容野の公理的理論</a><br>
