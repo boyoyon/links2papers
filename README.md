@@ -27,7 +27,9 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/11/27★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
+・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
+・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_steering_out_of_loop.html">[WSP] ループから抜け出す：ウェイトスペースプログラミングは推論能力を高めるのか？</a><br>
+　　「新しい能力の獲得ではなく、ほとんどが既存能力の解放（ループの解消）に過ぎない･･･」<br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_on_grokking_and_dynamics_of_generalization.html">Grokking と汎化ダイナミクスについて</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mixture_of_loop_transformer.html">Mixture-of-Loops Transformer</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_algebraic_quantization_of_grabity.html">(YOUTUBE解説でみつけた)量子重力理論をAIが解決してしまう (早くもゴミ論文認定されていた･･･)</a><br>
@@ -38,7 +40,7 @@
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_solve_vision_with_code.html">コードで視覚問題を解決する：コーディングエージェントはビデオモデルよりも優れた視覚推論能力を持つ</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_guidance_as_variance_matching.html">差異マッチングとしてのガイダンス</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_missing_root.html">失われた根： 大規模言語モデルにおけるイメージなき幾何学的想像力</a><br>
-・2026/11/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_marauders_map.html">忍びの地図 (異なるタスクに特化したモデルのマージ)</a><br>
+・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_marauders_map.html">忍びの地図 (異なるタスクに特化したモデルのマージ)</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_recursive_collective_intelligence.html">再帰的集合知能</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_prh_in_jacobian_space_.html">ヤコビ空間におけるプラトン的表現仮説 (内部表現の類似 → ヤコビアン空間の一致？)</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_sample_efficient_in_context_adaptation_via_sleep.html">睡眠を介したサンプル効率の良い文脈内適応</a><br>
@@ -153,15 +155,15 @@
 ・2026/09/07　<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">[RUA源流] 「Robot-Use Agents」というパラダイムそのものを名付け、定義した</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
-・2026/05/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
+・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
-・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
-・2026/04/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
-・2026/03/25★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260325_alignment_whack_a_mole.html">アラインメントのもぐら叩き (フロンティアモデルが書籍のコピーを圧縮形式で重みの中に保存していることを示している。やっぱり･･･)</a><br>
-・2026/02/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない (Grokkingをプローブとして活用)</a><br>
+・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
+・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
+・2026/03/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260325_alignment_whack_a_mole.html">アラインメントのもぐら叩き (フロンティアモデルが書籍のコピーを圧縮形式で重みの中に保存していることを示している。やっぱり･･･)</a><br>
+・2026/02/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない (Grokkingをプローブとして活用)</a><br>
 ●2025年<br>
-・2025/09/06★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
-・2025/06/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250619_learning_model_successors.html">モデル後継関数の学習(継続学習・生涯学習のニュータイプ？)</a><br>
+・2025/09/06 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
+・2025/06/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250619_learning_model_successors.html">モデル後継関数の学習(継続学習・生涯学習のニュータイプ？)</a><br>
 </p>
 <br>
 <p>
