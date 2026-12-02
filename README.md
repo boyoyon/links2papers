@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_neural_engineering_wit_wsp.html">[WSP] 重み空間プログラミングを用いたニューラルエンジニアリング (WSP を使って CatBoost と TabPFNAI のいいとこどり？)</a><br>
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_ignorance_is_shared_knowledge_is_private.html">無知は共有されるが、知識は私的なもの</a><br>
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_sampler_replay.html">サンプラーリプレイ</a><br>
