@@ -14,7 +14,7 @@
 ・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
 ・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
-・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
+・更新日：2026/12/02　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
 ・更新日：2026/12/01　<a href="https://boyoyon.github.io/links2papers/data/CVPR.html">arxiv CVPR</a><br>
 </p>
@@ -27,13 +27,17 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
-・2026/11/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_ignorance_is_shared_knowledge_is_private.html">無知は共有されるが、知識は私的なもの</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_sampler_replay.html">サンプラーリプレイ</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_platonic_reasoning.html">プラトン的推論</a><br>
+・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
+・2026/11/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
-・2026/11/27★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_axiomatic_theory_of_spatial_and_spatio_temporal_receptive_fields.html">幾何学的画像変換における関連する予測変動を伴う、空間的および時空間的受容野の公理的理論</a><br>
-・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_steering_out_of_loop.html">[WSP] ループから抜け出す：ウェイトスペースプログラミングは推論能力を高めるのか？</a><br>
+・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_axiomatic_theory_of_spatial_and_spatio_temporal_receptive_fields.html">幾何学的画像変換における関連する予測変動を伴う、空間的および時空間的受容野の公理的理論</a><br>
+・2026/11/26 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_steering_out_of_loop.html">[WSP] ループから抜け出す：ウェイトスペースプログラミングは推論能力を高めるのか？</a><br>
 　　「新しい能力の獲得ではなく、ほとんどが既存能力の解放（ループの解消）に過ぎない･･･」(故障モードがループに嵌っている、でも何でも解消できるならすごいのでは？)<br>
-・2026/11/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_speed_driven_plasticity.html">速度駆動型塑性によるカオス的変動の調整：動的平均場理論と一般化シュレーディンガー方程式</a><br>
+・2026/11/26 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261126_speed_driven_plasticity.html">速度駆動型塑性によるカオス的変動の調整：動的平均場理論と一般化シュレーディンガー方程式</a><br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_on_grokking_and_dynamics_of_generalization.html">Grokking と汎化ダイナミクスについて</a><br>
 　　「特徴表現（カーネル）が一切変化しない線形モデルであっても、「スペクトルモード間の学習速度の差」と「分類マージンが符号を変えるタイミング（crossing times）の集中」だけで、訓練完了から無限に長い遅延の後に、一瞬で分類精度が0から1へ跳ね上がる現象が起きることを数学的に証明しました。」(すごいような、すごくない(無限に長い遅延の後に)ような･･･)<br>
 ・2026/11/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261125_mixture_of_loop_transformer.html">Mixture-of-Loops Transformer</a><br>
@@ -158,14 +162,14 @@
 ・2026/09/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260927_learning_dynamics_of_continual_learning.html">継続学習の学習ダイナミクス： データ帰属、忘却、可塑性喪失に関する統一的見解</a><br>
 ・2026/09/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260914_autopoiesis_sciences.html">オートポイエーシス科学</a><br>
 ・2026/09/07　<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">[RUA源流] 「Robot-Use Agents」というパラダイムそのものを名付け、定義した</a><br>
-・2026/08/25★　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
+・2026/08/25　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
-・2026/04/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260419_quantum_like_models_of_cognition_and_decision_making.html">認知と意思決定の量子様モデル</a><br>
+・2026/04/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260419_quantum_like_models_of_cognition_and_decision_making.html">認知と意思決定の量子様モデル</a><br>
 ・2026/03/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260325_alignment_whack_a_mole.html">アラインメントのもぐら叩き (フロンティアモデルが書籍のコピーを圧縮形式で重みの中に保存していることを示している。やっぱり･･･)</a><br>
 ・2026/02/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない (Grokkingをプローブとして活用)</a><br>
 ●2025年<br>
