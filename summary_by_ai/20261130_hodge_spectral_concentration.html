@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>単体複素ニューラルネットワークにおけるホッジスペクトル集中</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.41894v1">単体複素ニューラルネットワークにおけるホッジスペクトル集中</a></center></h1>
+
+<p>
+この論文（Hodge Spectral Concentration in Simplicial Complex Neural Networks）は、グラフニューラルネットワーク（GNN）における「過剰平滑化（Over-smoothing）・過剰先鋭化（Over-sharpening）」のスペクトル理論を、高次の位相構造を扱う単体複体ニューラルネットワーク（SNN）へと拡張し、深い層における特徴量伝播の挙動を統一的に解明した理論研究として位置づけられます。
+</p>
+
+<h3>1. 研究背景と解決しようとした課題</h3>
+
+<p>
+<strong>GNN理論とのギャップ</strong><br>
+GNNでは、層を深くした際に特徴量が低周波成分に潰れる「過剰平滑化」や高周波に偏る「過剰先鋭化」について、ディリクレエネルギーや勾配流を用いた厳密な解析手法が確立されています。
+</p>
+
+<p>
+<strong>SNN解析の未成熟さ</strong><br>
+一方、エッジや三角形（面）などの高次構造を扱うSNNでは、理論解析がGNNほど成熟していません。従来のSNNにおける過剰平滑化の研究は「単一の正規化されていないホッジ・ディリクレエネルギーの減衰」のみを追っていたため、特徴量全体のスケール変化とスペクトル集中が混同され、SNN特有の勾配（gradient）・回転（curl）・調和（harmonic）の各部分空間の振る舞いを区別できていませんでした。
+</p>
+
+<h3>2. 先行研究からの主な拡張点</h3>
+
+<p>
+本研究は、GNNのエネルギー解析（Di Giovanni et al., 2023）や近年の正規化ホッジ理論（Viganò et al., 2026）を土台に、以下のブレイクスルーをもたらしています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{観点} & \text{従来のGNN理論（ランク0）} & \text{本研究のSNN理論（ランク \(k \ge 1\)）} \\
+\hline
+
+\text{評価指標} & \text{単一の正規化ディリクレ} & \text{下位・上位ホッジラプラシアンの} \\
+\text{} & \text{エネルギー（レイリー商）} & \text{レイリー商のペア \((\mathrm{RQ}_{\mathrm{down}}, \mathrm{RQ}_{\mathrm{up}})\)} \\
+\hline
+
+\text{漸近的な} & \text{二分法（Dichotomy）} & \text{三分法（Trichotomy）} \\
+\text{挙動の分類} & \text{・低周波支配（LFD / 過剰平滑化）} & \text{・調和支配（HD）：トポロジー的な} \\
+\text{} & \text{・高周波支配（HFD / 過剰先鋭化）} & \text{　「穴」の情報を保持} \\
+\text{} & \text{} & \text{・勾配支配（GD）：発散（divergence）の} \\
+\text{} & \text{} & \text{　高周波成分に集中} \\
+\text{} & \text{} & \text{・回転支配（CD）：循環（curl）の} \\
+\text{} & \text{} & \text{　高周波成分に集中} \\
+\hline
+
+\text{適用範囲} & \text{ノード信号（グラフ）に限定} & \text{ランク0でGNN理論を完全に包含しつつ、} \\
+\text{} & \text{} & \text{任意の単体ランク \(k\) に適用可能} \\
+\hline
+\end{array}
+\]
+</p>
+
+<h3>3. 理論・実践の両面における位置づけ（貢献）</h3>
+
+<p>
+<strong>学習済みモデルの「診断ツール」の提供</strong><br>
+学習後の重み行列とホッジ固有値から3つの成長率（\(\rho_H, \rho_G, \rho_C\)）を計算するだけで、実際に深い層まで推論を回さなくても「そのネットワークがどの位相的特徴（穴・発散・回転）を増幅する性質を獲得したか」を事後的に特定できます。
+</p>
+
+<p>
+<strong>有限深さおよび非線形活性化関数への拡張</strong><br>
+無限の深さ（漸近極限）だけでなく、有限の層数における理論値との誤差の上界を導出し、さらに \(\tanh \) などの奇関数（向き同変性を保つ非線形活性化関数）を含むネットワークにも条件付きで適用できることを示しました。
+</p>
+
+<p>
+<strong>伝播演算子のアーキテクチャ設計への示唆</strong><br>
+従来の「純粋なホッジラプラシアン（Pure-Laplacian）」を用いた伝播では調和成分の成長率がゼロに固定され増幅できないという構造的バイアスを指摘し、単位行列項を含む「隣接行列型（Adjacency-like）」の伝播演算子がタスクに応じた適切な位相空間の選択に不可欠であることを実験（海洋漂流ブイの軌道予測など）で実証しています。
+</p>
+    </body>
+</html>
