@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>AI透かしは有効か？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.41706v1">AI透かしは有効か？</a></center></h1>
+
+<p>
+この論文『Are AI Watermarks Valid?（AI透かしは統計的に妥当か？）』（2026年11月公開）は、「理論上の統計的保証を売りにして実用化が進む既存のAI透かし技術が、実際の運用環境では偽陽性率（FPR）を制御できていない」という深刻なギャップを実証し、高リスク領域での利用に警鐘を鳴らす批判的検証・改善提案論文として位置づけられます。
+</p>
+
+<p>
+具体的な位置づけと貢献は以下の4点に集約されます。
+</p>
+
+<h3>1. 実用化された主要透かし技術に対する「初の体系的なストレステスト」</h3>
+
+<p>
+EU AI法（EU AI Act）による義務化などを背景に、GoogleやAnthropic（SynthID）、OpenAI（textGrain）などの主要企業がAI透かしを本番環境に導入しています。従来の研究では「平均的な性能」や「特定のテストデータ上での精度」が強調されてきましたが、本研究はテキスト7種・画像3種の主要な透かし手法を対象に、実運用と同じ条件下で偽陽性率（人間が作ったものを誤ってAI製と判定する確率）を大規模に検証した点に特徴があります。
+</p>
+
+<h3>2. 既存手法が破綻する「2つの構造的欠陥」の特定</h3>
+
+<p>
+理論と実践が乖離する原因として、以下の2つの統計的問題を明確化しました。
+</p>
+
+<p>
+<strong>周辺妥当性（Marginal Validity）と条件付き妥当性（Conditional Validity）の混同</strong><br>
+多くの透かし技術は「ランダムに鍵（キー）を選んだ場合の平均（周辺妥当性）」で偽陽性率を保証しています。しかし実運用では「特定の1つの鍵」を固定して使い続けるため、特定の言語パターンや画像構造と相性が悪い「ハズレの鍵（Bad Key）」を引くと、公称1%の偽陽性率が40%以上に跳ね上がるケースがあることを示しました。
+</p>
+
+<p>
+<strong>分布シフト（Distribution Shift）による共形予測（Conformalization）の崩壊</strong><br>
+SynthIDなどで採用されている「事前に用意したデータセットで閾値を較正（キャリブレーション）する手法」は、較正データと本番データが同じ分布である（交換可能性）ことを前提としています。論文では、「一般テキストで較正してPythonコードを判定する」「数年前のデータで較正して最新データを判定する」といった日常的な変化だけでこの前提が崩れ、誤検知が激増することを実証しました。
+</p>
+
+<h3>3. 実用的な代替案「PAC妥当性（PAC-Validity）」の確立</h3>
+
+<p>
+先行研究であるAutoMark（Gloaguen et al., 2026）の概念を発展させ、「どの鍵を引いても高い確率で偽陽性率を一定以下に抑えられる」PAC妥当性フレームワークを既存手法に適用する方法（検出閾値を \(\alpha^2/4\) に厳格化することなど）を提示しました。これにより、データの分布シフトに左右されず、真陽性率（検出力）のわずかな低下のみで統計的保証を回復できることを示しています。
+</p>
+
+<h3>4. ハイステークス（重大な結果をもたらす）領域への実務的提言</h3>
+
+<p>
+論文の結論として、「学術的な不正（カンニング）の追及、法的証拠の鑑定、メディアの真偽判定など、誤検知のコストが高い領域では、現行の較正ベース（Conformalized）の透かし検出器を使うべきではない」と強く提言しています。今後の透かし技術の評価基準として、単なる平均値ではなく「鍵ごとの偽陽性率の分布」を公開すべきだという新しいベンチマーク基準を打ち出しています。
+</p>
+    </body>
+</html>
