@@ -34,6 +34,7 @@
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_sampler_replay.html">サンプラーリプレイ</a><br>
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_platonic_reasoning.html">プラトン的推論</a><br>
 ・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_hodge_spectral_concentration.html">単体複素ニューラルネットワークにおけるホッジスペクトル集中</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_identifying_direction_and_temporal_weighting_in_predictive_cognitive_maps.html">予測認知マップにおける方向と時間的重みの識別</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
 ・2026/11/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
