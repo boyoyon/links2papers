@@ -158,6 +158,7 @@
 ・2026/09/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260927_learning_dynamics_of_continual_learning.html">継続学習の学習ダイナミクス： データ帰属、忘却、可塑性喪失に関する統一的見解</a><br>
 ・2026/09/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260914_autopoiesis_sciences.html">オートポイエーシス科学</a><br>
 ・2026/09/07　<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">[RUA源流] 「Robot-Use Agents」というパラダイムそのものを名付け、定義した</a><br>
+・2026/08/25★　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
