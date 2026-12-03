@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>フリーハンド</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.02442v1">フリーハンド：エージェントハーネスに苦い教訓 が訪れる</a></center></h1>
+
+<p>
+Microsoft Research Asia（MSRA）などの研究チームによる論文「Freehand: The Bitter Lesson Comes to Agent Harnesses」は、LLMエージェントの性能を最大限に引き出すには、人間が事前に作り込んだルールや専用ツール（ハーネス）を取り払い、モデル自身に判断を委ねるべきだと主張する研究です。
+</p>
+
+<p>
+リチャード・サットンが提唱した「Bitter Lesson（苦い教訓：人間が組み込んだ知識は一時的には役立つが、最終的には計算資源を活かした汎用的な手法に追い抜かれる）」が、エージェントの制御基盤（ハーネス）にも当てはまることを実証しています。
+</p>
+
+<h3>1. 背景：従来のハーネスは「松葉杖」から「檻（おり）」へ</h3>
+
+<p>
+Codex CLI、Claude Code、Gemini CLIといった既存の主流ハーネスは、タスク開始前に人間が多くの決定を固定しています。
+</p>
+
+<p>
+<strong>行動指針（A1）</strong><br>
+「まず調査し、計画を立て、実行せよ」といった長文のプロンプトや警告。
+</p>
+
+<p>
+<strong>専用ツール群（A2）</strong><br>
+ファイル編集や検索を細かくラップした数十個の専用ツールと、固定のタイムアウト時間（例：30秒で強制終了など）。
+</p>
+
+<p>
+<strong>コンテキスト管理（A3）</strong><br>
+履歴が一定の割合（90%など）に達すると強制的に要約・圧縮するルール。
+</p>
+
+<p>
+これらは能力が低い旧世代のモデルにとってはミスを防ぐ「松葉杖（Crutch）」として機能していました。しかし、現在の最先端（フロンティア）モデルにとっては、かえって柔軟な判断や効率的なスクリプト実行を妨げる「檻（Cage）」になり、コスト増や性能低下を招いていると指摘しています。
+</p>
+
+<h3>2. 提案手法：「Freehand」の設計思想</h3>
+
+<p>
+Freehandは、「モデルにシェル（bash）と自分用のメモリ、そしてメーター（コスト等の計測器）だけを与え、あとはすべてモデルに決めさせる」という極めてシンプルな設計の汎用ハーネスです。
+</p>
+
+<p>
+① <strong>最小限のシステムプロンプト（約200語）</strong><br>
+手順やルールは一切指示せず、環境の仕組みだけを説明します。
+</p>
+
+<p>
+② <strong>単一の実行プリミティブ（bash のみ）</strong><br>
+専用ツールを廃止し、bash(command, timeout_s) だけを提供します。タイムアウト時間もモデル自身がタスクに応じて（1秒〜24時間まで）決定します。
+</p>
+
+<p>
+③ <strong>編集可能なメモリ（transcript.json）</strong><br>
+会話履歴そのものを環境内のJSONファイルとして公開します。モデル自身がbash経由で不要なログを削除したり、スクリーンショット画像を直接挿入・削除したりして、コンテキストを自己管理
+します。
+</p>
+
+<p>
+④ <strong>メーター（ステータス表示）</strong><br>
+毎ターン終了時に「現在のトークン数・累計コスト・経過時間」を1行で通知し、どう対処するかの判断はモデルに任せます。
+</p>
+
+<h3>3. 主な実験結果</h3>
+
+<p>
+GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbonの3つのフロンティアモデルを用い、5つの異なるベンチマーク（ターミナル操作、科学計算、GUI操作、業務ワークフローなど全11設定）で評価を行いました。
+</p>
+
+<p>
+<strong>精度・コスト・速度のすべてで勝利</strong><br>
+すべての設定において、各モデル公式のファーストパーティ製ハーネス（Codex、Claude Code、Gemini CLI）やサードパーティ製ハーネスを上回りました。
+</p>
+
+<p style="padding-left:3em;">
+<strong>スコア</strong>　公式ハーネス比で平均 +5.1ポイント 向上。<br>
+<strong>コスト</strong>　1タスクあたりの平均コストを 49%削減（半減）。<br>
+<strong>実行速度</strong>　同一環境での比較テストにおいて、他のハーネスはFreehandより 17〜62%長い時間 を要しました。<br>
+<strong>「松葉杖から檻へ」の実証</strong>　下位モデル（GPT-6 Sol、Claude Sonnet 5.5など）で同様の実験を行うと結果が逆転し、従来の公式ハーネスの方が高いスコアを出しました。モデルの知能が一定水準を超えると、人間が作った足場が足かせになることが統計的に裏付けられています。
+</p>
+
+<h3>4. なぜFreehandは強いのか？（挙動の変化）</h3>
+
+<p>
+ログの分析から、制約をなくすことでモデルの行動が劇的に効率化することが分かりました。
+</p>
+
+<p>
+<strong>待機とスクリプト化</strong><br>
+固定の短いタイムアウトがないため、長い計算を何度もポーリング（状態確認）してトークンを浪費する無駄がなくなり、モデル自身がタスクに最適なPythonスクリプトを一発で書いて処理するようになります。
+</p>
+
+<p>
+<strong>自律的な記憶の整理</strong><br>
+短いタスクでは履歴を一切編集せずオーバーヘッドをゼロに抑え、長時間のタスクではサブタスクの区切りごとにモデル自身が不要なログを削ってコンテキストを軽量に保ちます。
+</p>
+
+<p>
+<strong>誤った拒否反応の解消</strong><br>
+従来の長大なシステムプロンプトが引き起こしていた「無害なタスクに対する過剰な拒否」や「ユーザーへの過度な確認待ち」が解消されました。
+</p>
+    </body>
+</html>

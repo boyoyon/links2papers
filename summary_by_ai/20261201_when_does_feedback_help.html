@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>フィードバックはいつ役立つのか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.02313v1">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a></center></h1>
+
+<p>
+この論文「When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents」の結論として、コーディングエージェントにおける反復的な修正（Iterative Refinement）の有効性は問題の難易度に強く依存し、難問においては「逐次的な改善の幻想（illusion of sequential refinement）」が生じることが示されています。
+</p>
+
+<p>
+主な結論は以下の通りです。
+</p>
+
+<h3>問題の難易度によるフィードバック効果の違い</h3>
+
+<p>
+<strong>易しい問題（Easy）</strong><br>
+どの種類のフィードバックであっても、初期回答で失敗した問題をほぼ100%の精度まで修正できる。
+</p>
+
+<p>
+<strong>中程度の問題（Medium）</strong><br>
+人間が作成した正解のヒント（Ground-truth hints）が最も高い改善率（+40.4%）を示し、次いでLLMが生成したテストケースによるフィードバック（+24.1%）が有効である。
+</p>
+
+<p>
+<strong>難しい問題（Hard）</strong><br>
+正解のヒントを与えても改善はわずか（+5.3%）にとどまり、モデルはその高度な知見を実装に落とし込めない。一方、LLMが生成した短いテストケースでの失敗報告が最も効果的（+20.4%）となる。
+</p>
+
+<h3>並列サンプリング（Best-of-N）の優位性</h3>
+
+<p>
+難しい問題において、同じ推論コスト（モデル呼び出し回数）をかけた場合、フィードバックを与えて逐次的に修正するよりも、独立して複数の回答を生成する並列サンプリング（Best-of-N）の方がすべてのフィードバック手法を上回る。
+</p>
+
+<h3>「逐次的な改善の幻想（Illusion of Sequential Refinement）」</h3>
+
+<p>
+難問に対する反復修正は、知識やアルゴリズムを段階的に積み上げて「未知の解決策を発見する」プロセスとしては機能していない。
+</p>
+
+<p>
+実際には、初期生成の失敗から立ち直り、モデルが元々独立したサンプリングで到達し得る上限（フロンティア）に近づくための「条件付きリサンプリング（再抽選）」として働いているに過ぎない。
+</p>
+
+<h3>今後の展望</h3>
+
+<p>
+エージェントが単なる再試行ではなく真の発見を行うためには、複数回の試行を通じて知見を蓄積し、進捗を維持しながら根本的な戦略を修正できるようにモデルを訓練する手法の研究が求められる。
+</p>
+    </body>
+</html>
