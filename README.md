@@ -32,6 +32,8 @@
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
 ・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_generative_curation.html">生成型キュレーションにより、LLMの事前学習のためのより大規模で質の高いデータが得られる</a><br>
 ・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_freehand.html">フリーハンド：エージェントハーネスに苦い教訓 (Bitter Lesson) が訪れる</a><br>
+・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_48_laws_of_llm.html">LLM権力の48の法則：マキャベリ的エージェントアドバイスのベンチマークと軽減</a><br>
+　　『権力に翻弄されないための48の法則』(1998)をLLMように改変したものらしい･･･共感できること、できないことがあって面白い<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_neural_engineering_wit_wsp.html">[WSP] 重み空間プログラミングを用いたニューラルエンジニアリング</a><br>
 　　 WSP を使って CatBoost と TabPFN のいいとこどり？　なのかと思ったら、CatBoostより軽量で、CatBoostよりちょっと精度が低い･･･<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a><br>
