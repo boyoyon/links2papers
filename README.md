@@ -181,6 +181,7 @@
 ・2026/08/25　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
 ・2026/05/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260524_agi_requires_a_coordination_layer.html">AGIはパターンリポジトリの上に調整レイヤーを必要とする</a><br>
+　　ヤン・ルカン氏らによる「LLMは単なるパターンマッチング（System-1）であり、AGIへの袋小路だ」という批判に対する反論<br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
