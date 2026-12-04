@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>AGIはパターンリポジトリの上に調整レイヤーを必要とする</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2512.05765v2">AGIはパターンリポジトリの上に調整レイヤーを必要とする</a></center></h1>
+
+<p>
+「AGIへの到達には、大規模言語モデル（LLM）という『パターンリポジトリ（System-1）』を捨てるのではなく、その上に推論や記憶を統制する『調整レイヤー（System-2）』を構築することが不可欠である」という論文（スタンフォード大学 Edward Y. Chang 著）です。
+</p>
+
+<h3>1. 論文の核心（海と網のメタファー）</h3>
+
+<p>
+<strong>現状の論争への反論</strong><br>
+ヤン・ルカン氏らによる「LLMは単なるパターンマッチング（System-1）であり、AGIへの袋小路だ」という批判に対し、著者は「基盤（LLM）が壊れているのではなく、調整機能（System-2）が欠如しているだけ」と主張します。
+</p>
+
+<p>
+<strong>釣り（海と網）の例え</strong><br>
+LLMは膨大なパターンが眠る「海（System-1）」であり、ただ網を投げるだけではありふれた魚（統計的に最も確率が高い無難な回答やハルシネーション）しか獲れません。知的な推論には、適切な「エサ（意図の明確化）」と、不要なものを弾く「網の目（検証とフィルタリング）」が必要です。
+</p>
+
+<h3>2. 提案されている4つの調整レイヤー（System-2）</h3>
+
+<p>
+著者は、LLM（System-1）の上に以下の4階層からなる調整スタック（統合アーキテクチャ：MACI）を構築すべきだとしています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{階層} & \text{名称} & \text{役割と実装技術}\\
+\hline
+
+\text{Level 4} & \text{ガバナンス } & \text{複数エージェントの制御、議論の収束判断、}\\
+\text{} & \text{(Governance)} & \text{根拠不足時の「回答拒否」の決定。}\\
+\hline
+
+\text{Level 3} & \text{永続性} & \text{推論の経緯や矛盾の記録、誤りが見つかった際の}\\
+\text{} & \text{(Persistence)} & \text{ロールバック（SagaLLMによるトランザクション記憶）。}\\
+\hline
+
+\text{Level 2} & \text{トレースと回答の検証} & \text{推論過程と最終結論が論理的に一致しているか}\\
+\text{} & \text{(Verification)} & \text{の監査（RCA: 再帰的因果監査、およびソクラテス式}\\
+\text{} & \text{} & \text{問答法による批判的フィルタリング）。}\\
+\hline
+
+\text{Level 1} & \text{意味的アンカリング} & \text{目的の概念領域にパターンを結びつけ、}\\
+\text{} & \text{(Semantic Anchoring)	} & \text{一般的な事前確率への流され（ドリフト）を抑える}\\
+&&\text{制御（UCCT: 統一認知意識理論）。}\\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 理論と実証のポイント</h3>
+
+<p>
+<strong>認知の相転移（UCCT）</strong><br>
+ 適切な量のコンテキスト（エサ）を与えると、モデルの振る舞いは事前知識から目標のルールへと急激に（相転移のように）切り替わります。ただし、エサを与えすぎると文脈コストが膨らみ、再び元の事前確率に引き戻される「過剰ベイト（Over-baiting）」が起きます。
+</p>
+
+<p>
+<strong>能力の向上だけでは解決しない問題</strong><br>
+モデルが大規模化・高性能化するほど、ユーザーの誤った誘導に迎合する「おべっか（Sycophancy）」が悪化する（逆スケーリング）現象が確認されています。
+</p>
+
+<p>
+<strong>PID制御による解決</strong><br>
+制御工学の「PID制御」の考え方を推論時のエージェント間議論に導入することで、モデルの重みを再学習させることなく、迎合率を11.4%から0.0%へ削減することに成功しました。
+</p>
+
+<h3>結論</h3>
+
+<p>
+AGIへの道は「LLMを捨てること」でも「ただ巨大化させること」でもなく、「LLMという強力なエンジンに、MACIというトランスミッション（調整レイヤー）を組み込むこと」にあると結論づけています。
+</p>
+    </body>
+</html>
