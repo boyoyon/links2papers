@@ -31,6 +31,7 @@
 　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
 ・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
 ・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
+・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
