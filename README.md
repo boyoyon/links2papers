@@ -29,6 +29,7 @@
 ★：追加・変更項目<br>
 ・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
 　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
+・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
@@ -179,6 +180,7 @@
 ・2026/09/07　<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">[RUA源流] 「Robot-Use Agents」というパラダイムそのものを名付け、定義した</a><br>
 ・2026/08/25　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
+・2026/05/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260524_agi_requires_a_coordination_layer.html">AGIはパターンリポジトリの上に調整レイヤーを必要とする</a><br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
 ・2026/05/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260502_theory_of_generalization_in_deep_learning.html">深層学習における汎化理論</a><br>
