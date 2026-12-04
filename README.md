@@ -27,12 +27,14 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
+・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
+　　ヨシュア・ベンジオ、2026年7月に発生した事件について語る･･･<br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_generative_curation.html">生成型キュレーションにより、LLMの事前学習のためのより大規模で質の高いデータが得られる</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_freehand.html">フリーハンド：エージェントハーネスに苦い教訓 (Bitter Lesson) が訪れる</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_48_laws_of_llm.html">LLM権力の48の法則：マキャベリ的エージェントアドバイスのベンチマークと軽減</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_generative_curation.html">生成型キュレーションにより、LLMの事前学習のためのより大規模で質の高いデータが得られる</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_freehand.html">フリーハンド：エージェントハーネスに苦い教訓 (Bitter Lesson) が訪れる</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_48_laws_of_llm.html">LLM権力の48の法則：マキャベリ的エージェントアドバイスのベンチマークと軽減</a><br>
 　　『権力に翻弄されないための48の法則』(1998)をLLMように改変したものらしい･･･共感できること、できないことがあって面白い<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_neural_engineering_wit_wsp.html">[WSP] 重み空間プログラミングを用いたニューラルエンジニアリング</a><br>
 　　 WSP を使って CatBoost と TabPFN のいいとこどり？　なのかと思ったら、CatBoostより軽量で、CatBoostよりちょっと精度が低い･･･<br>
