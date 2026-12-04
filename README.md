@@ -28,7 +28,7 @@
 <p>
 ★：追加・変更項目<br>
 ・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
-　　ヨシュア・ベンジオ、2026年7月に発生した事件について語る･･･<br>
+　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
