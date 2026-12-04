@@ -76,6 +76,7 @@
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_rl_can_be_recovered_from_its_rollouts.html">強化学習は、自身の Rollout から回復できる</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_network_topology_imposes_spectral_constraints.html">ネットワークトポロジーは、集団的な非平衡応答にスペクトル制約を課す</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_cam_ai_design_a_better_nnu-net.html">AIはより優れたnnU-Netを設計できるか？(できた)</a><br>
+・2026/11/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_knowledge_compression_and_resue_in_ai.html">人工知能における知識の圧縮と再利用、そして数学における人間の貢献</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_grokking_as_a_subspace_search.html">部分空間探索としての Grokking</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_toolsmith.html">ToolSmith： マルチモーダル検索エージェントのための自動ツール生成フレームワーク</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_attention_latent_feedback.html">Attention Latent Feedback</a><br>
