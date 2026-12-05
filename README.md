@@ -14,7 +14,7 @@
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
-・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
+・更新日：2026/12/05　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/CVPR.html">arxiv CVPR</a><br>
 </p>
@@ -27,11 +27,16 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_towards_training_your_language_flow_model_from_scratch.html">言語フローモデルをゼロからトレーニングする</a><br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_not_every_token_deserves_softmax.html">すべてのトークンがソフトマックスに値するわけではない</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
 　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
@@ -76,7 +81,7 @@
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_rl_can_be_recovered_from_its_rollouts.html">強化学習は、自身の Rollout から回復できる</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_network_topology_imposes_spectral_constraints.html">ネットワークトポロジーは、集団的な非平衡応答にスペクトル制約を課す</a><br>
 ・2026/11/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261124_cam_ai_design_a_better_nnu-net.html">AIはより優れたnnU-Netを設計できるか？(できた)</a><br>
-・2026/11/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_knowledge_compression_and_resue_in_ai.html">人工知能における知識の圧縮と再利用、そして数学における人間の貢献</a><br>
+・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_knowledge_compression_and_resue_in_ai.html">人工知能における知識の圧縮と再利用、そして数学における人間の貢献</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_grokking_as_a_subspace_search.html">部分空間探索としての Grokking</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_toolsmith.html">ToolSmith： マルチモーダル検索エージェントのための自動ツール生成フレームワーク</a><br>
 ・2026/11/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261123_attention_latent_feedback.html">Attention Latent Feedback</a><br>
@@ -183,7 +188,7 @@
 ・2026/09/07　<a href="https://web.mit.edu/phillipi/www/writing/robot-use-agents.html">[RUA源流] 「Robot-Use Agents」というパラダイムそのものを名付け、定義した</a><br>
 ・2026/08/25　<a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260825_revenge_of_monosemanticity.html">単義性の逆襲 (意図せず MoE ができることもある？)</a><br>
 ・2026/07/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260731_contravariance_theory.html">収斂進化の数学的証明？</a><br>
-・2026/05/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260524_agi_requires_a_coordination_layer.html">AGIはパターンリポジトリの上に調整レイヤーを必要とする</a><br>
+・2026/05/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260524_agi_requires_a_coordination_layer.html">AGIはパターンリポジトリの上に調整レイヤーを必要とする</a><br>
 　　ヤン・ルカン氏らによる「LLMは単なるパターンマッチング（System-1）であり、AGIへの袋小路だ」という批判に対する反論<br>
 ・2026/05/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260520_world_particle.html">汎用物理シミュレータ？</a><br>
 ・2026/05/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260518_egalitarian_gradient_descent.html">平等主義的勾配降下法：Grokkingを加速させるためのシンプルなアプローチ深層学習における汎化理論</a><br>
