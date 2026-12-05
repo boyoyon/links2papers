@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>言語フローモデルをゼロからトレーニングする</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.06003v1">言語フローモデルをゼロからトレーニングする</a></center></h1>
+
+<p>
+この論文「Towards Training Your Language Flow Model from Scratch」（Black Forest Labsによる研究）は、自然言語処理における「連続フローマッチング（Language Flow Model）」をゼロから実用レベル（8B規模）へスケーリングするための学習レシピを確立した研究という位置づけです。
+</p>
+
+<p>
+これまでの研究と比較した際の主な立ち位置と貢献は以下の通りです。
+</p>
+
+<h3>1. 「概念実証（PoC）」から「汎用言語モデル」への引き上げ</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+画像や動画生成で主流のフローマッチング・拡散モデルをテキストに適用する試みはありましたが、これまでは「小規模モデルでの実験」や「翻訳・要約など限定的なタスクでの評価」にとどまっていました。
+</p>
+
+<p>
+<strong>本作の貢献</strong><br>
+数学的推論、コード生成、指示追従といった現代のLLMに求められる汎用的な能力を、変分フローマッチング（VFM）ベースのモデル（FLUNG 8B）で達成できることを実証しました。
+</p>
+
+<h3>2. 既存手法との決定的な違い（完全なゼロからの学習）</h3>
+
+<p>
+近年の類似研究（TESS 2 や同時期の Sigma 8B など）と比較して、以下の点で独自性があります。
+</p>
+
+<p>
+<strong>事前学習済みLLMに頼らない</strong><br>
+既存の自己回帰（AR）モデルを初期値（ウォームスタート）として流用したり、補助的なAR損失を混ぜたりせず、オープンソースデータのみを用いて完全なスクラッチ（ゼロ）から学習しています（トークナイザのみ既存のQwen3を使用）。
+</p>
+
+<p>
+<strong>離散的な言語に特化した設計</strong><br>
+画像用のレシピをそのまま持ち込むと埋め込みノルムが肥大化し早期にトークンが確定してしまう（失敗ケース）問題を解明し、小さな固定半径（\(c=1.2\)）の埋め込み正規化と復号可能性境界（\(t^{\star }\)）に合わせたノイズスケジュールを導入しました。
+</p>
+
+<h3>3. 離散拡散モデルや自己回帰モデルとの比較における立ち位置</h3>
+
+<p>
+<strong>対 離散拡散モデル（LLaDA, Dreamなど）</strong><br>
+1Tトークンという比較的少ない学習量でありながら、同規模（7B〜8B）のオープンソース離散拡散モデルと互角以上の性能を示しています。特に、並列デコーディング（1回のフォワードパスで複数トークンを同時生成）を強くかけた際の品質劣化が離散拡散モデルよりもはるかに少ない点が大きな優位性です。
+</p>
+
+<p>
+<strong>対 自己回帰モデル（OLMo 3 7Bなど）</strong><br>
+蒸留（最大13倍の高速化）や強化学習（DPO・GRPO）を組み合わせることで実用性を高めていますが、大規模なデータで学習された最新の自己回帰モデルに対しては、ベンチマーク精度においてまだ差がある段階と位置づけられています。
+</p>
+    </body>
+</html>

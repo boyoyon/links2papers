@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>エンドツーエンドLeVJEPA事前学習のためのスケーリング法則</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.06223v1">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a></center></h1>
+
+<p>
+この論文は、入力空間ではなく潜在表現空間で予測を行う「JEPA（Joint-Embedding Predictive Architecture）」の動画モデル（LeVJEPA）において、エンコーダ規模を拡大した際の事前学習スケーリング則を体系的に導出した世界初の研究という位置づけです。
+</p>
+
+<p>
+従来の大規模言語モデル（LLM）や生成モデル中心のスケーリング研究に対し、学術的・実務的に以下の3つの重要な意義を持っています。
+</p>
+
+<h3>1. 従来のスケーリング則（Chinchilla則など）を覆す「データ効率の高さ」</h3>
+
+<p>
+<strong>モデルサイズ重視の計算量配分</strong><br>
+従来のLLM（Chinchilla）や動画拡散モデル（Chimera）では、計算量の増加に合わせてデータ量もほぼ線形（\(T \propto N^{0.84 \sim 1.19}\)）に増やす必要がありました。対してLeVJEPAは、特に新規データ（Fresh data）において最適データ量がモデルサイズのほぼ平方根（\(T_\star \propto N_\star^{0.49}\)）で済み、追加の計算リソースをデータ量よりもモデルサイズの拡大へ積極的に割り振るべきという異なる法則性を示しました。
+</p>
+
+<p>
+<strong>データ制約下での実務的な指針</strong><br>
+動画データは収集・保管コストが高く複数エポック（反復）学習が前提となるため、異なる割合で混合されたデータセットの「反復による減衰」を考慮した実用的なスケーリング則を定式化しています。
+</p>
+
+<h3>2. 「テスト損失」が下流タスク性能を直接予測する指標になることの実証</h3>
+
+<p>
+<strong>個別タスクとの強い相関</strong><br>
+言語モデルでは事前学習の損失から個別の下流タスク性能を予測するのが困難とされていますが、LeVJEPAのテスト損失は画像認識（ImageNet-1K）・動画理解（SSv2）・ロボット操作（LIBERO）の個別性能と極めて強く相関（\(\vert{}r\vert{} = 0.87 \sim 0.99\)）することを示しました。
+</p>
+
+<p>
+<strong>開発コストの削減</strong><br>
+潜在空間での自己教師あり学習であっても、コストの高い下流タスク評価や事後学習を行う前に、事前学習のテスト損失だけで有望なモデル構成を見極められる実用的な根拠を与えています。
+</p>
+
+<h3>3. 大規模化に耐えうる安定した学習レシピ（LeVJEPA 1.6）の確立</h3>
+
+<p>
+<strong>ハイパーパラメータの転移性</strong><br>
+Muonオプティマイザの導入や分散環境向けSIGReg正則化の改良により、小規模モデル（ViT-B）で調整したハイパーパラメータを再チューニングすることなく、10億パラメータ規模（ViT-G）まで安定してスケールさせられる学習手法を提示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+動画やロボティクス向けの「世界モデル（World Models）」の基盤として注目されるJEPAアーキテクチャが、単なる小規模実験にとどまらず、「高品質な新規データを少量でも用意できれば、モデルを巨大化させることで予測通りに賢くなる」という大規模投資への道筋を定量的に裏付けた論文と言えます。
+</p>
+    </body>
+</html>

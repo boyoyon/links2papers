@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>経験的知識の学習方法を学ぶ</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.06319v1">経験的知識の学習方法を学ぶ</a></center></h1>
+
+<p>
+この論文（『Learning to Learn Experiential Knowledge』）の位置づけは、LLMエージェントの継続学習（Continual Learning）において、「モデルの重みを更新するのではなく、テキスト形式の外部メモリ（ノートブック）の更新ポリシーそのものを強化学習（RL）で学習させる」という新しいパラダイムを確立した研究です。
+</p>
+
+<p>
+従来の手法と比較して、どのような立ち位置にあるのかを整理します。
+</p>
+
+<h3>1. 研究分野における立ち位置</h3>
+
+<p>
+<strong>パラメータ更新ではなく「トークン空間での経験蓄積」</strong><br>
+従来の継続学習のようにタスクごとにモデルの重み（パラメータ）をファインチューニングするのではなく、タスク実行モデル（Task Model）は固定（フリーズ）したまま、タスク間で引き継がれる「テキストのノート（Notebook）」に経験を書き残すことで性能を向上させます。
+</p>
+
+<p>
+<strong>「記憶の枠組み（ハーネス）の設計」から「記憶の更新ルールの学習」へ</strong><br>
+これまでにも Reflexion や AWM、ACE など、外部メモリやプロンプトを工夫して経験を蓄積する手法（Memory Harness）は多く提案されてきました。しかし本研究は、「どんなに優れたメモリ枠組みを用意しても、ノートを書くモデル自身の抽象化能力が低いと機能しない」というボトルネックを指摘し、プロンプトやルールを人間が設計するのではなく、ノートを書く専用モデル（Notebook Model）の更新ポリシー自体を学習させるアプローチをとっています。
+</p>
+
+<h3>2. 技術的な新規性・貢献（NoteTaker）</h3>
+
+<p>
+タスクを解くモデルとノートを書くモデルを分離し、ノート作成モデル（NoteTaker）を以下の2段階で学習させる点に特徴があります。
+</p>
+
+<p>
+① <strong>教師あり微調整（SFT）によるコールドスタート</strong>
+</p>
+
+<p style="padding-left:3em;">
+小型モデル（Qwen3.5-4B / 9B）は初期状態では「単なるタスクの要約」しか書けず、将来のタスクに役立つ「一般的なルールや手順」を抽象化できません。まず強力な教師モデル（Kimi-K2.6）のノート更新例でSFTを行い、抽象化の基礎を身につけさせます。
+</p>
+
+<p>
+② <strong>因果的クレジット割り当てを用いた短区間RL（Short-Stream RL）</strong>
+</p>
+
+<p style="padding-left:3em;">
+計算コストの削減：40タスクのような長いストリーム全体でRLを回すのはコストが高すぎるため、8タスクの短い区間に区切って学習します。
+</p>
+
+<p style="padding-left:3em;">
+遅延報酬の解決：あるタスクの後に書いたメモが、数タスク後の別のタスクで初めて役に立つことがよくあります。そのため、各ノート更新に対して「その更新が影響を与えうる後続タスクの報酬のみ」を累積して評価（Causal Accumulated Reward）する独自のクレジット割り当てを導入しました。
+</p>
+
+<h3>3. この研究が示した重要な知見</h3>
+
+<p>
+<strong>小型モデルでも「良質なノート」があればタスクを解ける</strong><br>
+未学習の小型モデルは自分では良いノートを作れませんが、NoteTakerで学習したモデル（あるいはフロンティアモデル）が作ったノートを与えられると、AppWorldなどの複雑なベンチマークで劇的にスコアが向上します（9Bモデルで平均33.6% → 53.8%）。
+</p>
+
+<p>
+<strong>高い汎用性と転移性</strong>
+</p>
+
+<p style="padding-left:3em;">
+学習時（8タスク）よりもはるかに長いストリーム（40タスク）でも性能が維持・向上し続けます。
+</p>
+
+<p style="padding-left:3em;">
+学習時とは別のタスク実行モデル（例：9Bで学習したノート作成モデルを27Bのタスク実行モデルと組み合わせる）や、未見のアプリ・環境、さらには異なるベンチマークに対しても一定の転移性（汎化性能）を示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+これまで「プロンプトエンジニアリングやルール設計（Memory Harness）」に頼っていたエージェントの経験学習を、「タスク実行と記憶管理の分離」と「因果的報酬を用いたRLによる記憶更新の最適化」によって、学習可能な独立したスキルとして確立した点にこの論文の大きな意義があります。
+</p>
+    </body>
+</html>
