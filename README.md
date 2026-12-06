@@ -14,7 +14,7 @@
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
-・更新日：2026/12/05　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
+・更新日：2026/12/06　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
 ・更新日：2026/12/04　<a href="https://boyoyon.github.io/links2papers/data/CVPR.html">arxiv CVPR</a><br>
 </p>
@@ -27,16 +27,18 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_towards_training_your_language_flow_model_from_scratch.html">言語フローモデルをゼロからトレーニングする</a><br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_not_every_token_deserves_softmax.html">すべてのトークンがソフトマックスに値するわけではない</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_towards_training_your_language_flow_model_from_scratch.html">言語フローモデルをゼロからトレーニングする</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_not_every_token_deserves_softmax.html">すべてのトークンがソフトマックスに値するわけではない</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
 　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
+・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_ai_agents_enable_mass_profiling.html">AIエージェントが大量プロファイリングを可能にする</a><br>
+　私立探偵との比較？<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
@@ -47,6 +49,8 @@
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_neural_engineering_wit_wsp.html">[WSP] 重み空間プログラミングを用いたニューラルエンジニアリング</a><br>
 　　 WSP を使って CatBoost と TabPFN のいいとこどり？　なのかと思ったら、CatBoostより軽量で、CatBoostよりちょっと精度が低い･･･<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_insightpro.html">InsightPro：自律的な研究への第一歩としての凝縮されたドメイン知識</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_terrain_grounded_imagination.html">地形に基づいた想像力：世界モデルを通して知覚力のある脚の動きを訓練するためのレシピ</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_ignorance_is_shared_knowledge_is_private.html">無知は共有されるが、知識は私的なもの</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_sampler_replay.html">サンプラーリプレイ</a><br>
@@ -54,6 +58,8 @@
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_hodge_spectral_concentration.html">単体複素ニューラルネットワークにおけるホッジスペクトル集中</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_identifying_direction_and_temporal_weighting_in_predictive_cognitive_maps.html">予測認知マップにおける方向と時間的重みの識別</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
+・2026/11/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261129_abiliterated_but_better.html">壊滅的だが、より良い？サイバーセキュリティエージェントのペア評価</a><br>
+・2026/11/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261129_active_vision_transformers.html">アクティブビジョントランスフォーマー</a><br>
 ・2026/11/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_generalization_explainability_limitation_of_wsp.html">[WSP] 重み空間プログラミングの一般化、説明可能性、および限界</a><br>
 ・2026/11/27 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261127_axiomatic_theory_of_spatial_and_spatio_temporal_receptive_fields.html">幾何学的画像変換における関連する予測変動を伴う、空間的および時空間的受容野の公理的理論</a><br>
