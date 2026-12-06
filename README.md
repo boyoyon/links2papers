@@ -38,7 +38,7 @@
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
 ・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_ai_agents_enable_mass_profiling.html">AIエージェントが大量プロファイリングを可能にする</a><br>
-　私立探偵との比較？<br>
+　　私立探偵との比較？<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_taught_alike_graded_alike.html">同じように教えられ、同じように評価される：
 なぜ優れたモデルが同じ間違いを犯すのか</a><br>
