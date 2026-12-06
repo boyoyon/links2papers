@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>アクティブビジョントランスフォーマー</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.39952v1">アクティブビジョントランスフォーマー</a></center></h1>
+
+<p>
+この論文（Active Vision Transformers: aViTs）の学術的・技術的な位置づけは、「既存の強力な視覚基盤モデル（VFM）の重みをそのまま活かしつつ、人間の視覚（中心窩視覚）のように『必要な部分だけを細かく見る』仕組みと『空間メモリ』を組み合わせることで、エッジデバイスでもリアルタイム動作する汎用的なアクティブビジョン基盤モデルへ変換する初の汎用アーキテクチャ」です。
+</p>
+
+<p>
+従来の研究と比較した際の具体的な立ち位置は、以下の3つの軸で整理できます。
+</p>
+
+<h3>1. 従来の「効率的なViT（トークン削減系）」との違い</h3>
+
+<p>
+従来のトークン枝刈り（Token Pruning）やトークン統合（Token Merging）といった高速化手法は、画像全体を読み込んでトークン化（埋め込み）した「後」にネットワーク内部で不要なトークンを間引きます。そのため、初期の読み込みや計算コストが残り、1フレーム単位での大幅な高速化には限界がありました。
+<div class="styleBullet">
+<ul><li>
+• 本論文の位置づけ: 画像全体を読み込むこと自体をやめ、注視点（Fixation）の周囲だけ高解像度で、周辺部は低解像度でサンプリングする「中心窩（Foveated）トークン化」を入力段階で行います。これにより、計算量を最大10分の1以下に削減しています。
+</li></ul></div>
+</p>
+
+<h3>2. 従来の「アクティブビジョン・中心窩モデル」との違い</h3>
+
+<p>
+これまでの中心窩（Foveation）を用いた手法（例：Segment This Thing [STT]）や再帰的アテンションモデルは、単一オブジェクトのセグメンテーションや画像分類など、特定の1つのタスク専用に設計されており、他のタスクへ汎用的に使い回すことができませんでした。また、部分的な視線（Glimpse）を空間メモリ（Canvas）に蓄積して汎用的な特徴量を作る先行研究（CanViT）もありましたが、ゼロから（スクラッチで）莫大な時間とデータをかけて学習し直す必要がありました。
+
+<div class="styleBullet">
+<ul><li>
+• 本論文の位置づけ: DINOv3やVGGT-Omegaなど、既存の事前学習済みViTの重みを継承（初期化）して短いファインチューニング（単一GPUで約22時間）を行うだけで変換できる点が最大のブレイクスルーです。これにより、特定のバックボーンに縛られず、セグメンテーション・深度推定・3D再構成（SLAM）など多様な空間知能タスクに汎用的に使える特徴量を低コストで出力できます。
+</li></ul></div>
+</p>
+
+<h3>3. 実用・ハードウェア面での位置づけ</h3>
+
+<p>
+Transformerの自己注意機構（Self-Attention）はトークン数の2乗（\(O(N^2)\)）で計算量が増えるため、電力や並列処理能力に制限のあるスマートフォンやロボットなどのエッジデバイスでは動作が困難でした。
+<div class="styleBullet">
+<ul><li>
+• 本論文の位置づけ: トークン数を約100個程度に抑えることで自己注意の計算コストを劇的に下げ、iPhone 13上で大規模モデル（ViT-L相当）を37fps、ViT-B相当を最大92fpsでリアルタイム動作させるなど、重厚な視覚基盤モデルをエッジデバイスや将来的なセンサー内処理（Pixel Processor Array）へ橋渡しする実用的な基盤技術として位置づけられています。
+</li></ul></div>
+
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{比較軸} & \text{従来の効率的ViT} & \text{従来のアクティブビジョン} & \text{本論文 (aViT)} \\
+\text{} & \text{ (ToMe等)} & \text{ (STT / CanViT)	} & \text{} \\
+\hline
+
+\text{入力の} & \text{画像全体を読み込む} & \text{注視点周辺のみ（中心窩）} & \text{注視点周辺のみ} \\
+\text{読み込み} & \text{} & \text{} & \text{（複数点・ズーム対応）} \\
+\hline
+
+\text{タスクの} & \text{高い（基盤モデル} & \text{低い} & \text{高い（深度・分割・3D等} \\
+\text{汎用性} & \text{ベース）} & \text{（単一タスク専用が多い）} & \text{に対応）} \\
+\hline
+
+\text{学習コスト	} & \text{不要〜低い} & \text{非常に高い（CanViTはスクラッチ} & \text{低い（既存重みを継承し} \\
+\text{} & \text{} & \text{学習で166時間）} & \text{約22時間で変換）} \\
+\hline
+
+\text{エッジでの} & \text{1フレームでは} & \text{高い（ただしタスクや} & \text{非常に高い（教師モデル} \\
+\text{高速性} & \text{効果が薄い} & \text{精度に制約）} & \text{比で最大10倍高速）} \\
+\hline
+
+\end{array}
+\]
+		
+
+</p>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>InsightPro</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.40962v1">InsightPro：自律的な研究への第一歩としての凝縮されたドメイン知識</a></center></h1>
+
+<p>
+この論文「InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research」は、自律的な科学研究（Autonomous Scientific Discovery）の最初のステップである「研究アイデアの創出（Research Ideation）」において、エージェントの限られたコンテキストウィンドウを有効活用するための「構造化・圧縮された外部知識ベース」とその活用ワークフローを提案する研究という位置づけです。
+</p>
+
+<p>
+従来の研究や関連分野との比較から、具体的な立ち位置は以下の3点に集約されます。
+</p>
+
+<h3>1. 「生の論文検索（RAG）」から「知識の事前圧縮・構造化」への転換</h3>
+
+<p>
+従来のAIによるアイデア生成システム（IdeaScientistやChain-of-Ideasなど）は、生の論文や文献グラフを都度検索してコンテキストに読み込むアプローチが主流でした。しかし、論文の重複する背景説明や実装の詳細はエージェントのコンテキストを圧迫し、推論のノイズになるという課題がありました。
+</p>
+
+<p>
+本研究は、人間の研究者が「読書を通じて個別の論文を概念やメカニズムに蒸留・記憶し、それを引き出して発想する」プロセスに着想を得ています。過去10年間のAI論文約25.6万本（856ドメイン）から、「再利用可能な知見（Insights）」と「未解決の課題（Problems）」を事前に抽出・統合してデータベース化（InsightPro）することで、生テキスト比で100倍以上のコンテキスト圧縮（例：知識蒸留分野では約1,592万トークンを約11.6万トークンに圧縮）を実現し、エージェントが分野全体の俯瞰と本質的なメカニズム設計に集中できる基盤を提供しています。
+</p>
+
+<h3>2. 「アイデアの質の高さ」と「記述の詳細さ（実現可能性）」の分離と橋渡し</h3>
+
+<p>
+従来のアイデア評価では、「発想そのものの新規性・重要性」と「実験計画の具体性・妥当性（Soundness）」が混同されがちでした。本研究では、発想の核を定義する「Idea Card（アイデアカード）」と、それを具体的な研究計画・検証手順へと肉付けする「Research Blueprint（研究ブループリント）」の2段階に分けて出力・評価しています。
+</p>
+
+<p>
+実験（アブレーション研究）を通じて、「妥当性（Soundness）や提案の質（Quality）はアイデアそのものの価値というより記述の詳細さに依存する」ことを実証し、まずは圧縮された知識から価値の高い仮説（Card）を導き、その後に計画（Blueprint）へ展開する設計の有効性を示しています。
+</p>
+
+<h3>3. モデルの推論能力と「知識表現」の両輪を重視するアプローチ</h3>
+
+<p>
+自律研究の性能向上には「LLM自体のモデル強化（ファインチューニングやRL）」と「推論時に与える知識の質の向上」の2つのアプローチがあります。本研究は後者に焦点を当てており、特定のモデルに依存しない汎用的な外部知識リソースおよびプロンプト設計として位置づけられます。実際に、GPT-6 Astraから軽量なQwen3.8-27Bまで5種類の異なるモデル、さらにシングルエージェントとマルチエージェントの両方の構成で9つの既存ベースライン（AI Scientist v3、ResearchAgentなど）を上回る性能を示しており、今後の自律研究システムにおける標準的な知識基盤としての役割を狙っています。
+</p>
+    </body>
+</html>

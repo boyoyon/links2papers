@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>地形に基づいた想像力</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.41771v1">地形に基づいた想像力：世界モデルを通して知覚力のある脚の動きを訓練するためのレシピ</a></center></h1>
+
+<p>
+この論文『Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model』は、ワールドモデルを用いたモデルベース強化学習（MBRL）を、視覚（地形認識）を用いる不整地・3D地形での脚型ロボット歩行制御へと拡張した研究という位置づけです。
+</p>
+
+<p>
+従来の研究との違いや技術的な貢献を整理すると、以下の3点に集約されます。
+</p>
+
+<h3>1. 従来研究の限界と本研究のブレイクスルー</h3>
+
+<p>
+<strong>従来のモデルフリーRL（PPOなど）の課題</strong><br>
+不整地での歩行学習は、物理シミュレータをブラックボックスとして数十億回もステップ実行する必要があり、計算コストと時間が膨大でした。
+</p>
+
+<p>
+<strong>従来のワールドモデル（SuperMimic, RWMなど）の課題</strong><br>
+学習時間を大幅に短縮できるものの、対象が「平地」や「視覚を使わない（ブラインド）歩行」に限られていました。視覚を使う場合、ワールドモデル側が「ロボットの動き」だけでなく「周囲の地形やセンサー入力の変化」まで予測する必要があり、学習が困難でした。
+</p>
+
+<p>
+<strong>本研究（TGI）の解決策</strong><br>
+シミュレーション上では「地形データは事前に生成されており既知である」という点に着目しました。ワールドモデルには「ロボット自体のダイナミクス（反応）」のみを学習させ、地形の認識・接触判定・報酬計算は、既知の地形ジオメトリに対する微分可能なクエリ（問い合わせ）で直接計算する手法（Terrain-Grounded Imagination: TGI）を提案しました。
+</p>
+
+<h3>2. 技術的な新規性</h3>
+
+<p>
+<strong>2.5Dから3D・オーバーハング地形への拡張</strong><br>
+地形の問い合わせ方法を変えるだけで、ワールドモデル自体を作り直すことなく多様な環境に対応できます。ヒューマノイド（Unitree G1）の飛び石や階段（2.5Dハイトマップ）だけでなく、四足歩行ロボット（ANYmal-D）の壁登り（3Dカラム表現）や、低い天井をくぐり抜けるタスク（3Dボクセル表現）まで実現しています。
+</p>
+
+<p>
+<strong>全身の接触力を予測するインパルス・ワールドモデル</strong><br>
+脚だけでなく胴体や膝などが地形に接触するクライミングのようなタスクに対応するため、ロボットの各部位にかかる接触力を予測するモデルを導入し、想像（イマジネーション）上のロールアウト内で衝撃ペナルティを計算可能にしました。
+</p>
+
+<p>
+<strong>不安定な着地での勾配カット（Gradient Cut）</strong><br>
+飛び石の端などに足が着地する際、わずかな行動の違いで転倒するか成功するかが分かれるため、逆伝播する勾配が不安定になります。本研究では、地形クエリから「支持が不十分な着地」を検知して勾配を遮断し、価値関数（Critic）でブートストラップすることで転倒率を大幅に下げました。
+</p>
+
+<h3>3. 実用上のインパクト（PPOとの比較）</h3>
+
+<p>
+<strong>圧倒的な学習速度とサンプル効率</strong><br>
+同じイテレーション数で比較した場合、PPOと比べてヒューマノイド（G1）で 6.1倍、四足歩行（ANYmal-D）で 4.9倍 高速に学習が完了し、必要なシミュレータの遷移データ数も約10分の1に削減されました。
+</p>
+
+<p>
+<strong>実機への適用</strong><br>
+シミュレーション上のワールドモデル内で学習したポリシーが、そのまま実機のヒューマノイド（Unitree G1）に転移でき、階段の昇降や不安定なマットレスの上の歩行に成功しています。
+</p>
+    </body>
+</html>

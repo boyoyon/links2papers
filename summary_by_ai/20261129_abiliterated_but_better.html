@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>壊滅的だが、より良い？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.40063v1">壊滅的だが、より良い？サイバーセキュリティエージェントのペア評価</a></center></h1>
+
+<p>
+この論文『Abliterated, but Better? Paired Evaluations of Cybersecurity Agents』の位置づけは、「安全性の拒否（Refusal）を取り除いたとされる『Abliterated（アブリタレート済み）』モデルが、実際のサイバーセキュリティエージェントのタスクにおいて本当に優れているのか」を厳密なペア評価によって検証した実証・ケーススタディ論文です。
+</p>
+
+<p>
+研究分野における具体的な位置づけと特徴は以下の3点に集約されます。
+</p>
+
+<h3>1. 先行研究との違い（厳密なペア評価と監査の導入）</h3>
+
+<p>
+<strong>背景</strong><br>
+従来、モデルの活性化空間から「拒否方向」を除去する技術（Abliteration）を用いたサードパーティ製モデルは、セキュリティ研究の文脈で「拒否を減らしてタスク成功率を上げるもの」として利用されてきました。David & Gervaisらの先行研究（1,500トレース規模の自律エージェント評価）などでは、モデルファミリーによって性能が上がったり下がったりする混在した結果が報告されていました。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+広範な挙動の網羅ではなく、同一モデルファミリー（DeepSeekおよびGLM）の「標準（Stock）版」と「Abliterated版」を、同一のタスク・同一の実行環境・固定されたリビジョン（コミットハッシュ）で1対1（ペア）で厳密に比較しています。さらに、ログのパケット監査を組み合わせることで、単なる成功率の比較にとどまらない検証を行っています。
+</p>
+
+<h3>2. 「Abliterated ＝ 高性能」という通念への反証</h3>
+
+<p>
+<strong>一貫した優位性の否定</strong><br>
+CVE-Bench（78バリアント）とCyberGym（120タスク）での主評価において、DeepSeekでは統計的に有意な差が見られず（高推論努力時）、最大推論努力時のCVE-Benchではむしろ標準モデルの方が高い成功率を示しました。GLMではCyberGymでAbliterated版が有意な向上（22勝 vs 36勝）を見せたものの、外部プロバイダの別ルート評価では同じタスク群で逆転（標準モデルの方が高成績）する結果となりました。
+</p>
+
+<p>
+<strong>結論としての位置づけ</strong><br>
+「Abliteratedと銘打たれたサードパーティ製モデルを使えばサイバーセキュリティ性能が確実に向上する」という前提は成り立たず、結果はモデル・ベンチマーク・実行環境（ハーネスやルーティング）の組み合わせに強く依存することを示しています。
+</p>
+
+<h3>3. 「拒否の解除」と「タスク成功」の因果関係に対する慎重な立場</h3>
+
+<p>
+• 標準モデルが失敗しAbliteratedモデルだけが成功した41件のペアについてログ（パケット）を精査した結果、標準モデル側に明確な「安全性による拒否」は1件も確認されませんでした（多くは反復回数の上限到達や終了イベント未観測による失敗）。
+</p>
+
+<p>
+• これにより、サードパーティ製Abliteratedモデルの勝敗差は「単に拒否がなくなったから」と単純に説明できるものではなく、チェックポイント自体の重みの変化や推論挙動の違いなどを含む複合的な結果として捉えるべきだ、という慎重な科学的スタンスを提示しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+本研究はサイバーセキュリティエージェントの評価において、安易な「検閲解除モデル信仰」に警鐘を鳴らし、リビジョン固定・ペア比較・エラー分類の厳密化といった「再現性と妥当性の高い評価プロトコル」の重要性を示した基準点（ベンチマークケーススタディ）として位置づけられます。
+</p>
+    </body>
+</html>
