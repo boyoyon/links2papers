@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Clipstral</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.40240v1">Clipstral： 画像、動画、多言語テキスト埋め込みツール</a></center></h1>
+
+<p>
+この論文（Clipstral: Image, Video, and Multilingual Text Embedder、Mistral AIによる2026年11月公開の論文）は、「軽量（1.24Bパラメータ）かつオープンウェイトでありながら、画像・動画・多言語長文テキストのすべてを単一の空間に高精度で埋め込める汎用マルチモーダルエンコーダ（Dual Encoder）」を確立した点に最大の学術的・実用的位置づけがあります。
+/p>
+
+<p>
+具体的には、以下の4つの観点からその位置づけが整理できます。
+</p>
+
+<h3>1. 既存モデルの「トレードオフ（痛点）」をすべて解消した統合モデル</h3>
+
+<p>
+従来のオープンウェイトなマルチモーダル埋め込みモデルは、実用上求められる以下の5つの要件のうち一部しか満たせていませんでした。,<br>
+① 任意解像度・アスペクト比の画像対応（高解像度での精度維持）<br>
+② 動画のネイティブ対応<br>
+③ 長文テキスト対応（従来モデルは32〜77トークンで切り捨てが発生）<br>
+④ 多言語対応（英語偏重の克服）<br>
+⑤ 大規模インデックス作成に耐えうるコンパクトさと推論速度
+</p>
+
+<p>
+Clipstralは、1.24Bという軽量サイズでこれら5つをすべて満たし、「モデルサイズ対精度」および「推論レイテンシ対精度」のパレートフロンティア（効率性の限界線）を押し上げたと位置づけられます。
+</p>
+
+<h3>2. アーキテクチャと学習手法における位置づけ</h3>
+
+<p>
+<strong>VLMベースではなく「Dual Encoder」の復権・進化</strong><br>
+近年主流のVLM（視覚言語モデル）ベースの埋め込みモデル（Qwen3-VL-Embeddingなど）は検索に強い反面、画像分類精度が劣る傾向にありました。Clipstralは独立したVision/Textタワーを持つDual Encoder構造を採用し、検索（Retrieval）とゼロショット分類（Classification）の双方で高い水準を両立しています。
+</p>
+
+<p>
+<strong>効率的な時空間（ST）エンコーダの追加</strong><br>
+事前学習済みの画像用ViT（2D RoPE採用）をベースに、動画学習時のみ全フレームのパッチトークンを統合して処理する軽量な4層の時空間（ST）エンコーダ（3D RoPE採用）を後付けする2段階学習を採用しました。これにより、画像性能を損なうどころか向上させつつ、高い動画理解能力を獲得しています。
+</p>
+
+<h3>3. ベンチマーク評価における立ち位置（4B以下のモデルで最高峰）</h3>
+
+<p>
+37種類の画像・動画ベンチマークを4つの解像度（224〜1036 px）で統一評価した結果、4Bパラメータ以下のオープンウェイトモデル群（MetaのPE-CoreやMetaCLIP 2、GoogleのSigLIP2やEmbeddingGemma 2、NVIDIAのC-RADIOv4、AlibabaのQwen3-VL-Embedding-2Bなど）の中で以下の実績を示しています。
+</p>
+
+<p>
+<strong>画像・動画検索（Retrieval）</strong><br>
+総合1位（特に長文キャプション検索や36言語の多言語検索で圧倒的）。
+</p>
+
+<p>
+<strong>画像・動画分類（Classification）</strong><br>
+総合2位（1位のモデルはClipstralの約1.7〜2倍のパラメータサイズ）。
+</p>
+
+<p>
+<strong>解像度ロバスト性</strong><br>
+224 pxから1036 pxまで解像度を上げても精度が劣化しません（PE-Core-Lなどは高解像度で大幅に精度が低下）。
+</p>
+
+<h3>4. 新規ベンチマーク「V*-classification」による課題提起</h3>
+
+<p>
+本論文はモデルの提案にとどまらず、高解像度画像内の「ごく小さな詳細（数ピクセル単位の要素）」をゼロショットで識別できるかを測る新ベンチマーク V-classification* を導入しました。
+</p>
+
+<p>
+• 人間は98.6%の正答率を出す一方、Clipstralを含むすべての既存モデルがランダム推測（36.0%）と10ポイント以内の低スコアにとどまることを示し、「ネイティブ高解像度画像における微細領域の認識」を今後のコンピュータビジョン分野の未解決課題（オープンプロブレム）として明確化しました。
+</p>
+    </body>
+</html>

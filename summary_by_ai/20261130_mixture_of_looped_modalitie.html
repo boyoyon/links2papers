@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ループされたモダリティの組み合わせが モダリティ間の深みを解きほぐす</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2611.41582v1">ループされたモダリティの組み合わせが モダリティ間の深みを解きほぐす</a></center></h1>
+
+<p>
+この論文（『Mixture of Looped Modalities: Untying Depth Across Modalities』）は、マルチモーダル生成モデルにおいて、「重み（パラメータ）」だけでなく「計算の深さ（ループ回数）」をモダリティごとに分離（アンタイ）し、推論時に動的に割り当てられるようにした初めてのアーキテクチャ（MoLo）を提案した研究という位置づけです。
+</p>
+
+<p>
+これまでの研究の流れと比較すると、以下の3つの技術的潮流を統合・発展させたポジションにあります。
+</p>
+
+<h3>1. 先行研究との関係と技術的位置づけ</h3>
+
+<p>
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{アプローチ} & \text{代表的手法} & \text{重みの扱い} & \text{深さ（ブロックの通過回数）の扱い} \\
+\hline
+
+\text{密なマルチモーダル} & \text{Chameleon, Transfusion} & \text{全モダリティ} & \text{全モダリティで固定・共有} \\
+\text{モデル} & \text{など} & \text{で共有} & \text{} \\
+\hline
+
+\text{モダリティ別} & \text{MMDiT, MoT (Mixture-of-} & \text{モダリティ} & \text{全モダリティで固定・共有} \\
+\text{パラメータ分離} & \text{Transformers)} & \text{ごとに分離	} & \text{} \\
+\hline
+
+\text{ループ型（再帰型）} & \text{LiFT, Looped-DiT} & \text{ブロックを} & \text{推論時に調整可能だが、} \\
+\text{モデル} & \text{} & \text{再利用} & \text{全モダリティで連動（同一回数）} \\
+\hline
+
+\text{本研究（MoLo）} & \text{Mixture of Looped} & \text{モダリティごと} & \text{モダリティごとに独立して} \\
+\text{} & \text{Modalities} & \text{に分離} & \text{推論時に設定可能} \\
+\hline
+
+\end{array}
+\]
+
+<div class="styleBullet">
+<ul><li>
+• MoT（Mixture-of-Transformers）の拡張: MoTは画像やテキストに独自の重みを持たせましたが、全トークンが同じ数のブロックを通過するため「深さ」は共有されていました。MoLoはこれを拡張し、モダリティごとに異なるループ回数（深度）を設定できるようにしています。
+
+</li><br><li>
+
+• Looped-DiT / LiFT の発展: 従来のループ型拡散・フローモデル（Looped-DiTなど）は、ループ回数を増やすと画像とテキストの両方の計算が同時に増えていました。MoLoは各モダリティに独立した深度グリッドを与え、訓練時にランダムな組み合わせで学習させることで、再学習なしで推論時に最適なループ配分（Allocation）を選べるようにしました。
+
+</li></ul></div>
+</p>
+
+<h3>2. 本論文が示した重要な知見とインパクト</h3>
+
+<p>
+この研究は、単なる新しいネットワーク構造の提案にとどまらず、マルチモーダル生成における計算資源の配分について以下の実践的な結論を導き出しています。
+</p>
+
+<p>
+
+① <strong>「生成側」には深いループが必要だが、「条件付け側」はほぼ不要</strong>
+
+<div class="styleBullet">
+<ul><li>
+• Text-to-Image（画像生成）: 画像のループを増やすと品質（特に文字の描画や物体のカウント精度）が劇的に向上する一方、条件となるテキストは1回だけループさせれば十分（2回以上は逆に精度が落ちる）であることが判明しました。
+
+</li><br><li>
+
+• Image-to-Text（キャプション生成）: テキストのループを増やすと描写が精緻になる一方、条件となる画像は初期の融合層（Fusion）を通すだけでよく、ループは0回で同等以上の精度が出せ、計算コストを約3分の1に削減できました。
+
+</li></ul></div>
+</p>
+
+<p>
+② <strong>小型モデルによる大規模モデルへの対抗</strong>
+
+<div class="styleBullet">
+<ul><li>
+• 学習可能パラメータ数がわずか1.88億（188M）という非常にコンパクトな単一モデル（画像生成とキャプション生成の両方を実行可能）でありながら、プロンプト追従性の5つのベンチマーク平均で、60億（6B）パラメータ超のモデル4つを含む15の公開モデル中13モデルを上回る性能を達成しました。
+</li></ul></div>
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+マルチモーダルモデルにおいて「計算の深さ（レイヤー数）はアーキテクチャで固定するものではなく、タスクや予算に応じてモダリティごとに推論時に調整すべきハイパーパラメータである」という新しい設計パラダイムを提示した論文です。
+</p>
+    </body>
+</html>

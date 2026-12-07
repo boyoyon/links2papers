@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>CALICO</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.03945v1">CALICO： 異種世界モデルを構成する際に、計画エージェントが過信に陥る理由</a></center></h1>
+
+<p>
+この論文（CALICO: Why Planning Agents Become Overconfident When Composing Heterogeneous World Models）は、複数の異種（ヘテロジニアス）な世界モデルを組み合わせて計画（プランニング）を行うAIエージェントの「過信（オーバーコンフィデンス）」問題を理論・実証の両面から解決する研究として位置づけられます。
+</p>
+
+<p>
+具体的な研究上の位置づけと新規性は、以下の4つのポイントに整理できます。
+</p>
+
+<h3>1. 従来研究の盲点（ギャップ）の指摘</h3>
+
+<p>
+<strong>従来のアプローチ</strong><br>
+複数の世界モデル（ニューラルネット、物理プログラム、LLMなど）を連結する際、モデル間の表現のズレを埋める「インターフェース（変換層）」の精度を高めること（Model StitchingやVLMのプロジェクタなど）や、単一モデル内での不確実性推定（アンサンブル学習やPETSなど）に焦点が当てられてきました。
+</p>
+
+<p>
+<strong>本研究の指摘</strong><br>
+インターフェースがどれほど完璧でも、どのモデルも観測していない「隠れた要因（例：橋の負荷に影響する車両のバネ定数など）」によって接続部分に不可避な残差（Residual）が生じることを指摘しました。点予測（Point Prediction）だけでモデルを連結すると、プランナーの探索アルゴリズムが「実現可能性の限界ギリギリで、かつ失敗リスクが最も過小評価されている危険な計画」ばかりを意図的に選び出してしまう（最適化の呪い）ことを理論的に証明しました。
+</p>
+
+<h3>2. 手法の新規性：ペアワイズデータのみを用いた誤差分布の合成</h3>
+
+<p>
+<strong>全結合データ（Joint Data）が不要</strong><br>
+システム全体を同時に動かしたデータ（取得が極めて困難）を使わず、2つのモデル間の入出力を記録した「ペアワイズデータ（Pairwise Data）」のみから、各接続部分の誤差分布（残差）とエッジ間の相関をキャリブレーションします。
+</p>
+
+<p>
+<strong>凍結モデル（Frozen Experts）の再利用</strong><br>
+既存の学習済み世界モデルを一切再学習・変更することなく、推定した誤差分布をモンテカルロ・ロールアウトで伝播させることで、各計画の期待リターンと失敗確率を正確に算出します。
+</p>
+
+<h3>3. 理論と実践の橋渡し</h3>
+
+<p>
+<strong>理論的保証</strong><br>
+点予測によるプランニングが一定の割合で失敗し続けること（閾値不整合性）や、CALICOを用いることで候補計画数 \(K\) に対してリグレット（後悔・損失）が対数オーダー \(O(\log K)\) に抑えられることを数学的に証明しています。
+</p>
+
+<p>
+<strong>実環境およびLLMエージェントへの適用</strong><br>
+物流・EV充電網・ドローン配送などのシミュレーションだけでなく、実際の製造ラインや風力発電所のSCADAデータでも有効性を実証しています。さらに、GeminiやDeepSeekなどのLLMプランニングエージェントにツールとして組み込んだ場合でも、計画の失敗（リグレット）を半減させることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は、「個々に優秀な世界モデルを繋ぎ合わせるだけでは、AIの意思決定はかえって危険になる」というモジュラー型AI・複合世界モデル時代の重要な落とし穴を明らかにし、「インターフェースの精度向上」から「接続誤差の確率的キャリブレーション」へとパラダイムをシフトさせる実践的な解決策を提示した研究です。
+</p>
+    </body>
+</html>
