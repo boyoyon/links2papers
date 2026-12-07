@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>フロー同変状態空間モデル</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.07622v1">フロー同変状態空間モデル</a></center></h1>
+
+<p>
+この論文（Flow Equivariant State Space Model / Flow-SSM および Hierarchical Flow-SSM）は、状態空間モデル（SSM / Mamba）と幾何学的深層学習（フロー同変性）を融合し、時空間シーケンス（動画や気象レーダーなど）の予測・認識精度を向上させた研究という位置づけです。
+</p>
+
+<p>
+具体的には、既存手法の課題を解決する以下の2つの側面からその位置づけを整理できます。
+</p>
+
+<h3>1. 研究背景と既存手法の課題（なぜこの研究が必要か）</h3>
+
+<p>
+<strong>従来の状態空間モデル（Mambaなど）の限界</strong><br>
+Mambaなどの最新SSMは計算効率に優れていますが、隠れ状態（メモリ）を固定された空間座標上で更新します。そのため、動画内の物体や嵐のように移動する対象を扱う際、同じ座標が時間経過とともに物体の異なる部分を観測することになり、1つの物体に関する記憶が空間的にバラバラに蓄積されてしまいます。
+</p>
+
+<p>
+<strong>従来のフロー同変モデル（FERNNなど）の限界</strong><br>
+動きの軌跡（フロー）に沿って記憶を運ぶ先行研究（FERNN）は存在しましたが、単一の空間解像度・単一の速度スケールでしか処理できませんでした。現実世界の物理現象（気象の嵐など）は「大局的な移動（マクロ）」と「局所的な変形（ミクロ）」が階層的に絡み合っているため、単一スケールでは限界がありました。
+</p>
+
+<h3>2. 本論文の貢献と技術的ブレークスルー</h3>
+
+<p>
+本論文は、上記の2つのギャップを埋めるために以下のアーキテクチャを提案しています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{提案モデル} & \text{技術的特徴・役割} & \text{解決した課題}\\
+\hline
+
+\text{Flow-SSM} & \text{隠れ状態を「候補となる動き（速度など）の} & \text{Mambaの「入力依存の柔軟な記憶更新」}\\
+\text{} & \text{分岐」へと拡張し、Mambaの選択的更新} & \text{と、リー群・リー代数に基づく厳密な}\\
+\text{} & \text{（Selective Scan）を行う直前に、各分岐の} & \text{「フロー同変性（動きに対する一貫性）」}\\
+\text{} & \text{メモリを動きの軌跡に沿って空間移動（輸送）} & \text{の両立を実現しました。}\\
+\text{} & \text{させます。} \text{} \\
+\hline
+
+\text{Hierarchical } & \text{粗い空間グリッドには大まかな速度ビンを、} & \text{単一スケールモデルの柔軟性不足を}\\
+\text{Flow-SSM	} & \text{細かい空間グリッドには精細な速度ビンを割り} & \text{解消し、大局的な移動と局所的な}\\
+\text{} & \text{当てるマルチスケール（階層）構造を導入} & \text{複雑変化が混在する現実の物理データ}\\
+\text{} & \text{しました。さらに、同変性を壊さない} & \text{（気象予測など）への適用を可能に}\\
+\text{} & \text{「スケール間通信（Intertwiner）」で階層間の} & \text{しました。}\\
+\text{} & \text{情報を統合します。} & \text{} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 実証された価値（ベンチマークでの位置づけ）</h3>
+
+<p>
+合成データから実世界の複雑なデータまで段階的に有効性を証明しています。
+</p>
+
+<p>
+<strong>制御された動き（Moving / Rotating MNIST）</strong><br>
+長期予測（10フレーム入力→50フレーム予測）において、従来のFERNNよりも大幅に予測誤差（MSE）を低減しました。
+</p>
+
+<p>
+<strong>カメラ移動を伴う行動認識（KTH）</strong><br>
+MambaやFERNNを大きく上回る分類精度を達成し、モデル内部の分岐が実際の動きと正しく対応していることを示しました。
+</p>
+
+<p>
+<strong>自然動画の予測（UCF-101）</strong><br>
+事前に定義した一定の速度に収まらない複雑な非剛体運動（人間の動きなど）や激しい動きを含む動画でも、ベースラインを上回る性能を示しました。
+</p>
+
+<p>
+<strong>気象レーダー予測（SEVIR）</strong><br>
+階層構造を持つ Hierarchical Flow-SSM が、ほぼ同じパラメータ数でありながら全ベースライン中で最高の予測スコア（CSI）を記録し、実世界の複雑な時空間モデリングにおける階層設計の必要性を実証しました。
+</p>
+    </body>
+</html>
