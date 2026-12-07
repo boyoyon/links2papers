@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_flow_equivariant_state_space_model.html">フロー同変状態空間モデル</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_minimal_sharpness_of_linear_networks.html">線形ネットワークの最小シャープネス</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_successor_measure_based_framework_for_unsupervised_rl.html">後継者尺度に基づく教師なし強化学習のためのフレームワーク</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_manifold_weighted_nn.html">多様体重み付きニューラルネットワーク</a><br>
