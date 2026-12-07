@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>線形ネットワークの最小シャープネス</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.07630v1">線形ネットワークの最小シャープネス</a></center></h1>
+
+<p>
+本論文（『Minimal Sharpness of Linear Networks』）の学術的な位置づけは、「入力データに異方性（相関や分散の偏り）がある一般的な線形ネットワークにおいて、大域的最小解の『最小シャープネス（平坦性の限界）』を厳密に特定し、長年未解決だった予想を証明するとともに、勾配降下法のステップサイズによる暗黙のバイアスの違いを解明した研究」です。
+</p>
+
+<p>
+先行研究との比較から、主に以下の3つの点で重要な役割を果たしています。
+</p>
+
+<h3>1. Mulayoff & Michaeli (2020) の未解決予想の証明</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+Mulayoff & Michaeli (2020) は、任意の深さ \(L\) と入力共分散 \(\Sigma_x \succ 0\) に対する最小シャープネス \(S_{\min }\) の下界を導出し、白色化入力（\(\Sigma_x = I\)）ではその下界が達成されることを示しましたが、一般的な \(\Sigma _{x}\) で下界が達成されるかどうかは未解決の予想（Conjecture）となっていました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+任意の深さ \(L\) および任意のランクの目標行列 \(M_{\star }\) に対して、この予想が正しいことを完全に証明しました。さらに、特異な入力共分散（サンプル数が入力次元より少ない場合など）へも拡張しています。
+</p>
+
+<h3>2. 「白色化入力」や「単一出力」に限定された先行研究の統合・厳密化</h3>
+
+<p>
+これまでの平坦な最小解に関する厳密な解析は、特定の条件下に限られていました。
+</p>
+
+<p>
+<strong>行列分解（\(\Sigma_x = I\)）の枠組みの拡張</strong><br>
+Kamber & Parhi (2026) などは入力共分散が単位行列である設定（深層行列分解）でシャープネスを解析していましたが、本論文は任意の正定値共分散 \(\Sigma _{x}\) を扱うことで、入力データの分布がヘッシアンや平坦性に与える影響を明確にしました。
+</p>
+
+<p>
+<strong>単一出力回帰のギャップの解消</strong><br>
+Marion & Chizat (2024) は1出力の線形ネットワークにおいて、条件数に依存する定数倍の誤差（バウンド）付きで \(S_{\min }\) を評価していましたが、本論文は1次元凸最適化問題に帰着させる厳密な公式を導出し、そのギャップを埋めました。
+</p>
+
+<h3>3. 「バランス性（Balancedness）」と「平坦性（Flatness）」の分離</h3>
+
+<p>
+最適化ダイナミクスと暗黙のバイアス（Implicit Bias）の議論において、重要な構造的違いを明らかにしています。
+</p>
+
+<p>
+<strong>従来の認識（\(\Sigma_x = I\) の場合）</strong><br>
+白色化入力のもとでは、勾配フロー（Gradient Flow）が保存する「各層の重みのバランスが取れた状態（Balanced minima）」と、「最も平坦な最小解（Flattest minima）」が一致していました。
+</p>
+
+<p>
+<strong>本論文の発見（異方性入力の場合）</strong><br>
+入力共分散が等方的でない場合、バランス性と平坦性は一致せず、バランスした最小解は最も平坦な最小解よりも最大で \(\sqrt{\kappa }\) 倍（深さが増すと \((\kappa - 1)/\ln\kappa\) 倍、\(\kappa \) は条件数）シャープになり得ます。
+</p>
+
+<p>
+<strong>ステップサイズ選択への示唆</strong><br>
+小さな初期化からの勾配フローはシャープな「バランス解」に向かいますが、大きなステップサイズ（\(2/S_{\text{bal}} < \eta < 2/S_{\min}\)）を用いた勾配降下法（GD）はバランス解を不安定化して回避し、真に平坦な最小解へと収束することを理論と数値実験の両面で示しました。
+</p>
+    </body>
+</html>
