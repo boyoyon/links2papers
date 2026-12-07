@@ -215,10 +215,12 @@
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
 ・2026/04/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260419_quantum_like_models_of_cognition_and_decision_making.html">認知と意思決定の量子様モデル</a><br>
+・2026/04/13★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260413_linear_centroids_hypothesis.html">線形重心仮説： 深層ネットワークの特徴がデータをどのように表現するか</a><br>
 ・2026/03/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260325_alignment_whack_a_mole.html">アラインメントのもぐら叩き (フロンティアモデルが書籍のコピーを圧縮形式で重みの中に保存していることを示している。やっぱり･･･)</a><br>
 ・2026/03/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260316_why_ai_systems_dont_learn.html">AIシステムが学習しない理由とその対処法：認知科学から学ぶ自律学習の教訓</a><br>
 ・2026/02/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない (Grokkingをプローブとして活用)</a><br>
 ●2025年<br>
+・2025/10/20★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20251020_general_agents_contain_world_models.html">汎用エージェントには世界モデルが含まれる</a><br>
 ・2025/09/06 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
 ・2025/06/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250619_learning_model_successors.html">モデル後継関数の学習(継続学習・生涯学習のニュータイプ？)</a><br>
 </p>
