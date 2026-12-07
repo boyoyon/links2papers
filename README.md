@@ -27,6 +27,8 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_ai_agent_can_self_govern.html">AIエージェントは自己統治が可能</a><br>
+　　DeepMind、人間が常時介入せずともAI同士でルールを執行し、不正やリソースの荒廃を防げることを実証した(らしい･･･)<br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
