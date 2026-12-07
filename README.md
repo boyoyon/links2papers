@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_manifold_weighted_nn.html">多様体重み付きニューラルネットワーク</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_ai_agent_can_self_govern.html">AIエージェントは自己統治が可能</a><br>
 　　DeepMind、人間が常時介入せずともAI同士でルールを執行し、不正やリソースの荒廃を防げることを実証した(らしい･･･)<br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
