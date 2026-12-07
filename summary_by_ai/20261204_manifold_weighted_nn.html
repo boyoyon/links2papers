@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>多様体重み付きニューラルネットワーク</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.07950v1">多様体重み付きニューラルネットワーク</a></center></h1>
+
+<p>
+この論文（「Manifold-Weighted Neural Networks」, arXiv:2612.07950v1）は、重み行列を一般的な実数空間（\(\mathbb{R}^{d\times k}\)）ではなく、非線形な「行列多様体（Matrix Manifolds）」上に制限したニューラルネットワークに対して、普遍近似定理（Universal Approximation Theorem）を体系的に確立した理論研究です。
+</p>
+
+<p>
+従来の研究や実践との比較における、本論文の主な位置づけは以下の3点に整理できます。
+</p>
+
+<h3>1. 重み空間の制約を「直線（線形）」から「多様体（非線形）」へ一般化</h3>
+
+<p>
+<strong>従来の理論（Cybenko, Hornikら）</strong><br>
+普遍近似定理は、重み行列が制約のない全空間（\(\mathbb{R}^{d\times k}\)）をとるMLP（多層パーセプトロン）を前提としていました。また、CNN（テプリッツ行列）や群同変ネットワークなどの制約付きモデルも、重み空間は「線形部分空間（アフィン部分空間）」に限られていました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+推論や学習において重み行列同士の加算やスカラー倍は本質的ではないという点に着目し、シュティーフェル多様体、グラスマン多様体、旗多様体、シンプレクティック・ラグランジュグラスマン多様体など、古典リー群の軌道として埋め込まれる非線形な行列部分多様体のカタログ全体に対して、計算効率や幾何学的正則化を保ったまま表現力（普遍近似性）を失わないことを証明しました。
+</p>
+
+<h3>2. 「MLP」と「ResNet（残差接続）」の表現力の決定的な差の解明</h3>
+
+<p>
+<strong>直交行列などの既存研究との違い</strong><br>
+従来も直交行列（シュティーフェル多様体）を重みに使う研究はありましたが、主に学習の安定化やRNNの勾配消失対策といった経験的・計算的な文脈が中心であり、多様体としての幾何学的構造や普遍近似性の限界は十分に整理されていませんでした。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+重み行列のスペクトルノルムが \(1\) 以下（\(\Vert{}\mathcal{M}\Vert{} \le 1\)）の多様体を用いる場合、残差接続のない通常のMLPは \(1\)-リプシッツ関数しか表現できず、普遍近似性を失うことを証明しました。一方で、スカラーゲート付きの残差ブロック（ResNet）を導入すれば、カタログ内のすべての多様体で普遍近似性が回復することを示し、ResNetのアーキテクチャとしての優位性に新たな理論的裏付けを与えています。
+</p>
+
+<h3>3. 非凸な制約下での普遍近似性を証明する新手法の確立</h3>
+
+<p>
+<strong>既存の制約付きResNet理論との違い</strong><br>
+近年の研究（Murariら, 2025）では、スペクトルノルム単位球のような「凸集合」に重みを制限したResNetの普遍近似性が示されていましたが、多様体は「非凸」であるため従来の凸解析的手法が使えませんでした。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+非凸な多様体上での普遍近似性を証明するため、RIPR（Register-Isolated Primitive Realizability） と CAFC（Cross-Axis Fold-and-Cut） という2つの新しい構成的証明フレームワークを導入しました。これらは滑らかな多様体だけでなく、境界付き多様体や代数多様体など、より広範な非線形重み空間の解析にも応用可能な汎用的な枠組みとなっています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+パラメータ削減や幾何学的正則化のために「重みを多様体に制限する」というアプローチに対し、「どのような多様体なら効率的に最適化でき、かつResNet構造をとることで理論上の表現力（普遍近似性）が保証されるのか」の完全な見取り図を与えた基礎理論論文という位置づけです。
+</p>
+    </body>
+</html>
