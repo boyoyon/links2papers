@@ -27,7 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_feynman_0_flash.html">ファインマン-0 Flash：科学タスクにおけるスケーラブルな強化学習に向けた第一歩</a><br>
