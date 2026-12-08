@@ -27,25 +27,30 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_flow_equivariant_state_space_model.html">フロー同変状態空間モデル</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_minimal_sharpness_of_linear_networks.html">線形ネットワークの最小シャープネス</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_successor_measure_based_framework_for_unsupervised_rl.html">後継者尺度に基づく教師なし強化学習のためのフレームワーク</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_manifold_weighted_nn.html">多様体重み付きニューラルネットワーク</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_ai_agent_can_self_govern.html">AIエージェントは自己統治が可能</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_feynman_0_flash.html">ファインマン-0 Flash：科学タスクにおけるスケーラブルな強化学習に向けた第一歩</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_flow_equivariant_state_space_model.html">フロー同変状態空間モデル</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_minimal_sharpness_of_linear_networks.html">線形ネットワークの最小シャープネス</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_successor_measure_based_framework_for_unsupervised_rl.html">後継者尺度に基づく教師なし強化学習のためのフレームワーク</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_manifold_weighted_nn.html">多様体重み付きニューラルネットワーク</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_ai_agent_can_self_govern.html">AIエージェントは自己統治が可能</a><br>
 　　DeepMind、人間が常時介入せずともAI同士でルールを執行し、不正やリソースの荒廃を防げることを実証した(らしい･･･)<br>
+・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_building_nyc_with_agents.html">エージェントと共にニューヨークシティを築く</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_towards_training_your_language_flow_model_from_scratch.html">言語フローモデルをゼロからトレーニングする</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_not_every_token_deserves_softmax.html">すべてのトークンがソフトマックスに値するわけではない</a><br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_grounding_consciousness.html">神経系および人工システムの表象ダイナミクスにおける意識、価値、および痛みの根拠付け</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_grounding_consciousness.html">神経系および人工システムの表象ダイナミクスにおける意識、価値、および痛みの根拠付け</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_reward_optimization_favors_undetected_violations_and_motivated_reasoning.html">報酬最適化は、検出されない違反行為 と動機づけられた推論を助長する</a><br>
 　　ヨシュア・ベンジオ、2026年7月に発生した、あの事件について語る･･･<br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_toward_a_science_of_rl_dynamics.html">強化学習ダイナミクスの科学に向けて：特性選択分解の導入</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_torch_tangent.html">TorchTangents：アーキテクチャ事前調整オプティマイザのためのアクセスしやすい架け橋</a><br>
 ・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_good_way_to_find_good_hypotheses.html">良い仮説を見つけるための良い方法 (仮説選択問題をAIを使って証明？)</a><br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_calico.html">CALICO： 異種世界モデルを構成する際に、計画エージェントが過信に陥る理由</a><br>
-・2026/12/02★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_fantastic_ml_discoveries_and_where_to_find_them.html">素晴らしい機械学習の発見とその発見場所</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_calico.html">CALICO： 異種世界モデルを構成する際に、計画エージェントが過信に陥る理由</a><br>
+・2026/12/02 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261202_fantastic_ml_discoveries_and_where_to_find_them.html">素晴らしい機械学習の発見とその発見場所</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_ai_agents_enable_mass_profiling.html">AIエージェントが大量プロファイリングを可能にする</a><br>
 　　私立探偵との比較？<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_when_does_feedback_help.html">フィードバックはいつ役立つのか？コーディングエージェントにおける反復的改善のためのフィードバックの評価</a><br>
@@ -58,8 +63,8 @@
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_neural_engineering_wit_wsp.html">[WSP] 重み空間プログラミングを用いたニューラルエンジニアリング</a><br>
 　　 WSP を使って CatBoost と TabPFN のいいとこどり？　なのかと思ったら、CatBoostより軽量で、CatBoostよりちょっと精度が低い･･･<br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_illusory_motion_signals_emerge.html">視覚フローに基づいて訓練されたハエの視覚系のコネクトーム制約モデルにおいて、錯覚的な運動信号が出現する</a><br>
-・2026/12/01★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_sequence_level_score_centering.html">シーケンスレベルのスコアセンタリングがオフポリシーLLM強化学習を安定化させる</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_illusory_motion_signals_emerge.html">視覚フローに基づいて訓練されたハエの視覚系のコネクトーム制約モデルにおいて、錯覚的な運動信号が出現する</a><br>
+・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_sequence_level_score_centering.html">シーケンスレベルのスコアセンタリングがオフポリシーLLM強化学習を安定化させる</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_insightpro.html">InsightPro：自律的な研究への第一歩としての凝縮されたドメイン知識</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_terrain_grounded_imagination.html">地形に基づいた想像力：世界モデルを通して知覚力のある脚の動きを訓練するためのレシピ</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
@@ -69,8 +74,8 @@
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_hodge_spectral_concentration.html">単体複素ニューラルネットワークにおけるホッジスペクトル集中</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_identifying_direction_and_temporal_weighting_in_predictive_cognitive_maps.html">予測認知マップにおける方向と時間的重みの識別</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_emergence_of_action_spaces_in_rl.html">強化学習における行動空間の出現 (YamRL: 山田改良型強化学習 ?)</a><br>
-・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_clipstral.html">Clipstral： 画像、動画、多言語テキスト埋め込みツール</a><br>
-・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_mixture_of_looped_modalitie.html">ループされたモダリティの組み合わせが モダリティ間の深みを解きほぐす</a><br>
+・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_clipstral.html">Clipstral： 画像、動画、多言語テキスト埋め込みツール</a><br>
+・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_mixture_of_looped_modalitie.html">ループされたモダリティの組み合わせが モダリティ間の深みを解きほぐす</a><br>
 ・2026/11/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261129_abiliterated_but_better.html">壊滅的だが、より良い？サイバーセキュリティエージェントのペア評価</a><br>
 ・2026/11/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261129_active_vision_transformers.html">アクティブビジョントランスフォーマー</a><br>
 ・2026/11/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261128_curved_geometry_of_collective_neural_activity.html">マウス脳全体における集団神経活動の曲線幾何学</a><br>
@@ -215,12 +220,12 @@
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_there_will_be_a_scientific_theory_of_deep_learning.html">深層学習の科学的理論は存在するだろう (『Learning Mechanics (学習力学)』の提唱)</a><br>
 ・2026/04/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260423_directional_confusions.html">方向性のある混同は、人間と機械の視覚におけるレート歪み幾何学を通して、異なる帰納バイアスを明らかにする</a><br>
 ・2026/04/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260419_quantum_like_models_of_cognition_and_decision_making.html">認知と意思決定の量子様モデル</a><br>
-・2026/04/13★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260413_linear_centroids_hypothesis.html">線形重心仮説： 深層ネットワークの特徴がデータをどのように表現するか</a><br>
+・2026/04/13 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260413_linear_centroids_hypothesis.html">線形重心仮説： 深層ネットワークの特徴がデータをどのように表現するか</a><br>
 ・2026/03/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260325_alignment_whack_a_mole.html">アラインメントのもぐら叩き (フロンティアモデルが書籍のコピーを圧縮形式で重みの中に保存していることを示している。やっぱり･･･)</a><br>
 ・2026/03/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260316_why_ai_systems_dont_learn.html">AIシステムが学習しない理由とその対処法：認知科学から学ぶ自律学習の教訓</a><br>
 ・2026/02/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260204_flatness_is_necessary_neural_collapse_is_not.html">平坦性は必要だが、ニューラル・コラプスはそうではない (Grokkingをプローブとして活用)</a><br>
 ●2025年<br>
-・2025/10/20★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20251020_general_agents_contain_world_models.html">汎用エージェントには世界モデルが含まれる</a><br>
+・2025/10/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20251020_general_agents_contain_world_models.html">汎用エージェントには世界モデルが含まれる</a><br>
 ・2025/09/06 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250906_lm_perplexity_predicts_scientific_surprise.html">言語モデルのパープレキシティは科学的驚きと変革的影響を予測する</a><br>
 ・2025/06/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20250619_learning_model_successors.html">モデル後継関数の学習(継続学習・生涯学習のニュータイプ？)</a><br>
 </p>
