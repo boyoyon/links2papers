@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.07885v1">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a></center></h1>
+
+<p>
+この論文（arXiv:2612.07885v1、タイトル『No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents』）は、国際的なAIコンペティション「ARC Prize 2026」（Kaggle開催）の2つの部門において、提出締切時点でそれぞれ世界2位（ARC-AGI-2）と世界1位（ARC-AGI-3）のパブリックスコアを記録したトップランクシステムの技術レポート（Technical Report）です。
+</p>
+
+<p>
+実務的・学術的な観点から見た本論文の位置づけは以下の通りです。
+</p>
+
+<h3>1. 「銀の弾丸はない」というシステム工学の実証（メインメッセージ）</h3>
+
+<p>
+論文タイトル（No Silver Bullets）が示す通り、最先端の推論ベンチマークでトップ成績を収めるためには、単一の画期的なアルゴリズムや巨大なプロンプトの工夫（銀の弾丸）ではなく、「モデル圧縮・推論エンジンの最適化・エージェントのワークスペース設計・スケジューリング」といった地味で補完的なエンジニアリングの積み重ねが不可欠であることを実証した実践知の集大成です。
+</p>
+
+<h3>2. 厳しい計算資源・オフライン制約下での「オープンモデル×コーディングエージェント」の最高峰事例</h3>
+
+<p>
+<strong>コンペの過酷な制約</strong><br>
+インターネット接続なし、オープンソースモデル限定、かつ限られたGPU（L4×4枚で12時間、またはRTX PRO 6000×1枚で9時間）という制約下での戦いです。
+</p>
+
+<p>
+<strong>アーキテクチャの革新</strong><br>
+176Bパラメータの「Qwen3.8-Flash-Next」をベースに、独自のエキスパート枝刈り（gEAN）・3ビット量子化・量子化認識蒸留（QAD）で圧縮し、推論エンジン（SGLang）の改造や投機的デコーディング（DFlash）を駆使して、最大128セッションの並行稼働と長大コンテキストの維持を実現しています。
+</p>
+
+<p>
+<strong>ツール実行とファイルベースの状態管理</strong><br>
+テキストで答えを出力させるのではなく、エージェント（Codex）にプログラムを書いて実行させ、仮説や検証結果をファイル（ワークスペース）に永続化させてコンテキスト圧縮を乗り切る手法がスコアを大きく押し上げたことを示しています。
+</p>
+
+<h3>3. 失敗事例・ネガティブ結果・測定の罠を赤裸々に公開した「透明性の高い記録」</h3>
+
+<p>
+通常の論文では成功事例ばかりが強調されますが、本レポートは「うまくいかなかった試み（Negative Results）」「撤回した結論（Retracted Conclusions）」「エラーを出さずに誤作動したサイレントバグ（Silent Failures）」に独立した章（第12章）を割いて詳細に記録しています。
+</p>
+
+<p>
+• 特に、強化学習（RL）は学習時の短い予算下ではスコアを伸ばしたものの、本番の長い推論予算下では一貫した汎化性能の向上につながらなかった（むしろ思考を急いで誤答が増える傾向があった）という率直な検証結果は、現在のLLMエージェント研究における重要な知見となっています。
+</p>
+
+<h3>4. コード・データセットの完全公開による再現性の担保</h3>
+
+<p>
+著者ら（Fields Model InitiativeのYi-Chia Chen氏、Simon Frieder氏）は、実際に提出したKaggleノートブック、改造版SGLang、学習データセット、およびエージェントの軌跡（Trajectory）を正確に記録する仕組み（TITO）をGitHubとHugging Faceで全面公開しており、後続のAIエージェント開発者や競技参加者にとってのリファレンス実装（手本）としての役割も担っています。
+</p>
+    </body>
+</html>

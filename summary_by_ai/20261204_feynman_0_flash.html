@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Feynman-0 Flash</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.07814v1">Feynman-0 Flash：科学タスクにおけるスケーラブルな強化学習に向けた第一歩</a></center></h1>
+
+<p>
+この論文（arXiv:2612.07814v1「Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks」）の位置づけは、「単一の科学分野（物理学）における大規模なエージェント型強化学習（RL）が、他の科学分野やコーディングタスクへも汎化・転移することを実証し、科学的AIエージェントのスケーラブルな学習手法の第一歩を示した研究」です。
+</p>
+
+<p>
+具体的な貢献や研究上の意義は以下の3点に整理できます。
+</p>
+
+<h3>1. 領域を超えた「転移性（汎化性能）」の証明</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+これまでの科学分野における強化学習（RL）は、単一ターンの質問応答や、特定の狭いドメイン内での学習・評価にとどまっており、ある科学分野での自律的な研究（エージェント型RL）の成果が他分野に波及するかは不明でした。
+</p>
+
+<p>
+<strong>本作の成果</strong><br>
+ベースモデル（GLM-5.3-Flash）に対し、物理学の研究タスクのみを用いてRL事後学習を行った結果、物理学（FrontierPhysics）だけでなく、他分野の科学ベンチマーク（Terminal-Bench-Science、SciCode、GPQA Diamond）や純粋なコーディングタスク（Terminal-Bench 4.0）の全5ベンチマークでスコアが向上しました。
+</p>
+
+<p>
+<strong>獲得された汎用スキル</strong><br>
+物理学タスクを通じて、「タスクの合格基準に対して自身の出力を自己検証する」「長時間の複雑な作業を粘り強く遂行する」といった、分野を問わない汎用的な研究行動が身についたことが示されています。
+</p>
+
+<h3>2. 高品質な検証器（Verifier）の設計と報酬ハッキングの徹底排除</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+100Bパラメータ超の大規模モデルに対し、実際の研究に近い長時間のコンテナ環境でプログラムテストによるRLを行った事例は少なく、また評価時の「報酬ハッキング（テストの改ざんや近道による不正合格）」の完全な監査を報告した先行研究はありませんでした。
+</p>
+
+<p>
+<strong>本作の成果</strong><br>
+物理学者らが作成した独自の研究環境において、正当な解法を弾く「報酬の否定（偽陰性）」と、不正解に報酬を与える「甘すぎる報酬（偽陽性）」の両方を防ぐ厳格なテストを設計しました。さらに学習中の監視と評価全試行の監査を行い、報酬ハッキングがゼロであることを確認しています。
+</p>
+
+<h3>3. コスト効率のフロンティア達成とオープンな基盤提供</h3>
+
+<p>
+<strong>高いコストパフォーマンス</strong><br>
+Rank-32のLoRAアダプターを用いた効率的な学習により、同等の性能を持つ他モデルと比較して1試行あたりのコストを大幅に抑え、オープンウェイトおよびクローズドモデルを含む35モデル中で「コスト効率のフロンティア（パレート最適）」を達成しています。
+</p>
+
+<p>
+<strong>今後のロードマップの起点</strong><br>
+名前の「0」が示す通り、これは物理ドメインから始めた「最初のステップ（First Steps）」という位置づけであり、今後は事前学習からのエンドツーエンドな学習や、フルファインチューニング、さらには他の科学ドメインへの拡張へとスケールさせていくための基礎となっています。
+</p>
+    </body>
+</html>
