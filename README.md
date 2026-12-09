@@ -28,6 +28,7 @@
 <p>
 ★：追加・変更項目<br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_why_does_dl_generalize.html">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_weight_space_reasoning.html">[WSP] 重み空間推論： コンピュータビジョンモデルの重みの読み書き</a><br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_nature_of_optimization_in_dl.html">深層学習における最適化の本質： パーシステントディセントのための勾配アライメントと特徴空間探索</a><br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_discovering_circuits.html">重み-活性化積の因数分解による回路の発見</a><br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_compressing_lean_proofs.html">簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する：リーマン予想に関する事例研究</a><br>
