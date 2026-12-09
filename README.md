@@ -31,6 +31,7 @@
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_imitation_imports_teachers_mistakes.html">模倣は教師の誤りを輸入し、 選択は生徒自身の誤りを定着させる</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_loop_vim.html">LoopViM: ループ型ビジュアルメモリ変換ツール</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_can_ai_do_visually_grounded_scientific_reasoning.html">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a><br>
+・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_unsupervised_discovery_of_individual_differences_with_nn.html">ニューラルネットワークを用いた個人差の教師なし発見</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
