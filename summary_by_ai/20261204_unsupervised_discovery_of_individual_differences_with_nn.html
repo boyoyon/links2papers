@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ニューラルネットワークを用いた個人差の教師なし発見</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="">ニューラルネットワークを用いた個人差の教師なし発見</a></center></h1>
+
+<p>
+この論文（arXiv:2612.08260v1、タイトル：Unsupervised Discovery of Individual Differences with Neural Networks）の位置づけは、心理学や計算論的精神医学における「解釈可能性」と「予測精度」のトレードオフを解消し、個人の行動特性（表現型）を教師なしで抽出する新しいニューラルネットワーク・フレームワーク（DIVA）を提案した研究です。
+</p>
+
+<p>
+従来のアプローチとの比較および学術的・実践的な位置づけは以下の通りです。
+</p>
+
+<h3>1. 従来手法のジレンマ（本研究が解決する課題）</h3>
+
+<p>
+行動科学において個人差を捉える手法は、これまで大きく2つに分かれており、それぞれに限界がありました。
+
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{アプローチ} & \text{代表例} & \text{強み} & \text{弱み（課題）} \\
+\hline
+
+\text{理論駆動型の} & \text{Q学習} & \text{パラメータ（学習率など）の} & \text{事前に仮説を設計する必要があり、} \\
+\text{認知モデル} & \text{モデルなど} & \text{意味が明確で解釈しやすい} & \text{予測精度が低い。タスク固有になりがち} \\
+\hline
+
+\text{汎用ニューラル} & \text{標準的な} & \text{データから直接学習するため} & \text{「個人の特性」と「環境（課題）の要因」が} \\
+\text{ネットワーク} & \text{RNNなど} & \text{予測精度が非常に高い} & \text{内部状態に混ざり合い（絡み合い問題）、} \\
+&&&\text{個人差を分離・解釈できない}\\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. 本研究の核となる貢献（DIVAの提案）</h3>
+
+<p>
+著者らは、これら2つのパラダイムの「いいとこ取り」をする DIVA（Disentangled Individual Variation Architecture） を導入しました。
+</p>
+
+<p>
+<strong>役割分担のアーキテクチャ</strong><br>
+個人の安定した特性を推論するネットワーク（IDRNN）と、全参加者に共通の意思決定ルールを担うネットワーク（CPRNN）を分離しました。
+</p>
+
+<p>
+<strong>教師なしでの表現型発見</strong><br>
+診断名や性格検査のスコアを与えなくても、行動データのみから「学習率」「精神疾患の診断群（うつ病・双極性障害など）」「ワーキングメモリ容量と探索傾向の軸」といった個人差を自律的に抽出できることを実証しました。
+</p>
+
+<p>
+<strong>タスク横断的な統合</strong><br>
+単一の課題に縛られず、複数の異なる課題（バンディット課題など）から得られた個人の行動データを統合し、未知の課題における行動まで予測可能にしました。
+</p>
+
+<h3>3. 学術史・分野における位置づけ</h3>
+
+<p>
+<strong>クロンバックの「2つの心理学」の統合</strong><br>
+論文の考察でも触れられている通り、1957年にリー・クロンバックが提唱した「実験心理学（状況の法則を探る）」と「相関心理学（個人差を探る）」の分断を計算論的に橋渡しする試みです。
+</p>
+
+<p>
+<strong>ニューウェルへの応答</strong><br>
+1973年にアレン・ニューウェルが指摘した「専門化した個別のタスクを超えて機能する統一的な認知モデルが必要である」という課題に対し、タスク間で個人の表現を共有・更新できる枠組みを提示しています。
+</p>
+
+<p>
+<strong>計算論的精神医学への応用基盤</strong><br>
+従来の「人間が定義したパラメータ」に頼らず、データ駆動で個人差の次元を発見できるため、精神疾患の新しいバイオマーカーや表現型（Computational Phenotyping）を探索するスケーラブルな基盤技術として位置づけられます。
+</p>
+    </body>
+</html>
