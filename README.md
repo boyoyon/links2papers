@@ -27,10 +27,21 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_why_does_dl_generalize.html">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_nature_of_optimization_in_dl.html">深層学習における最適化の本質： パーシステントディセントのための勾配アライメントと特徴空間探索</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_discovering_circuits.html">重み-活性化積の因数分解による回路の発見</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_compressing_lean_proofs.html">簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する：リーマン予想に関する事例研究</a><br>
+　　AIが大量に証明を行ったあと、どうしようか？<br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_hegel_machine.html">ヘーゲル・マシン：認識論的再帰的自己改善 ― 前提の歴史が理論そのものとなる場所</a><br>
+　　アウフハーベンを計算機上のグラフ操作として実装？<br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_why_and_when_does_random_reshufflingbeat_sgd.html">ランダムリシャッフルがSGDに勝つのはなぜ、そしていつなのか？</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_ai_swarms_and_democracy.html">AI群と民主主義：脅威、対策、そして機会に関する専門家の予測</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261107_photo_peel.html">PhotoPeel：写真を複数のレイヤーに分解する</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_armil.html">Armil： AIインフラストラクチャの検証可能な再帰的自己改善</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_imitation_imports_teachers_mistakes.html">模倣は教師の誤りを輸入し、 選択は生徒自身の誤りを定着させる</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_loop_vim.html">LoopViM: ループ型ビジュアルメモリ変換ツール</a><br>
 ・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_can_ai_do_visually_grounded_scientific_reasoning.html">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a><br>
+・2026/12/06★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261206_when_better_ai_negotiators_make_worse_markets.html">より優れたAI交渉者が市場を悪化させる時</a><br>
 ・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_unsupervised_discovery_of_individual_differences_with_nn.html">ニューラルネットワークを用いた個人差の教師なし発見</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
