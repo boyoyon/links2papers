@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>重み空間推論</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13259v1">重み空間推論： コンピュータビジョンモデルの重みの読み書き</a></center></h1>
+
+<p>
+この論文（Weight Space Reasoning: Reading and Writing Weights of Computer Vision Models）は、「重み空間学習（Weight Space Learning: WSL）」と「大規模言語モデル（LLM）のインコンテキスト推論」を融合させ、追加学習なしでニューラルネットワークの重みを読み書きする新しいアプローチ「重み空間推論（Weight Space Reasoning: WSR）」を提案・体系化した研究として位置づけられます。
+</p>
+
+<p>
+研究分野における主な位置づけは以下の3点に整理できます。
+</p>
+
+<h3>1. 従来の「重み空間学習（WSL）」の課題解決</h3>
+
+<p>
+<strong>従来の限界</strong><br>
+従来のWSL（SANEやWeightCLIPなど）では、モデルの精度予測や重み生成を行うために、大量の学習済みモデル群（モデルズー）を用意し、タスクやアーキテクチャごとに専用の予測器・生成器を別途トレーニングする必要がありました。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+事前学習済みの汎用LLMを「フリーズした（パラメータ更新しない）推論器」としてそのまま使い、プロンプトと少数の例示（Few-shot）だけでタスクを解きます。これにより、タスク固有の学習データを集めたり専用モデルを作ったりする手間を省く枠組みを提示しました。
+</p>
+
+<h3>2. LLMのコンテキスト長制限を突破する「表現方法」の比較検証</h3>
+
+<p>
+<strong>スケーラビリティの壁</strong><br>
+生の重み（数値の羅列）をLLMに入力するとトークン数が膨大になり、ResNet18のような中規模モデルですらコンテキストウィンドウに収まりません。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+「生の重み」「層ごとの重み統計量（平均・分散・分位数など）」「オートエンコーダによる学習済み埋め込み」の3つを体系的に比較しました。その結果、「層ごとの重み統計量」がトークンコストを劇的に抑えつつ、LLMが事前学習で得た知識（学習率や活性化関数が重みに与える影響など）と結びつけて推論しやすいため最も有効であることを明らかにしました。
+</p>
+
+<h3>3. 「少数データ領域（Low-data regime）」での優位性と「重み生成」の定量評価</h3>
+
+<p>
+<strong>既存手法との棲み分け</strong><br>
+TabPFNやXGBoostなどの従来ベースラインは、数百〜千個以上のラベル付きモデルがあれば高精度になりますが、数個（1〜10個）の例示しかない「少数データ領域」では機能しません。WSRはLLMの事前知識を活用することで、極めて少ない例示で従来手法を大きく上回る性能を出せることを示しました。
+</p>
+
+<p>
+<strong>先行研究からの発展</strong><br>
+先行するブログ記事等（Takehi et al., 2026）が単一モデルでの事例紹介（ケーススタディ）に留まっていたのに対し、本研究はオープンウェイトモデル（Qwen3.8）とフロンティアモデル（GPT-6 Astra, Claude Fable 5.1）を横断し、識別タスク（精度・ハイパーパラメータ・データセット予測）と生成タスク（MNIST分類器のゼロからの重み生成とフィードバックによる改善）を初めて定量的に評価したベンチマーク的な位置づけにあります。
+</p>
+    </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ランダムリシャッフルがSGDに勝つのはなぜ、そしていつなのか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.12053v1">ランダムリシャッフルがSGDに勝つのはなぜ、そしていつなのか？</a></center></h1>
+
+<p>
+この論文（arXiv:2612.12053v1『Why and When Does Random Reshuffling Beat SGD?』）の学術的な位置づけは、非可換行列AM-GM不等式（RS–GD不等式）におけるステップサイズの最適な閾値スケールを確定させ、COLT 2021の未解決問題を解決した点にあります。
+</p>
+
+<h3>1. 研究の背景と課題</h3>
+
+<p>
+<strong>実務と理論のギャップ</strong><br>
+機械学習において、復元抽出を行う通常の確率的勾配降下法（SGD）よりも、非復元抽出を行うランダムリシャッフリング（RR）の方が高速に収束することが経験的に知られていました。
+</p>
+
+<p>
+<strong>先行研究の限界</strong><br>
+この優位性は「行列版AM-GM不等式」の枠組みで研究されてきましたが、一般の半正定値行列では \(n \ge 5\) で反例が存在します。そこで、ステップサイズ \(\alpha \) が小さい（＝更新行列の条件数が小さい）場合に不等式が成り立つかという問題（COLT 2021の未解決問題）が提起されていました。従来の研究では、\(\alpha \lesssim 1/n\) や \(\alpha \lesssim 1/n^2\) といった保守的な条件の下でしか証明できていませんでした。
+</p>
+
+<h3>2. 本論文の主な貢献（ブレイクスルー）</h3>
+
+<p>
+<strong>「When（いつ勝つか）」の完全解明（最適スケールの確定）</strong><br>
+期待更新作用素のノルム比較（\(\Vert{}F\Vert{} \le \Vert{}G^n\Vert{}\)）において、RRがSGDを上回るための十分なステップサイズの上限を、従来の \(1/n^2\) から \(1/\sqrt{n}\)（\(\alpha \lesssim 1/\sqrt{n}\)）へと大幅に改善しました。さらに、この \(1/\sqrt{n}\) というオーダーが理論上の限界であり、これ以上改善できないことを反例の構成によって証明しました。
+</p>
+
+<p>
+<strong>「Why（なぜ勝つか）」の新たな数理的メカニズムの提示</strong><br>
+従来のテイラー展開による次数ごとの打ち切り分析（2次の行列分散 \(V_{M}\) のみに注目する手法）ではなく、置換の巡回構造（サイクル）に基づいて期待更新作用素を分解する新しいアプローチを導入しました。
+<div class="styleBullet">
+<ul><li>
+• サンプル間のペアワイズな相互作用（長さ2のサイクル）を全次数にわたって集約し、ウィックの公式（Wick's formula）を用いてガウス期待値として表現することで、それ自体が縮小写像（contraction）の性質を持つことを示しました。
+
+</li><br><li>
+
+• 長さ3以上の長いサイクル（残余項）の悪影響をステップサイズ \(\alpha \lesssim 1/\sqrt{n}\) で抑え込むことで、RRの収束の速さを説明しています。
+
+</li></ul></div>
+</p>
+
+<h3>3. AI活用に関する特記事項</h3>
+
+<p>
+論文末尾の「AI Disclosure」において、証明の構築に「GPT-6 Astra」の支援を受け、著者がその正しさを検証・書き直したことが明記されており、最先端の数学・機械学習理論の証明におけるAI活用事例としても特徴的な位置づけを持っています。
+</p>
+    </body>
+</html>

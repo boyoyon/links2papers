@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13303v1">簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する：リーマン予想に関する事例研究</a></center></h1>
+
+<p>
+この論文（arXiv:2612.13303v1）は、Levent AlpögeとClaudeによって作成されたリーマン予想（RH）の巨大な形式証明（Lean 4コード）を、人間の数学者が理解・検証できる形に忠実かつ簡潔に翻訳・圧縮する手法と、その成果物を提示した研究です。
+</p>
+
+<p>
+数学の新しい証明そのものを主張する論文ではなく、「AIや形式証明システムが生成した人間には読めない巨大証明を、どうすれば人間が読める『説明』に変換できるか」というAI・形式手法分野のケーススタディという位置づけです。
+</p>
+
+<h3>1. 研究の背景と目的</h3>
+
+<p>
+<strong>背景</strong><br>
+Levent Alpögeによるリーマン予想のLean証明は、コンピュータのカーネルによって正しさが検証されていますが、約71,000行のコードと29,836個の宣言から成り立っており、ファイル順に並んでいるため人間がそのまま読むことは不可能です。
+</p>
+
+<p>
+<strong>課題</strong><br>
+1行ずつ逐語訳すると膨大すぎて（約83.5万語）全体像が掴めず、単なる要約では論理の厳密な検証ができません。
+</p>
+
+<p>
+<strong>アプローチ</strong><br>
+「理解とは特定の読み手に向けた情報圧縮である（レート歪み理論）」と定義し、大学院生レベルの数学者を想定読者として、目的の異なる2段階の圧縮を行いました。
+</p>
+
+<h3>2. 主な成果物（2つの圧縮結果）</h3>
+
+<p>
+① Proof Breakdown（証明の内訳・局所的で無損失な圧縮）
+<div class="styleBullet">
+<ul><li>
+• ステップごとの正しさを検証するためのものです。
+</li><br><li>
+• 約3万個の宣言を113個の定理（10階層）に構造化し、各定理に1段落の要約と完全な証明文を与えています。
+</li><br><li>
+• 記述された自然言語の証明から、元のコードを見ない別のAIモデルがLeanで証明を再構築（コンパイル）できることで、厳密性と無損失性を担保しています。
+</li></ul></div>
+</p>
+
+<p>
+② Proof Roadmap（証明のロードマップ・大局的で有損失な圧縮）
+<div class="styleBullet">
+<ul><li>
+• 証明全体の見取り図を一目で把握するためのものです。
+</li><br><li>
+• 証明の核心を7つのボックス（約650語）にまとめ、直感に反する重要なステップ（テータリフトの連鎖による重複度の模倣や、連鎖の長さが \(\sqrt{x}\) で止まる理由など）を解説し、詳細は113個の定理へとリンクさせています。
+</li></ul></div>
+</p>
+
+<h3>3. 副次的な貢献と意義</h3>
+
+<p>
+<strong>元証明の記述ミスの発見</strong><br>
+Leanでの再構築プロセスを通じて、元の証明の論理エラーはゼロだったものの、定理の命名と実際の定義の不一致やドキュメントの不備など32個の問題点を特定しました。
+</p>
+
+<p>
+<strong>独立した人間による検証との一致</strong><br>
+数学者Olaf Holtzによる独立した手書きの解説論文（arXiv:2612.03144）と照合し、証明の計画や役割分担が矛盾なく一致することを確認しています。
+</p>
+
+<p>
+<strong>今後の意義</strong><br>
+今後AIが人間には追いきれない規模の数学的証明を生み出す時代において、「AIが証明した結果を人間がどう理解し、信頼するか」という課題に対する具体的なパイプラインを示した先駆的な研究と言えます。
+</p>
+    </body>
+</html>

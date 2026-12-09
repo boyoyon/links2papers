@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>PhotoPeel</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="">PhotoPeel：写真を複数のレイヤーに分解する</a></center></h1>
+
+<p>
+論文「PhotoPeel: Decomposing Photos into Multiple Layers」の主な位置づけは、事前学習済みのRGB-VAE（変分オートエンコーダ）を凍結（固定）したまま、特別なRGBA専用VAEや追加の透明度デコーダを学習させることなく、単一のサンプリング処理で高品質なマルチレイヤー分解と背景補完（インペインティング）を実現する拡散モデル手法です。
+</p>
+
+<p>
+この研究の学術的・技術的な位置づけは、以下の4つのポイントに整理できます。
+</p>
+
+<h3>1. アーキテクチャ上のブレイクスルー（凍結RGB-VAEの活用）</h3>
+
+<p>
+<strong>従来手法の課題</strong><br>
+従来の画像レイヤー分解手法（LayerDiffuseやRevealLayerなど）は、透明度（Alphaチャンネル）を扱うために専用の「RGBA-VAE」や「独立したAlphaデコーダ」を追加で学習させる必要があり、開発コストや複雑さが増していました。
+</p>
+
+<p>
+<strong>PhotoPeelの解決策</strong><br>
+Alphaマットを3チャンネルのグレースケール画像として複製し、既存の凍結されたRGB-VAEでRGBとAlphaを別々にエンコードしてチャンネル方向に結合します。これにより、追加のVAE学習ステージを完全に省きつつ、トークン数の増加を抑えて効率的な学習と推論を可能にしました。
+</p>
+
+<h3>2. データセット構築における貢献（PhotoPeel-170k）</h3>
+
+<p>
+<strong>従来データの課題</strong><br>
+実写画像から複数レイヤーとクリーンな背景のペアを収集するのは困難であり、既存の公開データセット（MuLAnの4.4万枚やRevealLayerの10万枚など）は規模や品質（残像や輪郭の荒さ）に課題がありました。
+</p>
+
+<p>
+<strong>PhotoPeelの貢献</strong><br>
+Gemma 4やZ-Image-Turboなどを組み合わせた自動パイプラインにより、17万シーン・39.6万個のRGBA前景レイヤーを含む大規模合成データセット「PhotoPeel-170k」を構築しました。遮蔽された（隠れた）部分を補完するアモーダル（amodal）レイヤーも含まれており、合成データのみの学習でも実写ベンチマークへ高い汎化性能を示しています。
+</p>
+
+<h3>3. タスクの双方向性（分解と融合の統一的表現）</h3>
+
+<p>
+<strong>背景処理の徹底</strong><br>
+単なる切り抜きではなく、選択されたオブジェクトの「影や反射」まで綺麗に除去した背景を一括生成します。
+</p>
+
+<p>
+<strong>レイヤー融合（Layer Fusion）への応用</strong><br>
+同じRGBA潜像表現とデータセットの入出力を入れ替えるだけで、背景画像に対してユーザー指定のRGBAレイヤーを自然な影や反射付きで合成する「レイヤー融合」タスクにもそのまま対応できる汎用性を示しています。
+</p>
+
+<h3>4. ベンチマークでの優位性（SOTAの達成）</h3>
+
+<p>
+背景インペインティング（OBER-Testなど）、マッティング（AM-2Kなど）、オブジェクト挿入・融合（OmniPaint-Benchなど）の計8つのベンチマークにおいて、既存の特化型モデルや最新のレイヤー分解モデル（RevealLayer、MagicQuill V2、Qwen-Image-Layeredなど）を上回る最高水準（SOTA）の性能と、約半分の推論時間・低メモリ消費を達成しています。
+</p>
+    </body>
+</html>

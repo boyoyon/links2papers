@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>深層学習はなぜ汎化するのか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13660v1">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a></center></h1>
+
+<p>
+この論文『Why Does Deep Learning Generalize? Coherent Fitting』（arXiv:2612.13660v1, 2026年12月公開）は、深層学習理論における最大の謎である「過剰パラメータ化されたモデルが、なぜランダムなラベルを100%暗記できるほどの表現力を持ちながら、構造化されたデータに対しては過学習せず汎化するのか（Zhang et al., 2017の問い）」に対し、非現実的な理論的仮定（無限幅や連続時間など）を一切置かずに直接答える統一的な理論フレームワークとして位置づけられます。
+</p>
+
+<p>
+論文の構成と既存研究との比較に基づき、この論文の学術的・技術的な位置づけは以下の4点に集約されます。
+</p>
+
+<h3>1. 既存理論の「理想化（サロゲート）」を排した実践的設定での直接証明</h3>
+
+<p>
+これまでの深層学習の汎化理論は、数学的な扱いやすさのために現実の学習設定を単純化したモデル（サロゲート）に依存してきました。本論文はそれら5つの理想化をすべて排除し、実際の有限幅ネットワーク・有限ステップ幅のミニバッチ交差エントロピーSGD（CE-SGD）を直接解析しています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{既存の理論アプローチ} & \text{従来の前提・限界} & \text{本論文（Coherent Fitting）} \\
+&&\text{の立ち位置}\\
+\hline
+
+\text{一様容量・} & \text{ランダムラベルの100%暗記を説明} & \text{ランダムラベル暗記と構造データ} \\
+\text{静的ノルム理論} & \text{できない} & \text{汎化の両方を説明} \\
+\hline
+
+\text{無限幅極限 (NTK /} & \text{ネットワーク幅 \(m \to \infty\) の漸近} & \text{有限幅のまま幅に依存しない容量} \\
+\text{Mean-Field / \(\mu \)P)} & \text{極限に依存} & \text{制限を証明} \\
+\hline
+
+\text{連続時間勾配流・} & \text{ステップサイズ \(\eta \to 0\) により} & \text{有限ステップサイズ \(\eta > 0\) の} \\
+\text{SDE近似} & \text{ミニバッチの順序効果を消去} & \text{非可換性を活用} \\
+\hline
+
+\text{線形ネットワーク・} & \text{交差エントロピー特有の指数関数} & \text{非線形 (ReLU/tanh) × 交差} \\
+\text{二乗誤差損失 (MSE)} & \text{的なマージン飽和を欠く} & \text{エントロピー損失で証明} \\
+\hline
+
+\text{合成データ} & \text{ガウス入力や特定のツリー文法} & \text{ラベルなしデータ分布のスペクトル} \\
+\text{生成モデル} & \text{などの強いデータ仮定を置く} & \text{ギャップのみを仮定} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. コアメカニズム：「Cancellation-Tensionラチェット」による段階的学習</h3>
+
+<p>
+本論文は、パラメータ空間の対称性（クロネッカー構造）とデータ空間の幾何学（重み付きデータラプラシアン \(\mathcal{L}_{U}\)）を、Cross-Hessian（交差ヘッシアン）と離散ホロノミー（ミニバッチの順序非可換性）という2つの橋渡し（Bridge）で結びつけました。
+</p>
+
+<p>
+<strong>構造化データの場合</strong><br>
+学習初期に有限ステップSGDとEdge of Stability（EoS）が「打ち消し張力（Cancellation Tension \(\tau _{k}\)）」を強く締め上げ、モデルの実効容量を幅に依存しない低ランク状態に制限して粗い共通特徴（Coarse）から先に学習させます。粗い特徴が交差エントロピー損失によって飽和（マージン獲得）すると、段階的に張力の制限が解除され（ラチェット機構）、細かい特徴（Fine）の学習へ不可逆的に移行するため、丸暗記の前に汎化ウィンドウが開きます。
+</p>
+
+<p>
+<strong>ランダムラベルの場合</strong><br>
+データ空間の谷（クラスター）とラベルが一致せず共通の勾配信号が相殺されるため、粗い特徴の飽和が起こらず、張力の段階的解除を経ずにいきなり高ランクな個別暗記へジャンプします。
+</p>
+
+<h3>3. 複数の重要研究潮流の統合</h3>
+
+<p>
+先行研究や2026年時点の最新研究（NeurIPS 2026など）で個別に議論されていた以下の現象を、単一の数学的枠組みに統合しています。<br>
+• 特異学習理論（SLT）・対称性 strata（渡辺澄夫、甘利俊一・福水健次ら）の動的拡張<br>
+• Edge of Stability (EoS) や大きな学習率のダイナミクス<br>
+• Coherent Gradients（コヒーレント勾配） と Spectral Bias（スペクトルバイアス）<br>
+• Grokking（グロッキング） における重み減衰（Weight Decay）の役割（\(\lambda=0\) の通常の汎化と、\(\lambda>0\) による非可換ドリフトを明確に分離）
+</p>
+
+<h3>4. 形式検証（Lean 4）による厳密性の担保</h3>
+
+<p>
+理論の代数・変分・離散力学の主要定理すべての核となる部分が、定理証明支援系 Lean 4 (Mathlib) によって sorry ゼロ（未証明の仮定なし）で機械的に形式検証されており、数学的厳密性が極めて高い点も大きな特徴です。
+</p>
+    </body>
+</html>
