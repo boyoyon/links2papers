@@ -70,6 +70,7 @@
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_illusory_motion_signals_emerge.html">視覚フローに基づいて訓練されたハエの視覚系のコネクトーム制約モデルにおいて、錯覚的な運動信号が出現する</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_sequence_level_score_centering.html">シーケンスレベルのスコアセンタリングがオフポリシーLLM強化学習を安定化させる</a><br>
+・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_formal_gen.html">FormalGen：構成設計のための物理的メカニズムのエージェントによる形式化と検証</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_insightpro.html">InsightPro：自律的な研究への第一歩としての凝縮されたドメイン知識</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_terrain_grounded_imagination.html">地形に基づいた想像力：世界モデルを通して知覚力のある脚の動きを訓練するためのレシピ</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
