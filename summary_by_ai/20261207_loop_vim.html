@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>LoopViM</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.11715v1">LoopViM: ループ型ビジュアルメモリ変換ツール</a></center></h1>
+
+(project page)　<a href="https://rover-xingyu.github.io/LoopViM/">https://rover-xingyu.github.io/LoopViM/</a><br>
+
+<p>
+本論文（LoopViM: Looped Visual Memory Transformer）は、「計算コストを抑えつつ、推論時の思考量（反復回数とメモリ容量）を柔軟に制御できる3D再構成・視覚推論モデル」という位置づけです。
+</p>
+
+<p>
+従来の視覚向けループ型Transformer（DVLTなど）が抱えていた「高精細な予測のために全トークンでグローバルなAttention（自己注意）を繰り返すと、計算量がトークン数の2乗（\(\mathcal{O}(RN^2)\)）で爆発する」という課題を解決しています。
+主な特徴と研究上の位置づけは以下の3点に集約されます。
+</p>
+
+<h3>1. 役割の分離による計算効率化（アーキテクチャの革新）</h3>
+
+<p>
+<strong>課題の解決</strong><br>
+従来のモデルでは、単一の密な（Dense）視覚トークン表現が「ピクセル単位の細かい予測」と「画像間の大域的な情報交換」の両方を担っていました。
+</p>
+
+<p>
+<strong>LoopViMのアプローチ</strong><br>
+細かい予測用の密な視覚特徴（Dense Visual State）はそのまま保持しつつ、画像間の情報交換の仲介役としてコンパクトな作業記憶（Working Memory）を分離して導入しました。
+</p>
+
+<p>
+<strong>効果</strong><br>
+情報交換の計算量を \(\mathcal{O}(RN^2)\) から \(\mathcal{O}(RNL)\)（\(L \ll N\)）へと大幅に削減し、1,000視点の大規模入力でも従来手法（DVLT）比で約3倍〜12倍の高速化を実現しています。
+</p>
+
+<h3>2. 単一モデルでの推論時計算量（Test-Time Compute）の制御</h3>
+
+<p>
+<div class="styleBullet">
+<ul><li>
+• LLMにおける「推論時の思考時間（Test-time compute）のスケーリング」の考え方を視覚タスクに持ち込んでいます。
+
+</li><br><li>
+
+• 2つの制御パラメータ: 学習済みの単一の重み（1つのチェックポイント）のまま、推論時に「メモリ容量（\(C\)）」と「反復回数（深さ \(R\)）」を自由に調整できます。
+
+</li><br><li>
+
+• 5つのプリセット: 計算予算に応じて low から max までの5段階のプリセットが用意されており、シーンの複雑さやハードウェアの制約に合わせて精度と速度のトレードオフを動的に切り替えられます。
+</li></ul></div>
+</p>
+
+<h3>3. マルチビュー3D再構成における新たなSOTA（精度と計算効率のフロンティア）</h3>
+
+<p>
+<div class="styleBullet">
+<ul><li>
+• DUSt3R、VGGT、MapAnything、DVLTといった既存のフィードフォワード型／反復型3D再構成モデルの系譜に連なります。
+
+</li><br><li>
+
+• すべてのプリセットで既存ベースラインよりも少ない計算量（TFLOPs）でありながら、中程度（med）以上の設定では点群精度・カメラ姿勢推定・深度推定のすべての指標で既存手法を上回る精度を達成しています（同等の計算量ならDVLTよりスコアが37.8%向上）。
+</li></ul></div>
+</p>
+    </body>
+</html>

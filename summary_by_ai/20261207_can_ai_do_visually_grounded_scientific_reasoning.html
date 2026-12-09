@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>AIは視覚に基づいた科学的推論を実行できるか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.11521v1">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a></center></h1>
+
+<p>
+この論文（『Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?』）は、AI（特に視覚言語モデル：VLM）の「単なる暗記（知識の検索）」と「視覚に基づく真の科学的推論（アブダクション：仮説形成）」を切り分けて評価するための新しいベンチマーク「COSMOS」を提案した研究という位置づけです。
+</p>
+
+<p>
+従来のベンチマークと比較した際の、この研究の独自性と学術的な意義は以下の通りです。
+</p>
+
+<h3>1. 研究の背景と解決した課題</h3>
+
+<p>
+これまでのAIの科学的推論テストには、2つの大きな課題がありました。
+</p>
+
+<p>
+<strong>知識の暗記による正解（ショートカット）</strong><br>
+現実世界の科学現象（例：虹の色の並び）を問う問題では、AIが画像をちゃんと見て推論していなくても、事前学習で暗記した教科書的な知識だけで正解できてしまいます。
+</p>
+
+<p>
+<strong>説明不可能な異常画像</strong><br>
+従来の「異常検知」データセット（WHOOPS!など）は常識外れな合成画像を使いますが、それらは特定の科学法則に基づいているわけではないため、「どの法則がどう変化した結果なのか」という科学的推論（仮説形成）をテストできませんでした。
+</p>
+
+<h3>2. 本論文のアプローチ：「Visual Deduction」と「COSMOS」</h3>
+
+<p>
+著者はこの課題を解決するため、COSMOS（Counterfactual Scientific Multimodal Space）というテストベッドを構築しました。
+</p>
+
+<p>
+<strong>反事実的（Counterfactual）な世界の生成</strong><br>
+現実の物理・化学・生物・地学・天文学の法則を1つだけ意図的に書き換え（例：「水の屈折率が波長とともに大きくなる」と仮定）、その結果として現実の風景がどう変化するかを演繹的に導き出して画像を生成します（例：色の並びが逆転した虹）。
+</p>
+
+<p>
+<strong>3段階の推論評価（アブダクションの診断）</strong><br>
+1枚の画像に対して、①異常があるか（Anomaly）、②どの法則が変わったか（Law）、③法則がどのような関数形に変わったか（Form）の3つをセットで問うことで、AIの推論プロセスを精密に診断します。
+</p>
+
+<h3>3. 明らかになった重要な知見（AIの現在地）</h3>
+
+<p>
+最新の19種類のVLMを評価した結果、現在のAIの限界が浮き彫りになりました。
+</p>
+
+<p>
+<strong>現実の事前知識（プライア）への強い偏り</strong><br>
+AIは反事実的な画像を見せられても、視覚情報を無視して「現実世界での正解」を答えてしまう傾向が極めて強いことがわかりました。
+</p>
+
+<p>
+<strong>ボトルネックは「視覚認識（パーセプション）」</strong><br>
+画像の代わりに「画像に何が写っているかのテキスト説明」を与えると正答率が劇的に跳ね上がることから、AIは科学知識や論理推論そのものができないのではなく、「自分の常識（事前知識）と矛盾する視覚情報をありのままに受け取り、推論に結びつけること」が最大の弱点であると結論づけています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は、「AIは科学を『理解』しているのか、それとも単に『暗記』しているだけなのか？」という問いに対し、科学法則を書き換えた合成画像を用いることで初めて厳密な検証を可能にしたベンチマーク論文です。
+</p>
+    </body>
+</html>
