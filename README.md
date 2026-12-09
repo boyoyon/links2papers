@@ -27,17 +27,21 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_feynman_0_flash.html">ファインマン-0 Flash：科学タスクにおけるスケーラブルな強化学習に向けた第一歩</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_armil.html">Armil： AIインフラストラクチャの検証可能な再帰的自己改善</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_imitation_imports_teachers_mistakes.html">模倣は教師の誤りを輸入し、 選択は生徒自身の誤りを定着させる</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_loop_vim.html">LoopViM: ループ型ビジュアルメモリ変換ツール</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_can_ai_do_visually_grounded_scientific_reasoning.html">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_feynman_0_flash.html">ファインマン-0 Flash：科学タスクにおけるスケーラブルな強化学習に向けた第一歩</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_flow_equivariant_state_space_model.html">フロー同変状態空間モデル</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_minimal_sharpness_of_linear_networks.html">線形ネットワークの最小シャープネス</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_successor_measure_based_framework_for_unsupervised_rl.html">後継者尺度に基づく教師なし強化学習のためのフレームワーク</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_manifold_weighted_nn.html">多様体重み付きニューラルネットワーク</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_ai_agent_can_self_govern.html">AIエージェントは自己統治が可能</a><br>
 　　DeepMind、人間が常時介入せずともAI同士でルールを執行し、不正やリソースの荒廃を防げることを実証した(らしい･･･)<br>
-・2026/12/03★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_building_nyc_with_agents.html">エージェントと共にニューヨークシティを築く</a><br>
+・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_building_nyc_with_agents.html">エージェントと共にニューヨークシティを築く</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_waiting_for_gödel.html">ゲーデルを待つ：自己改善エージェントは改善すること自体を改善するのか？</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_learning_to_learn_experiential_knowledge.html">経験的知識の学習方法を学ぶ</a><br>
 ・2026/12/03 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261203_scaling_laws_for_end_to_end_levjepa_pretraining.html">エンドツーエンドLeVJEPA事前学習のためのスケーリング法則： 計算効率とデータ効率に優れた表現学習</a><br>
