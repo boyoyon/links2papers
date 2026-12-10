@@ -27,23 +27,27 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_why_does_dl_generalize.html">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_weight_space_reasoning.html">[WSP] 重み空間推論： コンピュータビジョンモデルの重みの読み書き</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_nature_of_optimization_in_dl.html">深層学習における最適化の本質： パーシステントディセントのための勾配アライメントと特徴空間探索</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_discovering_circuits.html">重み-活性化積の因数分解による回路の発見</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_compressing_lean_proofs.html">簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する：リーマン予想に関する事例研究</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_recovery_transfer_and_forgetting_with_opd.html">オンポリシー蒸留によるリカバリ、転送、および忘却</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_ai4sci_bench.html">AI4Sci-Bench：AIエージェントのためのエンドツーエンドの科学タスク</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_many_sites_rich_gates.html">多数のサイト、豊富なゲート：層ごとのNグラム埋め込みによるLLMのスケーリング</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_training_lm_to_orchestrate_their_own_exploration.html">言語モデルが自ら探索をオーケストレーションできるように訓練する</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_why_does_dl_generalize.html">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_weight_space_reasoning.html">[WSP] 重み空間推論： コンピュータビジョンモデルの重みの読み書き</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_nature_of_optimization_in_dl.html">深層学習における最適化の本質： パーシステントディセントのための勾配アライメントと特徴空間探索</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_discovering_circuits.html">重み-活性化積の因数分解による回路の発見</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_compressing_lean_proofs.html">簡潔な証明を忠実かつ簡潔な 人間が理解できる数学的言語に圧縮する：リーマン予想に関する事例研究</a><br>
 　　AIが大量に証明を行ったあと、どうしようか？<br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_hegel_machine.html">ヘーゲル・マシン：認識論的再帰的自己改善 ― 前提の歴史が理論そのものとなる場所</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_hegel_machine.html">ヘーゲル・マシン：認識論的再帰的自己改善 ― 前提の歴史が理論そのものとなる場所</a><br>
 　　アウフハーベンを計算機上のグラフ操作として実装？<br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_why_and_when_does_random_reshufflingbeat_sgd.html">ランダムリシャッフルがSGDに勝つのはなぜ、そしていつなのか？</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_ai_swarms_and_democracy.html">AI群と民主主義：脅威、対策、そして機会に関する専門家の予測</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261107_photo_peel.html">PhotoPeel：写真を複数のレイヤーに分解する</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_armil.html">Armil： AIインフラストラクチャの検証可能な再帰的自己改善</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_imitation_imports_teachers_mistakes.html">模倣は教師の誤りを輸入し、 選択は生徒自身の誤りを定着させる</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_loop_vim.html">LoopViM: ループ型ビジュアルメモリ変換ツール</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_can_ai_do_visually_grounded_scientific_reasoning.html">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a><br>
-・2026/12/06★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261206_when_better_ai_negotiators_make_worse_markets.html">より優れたAI交渉者が市場を悪化させる時</a><br>
-・2026/12/04★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_unsupervised_discovery_of_individual_differences_with_nn.html">ニューラルネットワークを用いた個人差の教師なし発見</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_why_and_when_does_random_reshufflingbeat_sgd.html">ランダムリシャッフルがSGDに勝つのはなぜ、そしていつなのか？</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_ai_swarms_and_democracy.html">AI群と民主主義：脅威、対策、そして機会に関する専門家の予測</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261107_photo_peel.html">PhotoPeel：写真を複数のレイヤーに分解する</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_armil.html">Armil： AIインフラストラクチャの検証可能な再帰的自己改善</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_imitation_imports_teachers_mistakes.html">模倣は教師の誤りを輸入し、 選択は生徒自身の誤りを定着させる</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_loop_vim.html">LoopViM: ループ型ビジュアルメモリ変換ツール</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_can_ai_do_visually_grounded_scientific_reasoning.html">AIは、反事実的な世界において、視覚情報に基づいた科学的推論を行うことができるか？</a><br>
+・2026/12/06 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261206_when_better_ai_negotiators_make_worse_markets.html">より優れたAI交渉者が市場を悪化させる時</a><br>
+・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_unsupervised_discovery_of_individual_differences_with_nn.html">ニューラルネットワークを用いた個人差の教師なし発見</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_cléo.html">[RUA] クレオ：ロボットの利用からロボット開発エージェントへ</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_no_silver_bullets.html">トップランクのARC-AGI-2およびARC-AGI-3エージェントに特効薬はない</a><br>
 ・2026/12/04 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261204_simple_wam.html">シンプルな世界行動モデル</a><br>
@@ -82,7 +86,7 @@
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_software_engineering_after_human_comprehension.html">人間が理解できるレベルを超えたソフトウェアエンジニアリング？コードではなくチェック項目をレビューしよう</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_illusory_motion_signals_emerge.html">視覚フローに基づいて訓練されたハエの視覚系のコネクトーム制約モデルにおいて、錯覚的な運動信号が出現する</a><br>
 ・2026/12/01 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261201_sequence_level_score_centering.html">シーケンスレベルのスコアセンタリングがオフポリシーLLM強化学習を安定化させる</a><br>
-・2026/11/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_formal_gen.html">FormalGen：構成設計のための物理的メカニズムのエージェントによる形式化と検証</a><br>
+・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_formal_gen.html">FormalGen：構成設計のための物理的メカニズムのエージェントによる形式化と検証</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_insightpro.html">InsightPro：自律的な研究への第一歩としての凝縮されたドメイン知識</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_terrain_grounded_imagination.html">地形に基づいた想像力：世界モデルを通して知覚力のある脚の動きを訓練するためのレシピ</a><br>
 ・2026/11/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261130_are_ai_watermarks_valid.html">AI透かしは有効か？</a><br>
