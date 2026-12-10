@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>多数のサイト、豊富なゲート</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13575v1">多数のサイト、豊富なゲート：層ごとのNグラム埋め込みによるLLMのスケーリング</a></center></h1>
+
+<p>
+この論文（arXiv:2612.13575v1, NVIDIAのDavid Tarjan氏による）は、「GPUメモリ（HBM）の容量制限を超えつつ、計算コストや推論速度を犠牲にせずにLLMのパラメータ数をスケーリングさせる手法」を確立・発展させた研究として位置づけられます。
+</p>
+
+<p>
+既存手法の課題を整理・統合し、スケーリング則から実用的なSSDオフロード推論までを一貫して実証した点が特徴です。主な位置づけは以下の3点に集約されます。
+</p>
+
+<h3>1. 「第2のスパース性」の統合と決定版</h3>
+
+<p>
+LLMのパラメータ拡大において、MoE（Mixture-of-Experts）は計算量を抑えられますが、全エキスパートの重みを高速なGPUメモリに置く必要があります。これに対し、入力トークンIDから直接参照できる「埋め込みテーブル（Token/N-gram-indexed memory）」は、事前に必要な行を特定してCPUメモリやSSDから先読み（プリフェッチ）できる「第2のスパース性」として注目されています。
+</p>
+
+<p>
+本論文の提案手法 N-gram PLE は、先行する2大アプローチの「いいとこ取り」をして弱点を克服した統合モデルです。
+<div class="styleBullet">
+<ul><li>
+• Gemma 3n / Gemma 4 の PLE（Per-Layer Embeddings）: 全層に個別の埋め込みテーブルを持ち、隠れ状態によるチャネルごとのゲート（Per-channel gating）で読み出す強力な機構を持つが、単一トークン（1-gram）でしか検索できないため「行数を増やしてスケールさせる」ことができなかった。
+
+</li><br><li>
+
+• DeepSeek などの Engram / N-gramメモリ: 2-gramや3-gramのハッシュをキーにすることでテーブルを巨大化できるが、1〜2層にしか挿入せず、ゲートも単純なスカラー値であったため性能の伸びに限界があった。
+</li></ul></div></p>
+
+<p>
+N-gram PLEは、「1〜3-gramのキー（ハッシュ化による行数スケーリング）」と「全層でのチャネル別ゲート読み出し（PLEの表現力）」を組み合わせ、同等パラメータ数でEngramやPLE、STEMといった既存のあらゆる埋め込み拡張手法を上回る性能（1Bモデルの下流タスク平均でベースライン比+5.4ポイント、Engram比+4.7ポイント）を達成しました。
+</p>
+
+<h3>2. 「エキスパート vs 埋め込みテーブル」の最適配分とスケーリング則の提示</h3>
+
+<p>
+近年のフロンティアモデル（DeepSeek-V4.1-Flash、LongCat-2.0、Qwen3.8-Flash-Nextなど）でもN-gramメモリが採用され始めていますが、本研究は「どの層にいくつ置くべきか」「MoEのエキスパートと埋め込みテーブルをどう配分すべきか」という設計指針に明確な答えを出しています。
+</p>
+
+<p>
+<strong>多層配置の重要性</strong><br>
+1〜2層に集約すると性能が大きく落ち、多くの層（少なくとも1層おき程度）に分散させてコンテキスト依存のゲートを通すことが重要であるとアブレーション実験で証明しました。
+</p>
+
+<p>
+<strong>MoEとのトレードオフ</strong><br>
+総パラメータ数を固定したまま、MoEのルーティング対象エキスパートの25%をN-gram PLEテーブルに置き換えることで、同じ計算量（FLOPs）でもベースラインのMoEを上回る精度を出せることを示しました（7B MoEまで検証）。
+</p>
+
+<h3>3. 「SSDオフロード推論」の実用性の実証</h3>
+
+<p>
+従来のN-gramテーブル（Engramなど）をSSDに置くと、ランダムI/Oのオーバーヘッドが大きく実用的ではないという指摘（SemiAnalysisなどの分析）がありました。
+本研究では、「全層で共通のハッシュ関数を使い、あるキーに対する全層分のデータを連続した1レコードとしてパッキングする」というシステム面の工夫を導入しました。これにより、推論の最初の2層を計算している間にSSDからの読み出しを完全に隠蔽（パイプライン化）でき、H100環境での108Bパラメータのテーブル参照によるスループット低下をわずか3%程度に抑え、民生用PCのSSD帯域でも動作可能であることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+これまでの「トークン/N-gram埋め込みによるLLM拡張」の諸研究（GemmaのPLE、Engram、STEM、LongCatなど）を整理・統合し、「学習時のスケーリング効率」と「SSDを用いた低コスト・大容量な推論システム」の両面から実用レベルに引き上げたマイルストーン的な論文と言えます。
+</p>
+    </body>
+</html>

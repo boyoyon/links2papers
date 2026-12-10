@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>言語モデルが自ら探索をオーケストレーションできるように訓練する</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13552v1">言語モデルが自ら探索をオーケストレーションできるように訓練する</a></center></h1>
+
+<p>
+この論文（Training Language Models to Orchestrate Their Own Exploration, arXiv:2612.13552v1）の最大の貢献（位置づけ）は、LLMの推論時に計算量を増やしても新たな解法を探索しなくなる「探索の収縮（Exploration Contraction）」という課題を特定し、マルチエージェントの「探索の統括（オーケストレーション）」そのものをモデルに学習させるフレームワーク「LOrE」を確立した点にあります。
+</p>
+
+<p>
+これまでの推論スケーリング研究と比較すると、以下の3つの軸で明確な位置づけを持っています。
+</p>
+
+<h3>1. 「推論の深さ」から「明示的な探索の統括」へのパラダイムシフト</h3>
+
+<p>
+<strong>従来のアプローチと限界</strong><br>
+従来のテスト時計算（Test-Time Compute）のスケーリングは、単一の長い思考の連鎖（CoT）や、並列サンプリング・集約（RSAなど）、要約による反復（Reasoning Cacheなど）に頼っていました。しかし本論文は、これら既存の手法では思考が進むにつれて初期の方針に固執し、新しいアプローチを試す割合が急減する「探索の収縮（Exploration Contraction）」が起きることを実証しました。
+</p>
+
+<p>
+<strong>本論文の解決策</strong><br>
+「どの方向性を探索すべきかを決める役（Orchestrator）」と「実際にその方向で解を導く役（Executor）」を明確に分離するマルチエージェント環境（LOrEハーネス）を導入しました。
+</p>
+
+<h3>2. 「既存のLLMにやらせる」から「オーケストレーション行動の専用学習」へ</h3>
+
+<p>
+<strong>既存モデルの限界</strong><br>
+単に性能の高いLLM（DeepSeek-V4-FlashやQwen3.5-122Bなど）にプロンプトを与えて統括役をさせても、「自分で問題を解き始めてしまう」「重複した指示を出す」「早々に探索を打ち切る」といった悪癖（病理）があり、モデルサイズを大きくしても改善しないことを突き止めました。
+</p>
+
+<p>
+<strong>LOrEの学習手法</strong><br>
+既存の強化学習（RL）や並列エージェントRL（PARL）だけではこの悪癖を直せないため、以下の2段階の学習パイプラインを構築しました。
+
+<div class="styleBullet">
+<ul><li>
+① 合成データによる中間学習（Synthetic Midtraining）: 既存の統括役の思考プロセ
+スは使わず、良質な探索方針の選択・棄却プロセスを事後的に合成して学習させ、正しい「探索の事前分布（行動規範）」を植え付けます。
+
+</li><br><li>
+
+② マルチターン強化学習（Multi-turn RL）: 最終的な正解報酬に加え、初期段階に「重複のない前進的な方針」に対する探索ボーナスを与えることで、100万トークンを超えるテスト時計算でも探索が萎縮せず性能が伸び続けるモデル（LOrE-RL-9B / 27B）を実現しました。
+</li></ul></div>
+</p>
+
+<h3>3. 研究レベル・未解決領域へのベンチマーク拡張</h3>
+
+<p>
+• 従来の数学競技（IMOなど）だけでなく、2026年の最新理論計算機科学（TCS）の論文から抽出した研究レベルの証明問題ベンチマーク（TCSBench）を構築・公開しています。
+</p>
+
+<p>
+• 9Bや27Bといった比較的小規模なモデルにLOrEで学習させたオーケストレーターは、それ単体で高い性能を出すだけでなく、より巨大なモデル（DeepSeek-V4-Flashなど）を実行役（Executor）として指揮することで、巨大モデル自身が統括するよりも高いスコアを達成できることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は「LLMの推論スケーリングを阻む本質的なボトルネック（探索の収縮）を解明し、マルチエージェントの指揮能力そのものを事後学習（Midtraining + RL）で鍛えることで、未知の研究レベル課題に対する自律的な探索能力を飛躍させた」という重要な位置づけにあります。
+</p>
+    </body>
+</html>

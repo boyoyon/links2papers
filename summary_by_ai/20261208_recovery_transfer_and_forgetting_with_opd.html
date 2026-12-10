@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>オンポリシー蒸留によるリカバリ、転送、および忘却</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13544v1">オンポリシー蒸留によるリカバリ、転送、および忘却</a></center></h1>
+
+<p>
+この論文（Recovery, Transfer and Forgetting with On-Policy Distillation）の研究上の位置づけは、現代のLLMのポストトレーニング（事後学習）における「オンポリシー蒸留（OPD）」の挙動を、体系的かつ定量的に解明した初の包括的な実証研究という点にあります。
+</p>
+
+<p>
+具体的には、以下の3つの観点からその意義が位置づけられます。
+</p>
+
+<h3>1. 先行研究のギャップを埋める研究</h3>
+
+<p>
+これまでの研究には以下の限界がありました。
+</p>
+
+<p>
+<strong>従来のOPD研究の限界</strong><br>
+Agarwalら(2024)やGuら(2024)などの先行研究は、蒸留に使用したタスク（イン・ドメイン）の性能回復のみを評価しており、蒸留データに含まれない他の領域のスキルがどう変化するかは未検証でした。
+</p>
+
+<p>
+<strong>忘却（Forgetting）に関する研究の限界</strong><br>
+従来の忘却研究は単一モデル内でのRL（強化学習）とSFT（教師あり微調整）の比較にとどまっており、教師モデルからの「蒸留」における忘却は体系化されていませんでした。
+</p>
+
+<p>
+<strong>知識の転移（Transfer）の定量化不足</strong><br>
+Cloudら(2025)によってデータに含まれない教師の特性が生徒に伝播することは示唆されていましたが、教師の「専門スキル」がどの程度転移するのかは定量化されていませんでした。
+</p>
+
+<p>
+本論文はこれらを「回復（Recovery）」「転移（Transfer）」「忘却（Forgetting）」という3つの明確な指標に整理し、交絡因子（モデルの初期状態やタスクの重複など）を排除した実験設計で初めて定量化しました。
+</p>
+
+<h3>2. 実用的なポストトレーニング指針（レシピ）の確立</h3>
+
+<p>
+現在、大規模モデルの構築では、ドメインごとの専門家（エキスパート）モデルを個別に育成し、それらをOPDやマルチ教師OPD（MOPD）で1つの生徒モデルに統合する手法が主流（Kimi k3やMistral Large 4など）となっています。しかし、現場では「どのドメインのデータをどれだけ用意すべきか」「関係ない能力が失われないか」が手探り状態でした。
+本研究は実務家に対して以下の明確な指針を提供しています。
+</p>
+
+<p>
+<strong>高いサンプル効率</strong><br>
+トークン数やタスクの難易度ではなく「プロンプト数」が重要であり、約3,000件のイン・ドメインプロンプトがあれば教師の性能の90%以上を回復できること。
+</p>
+
+<p>
+<strong>非明示的なスキル転移</strong><br>
+蒸留データに含まれない教師の別ドメインのスキルも、約半分（55%）が自動的に生徒へ転移すること（ただし、教師の望ましくないバイアスも転移するリスクがあるという警告も含む）。
+</p>
+
+<p>
+<strong>忘却への耐性</strong><br>
+学習ステップを増やしても、対象外の領域での破滅的忘却は起きないため、安全にスケールできること。
+</p>
+
+<h3>3. 手法間の優位性の明確化</h3>
+
+<p>
+単一教師のOPDだけでなく、マルチ教師（MOPD）、異なるモデルサイズ間の蒸留（30Bから4Bへ）、さらにはSFT教師との比較やオフライン蒸留との比較まで網羅しています。これにより、「オフライン蒸留やSFT教師からの蒸留よりも、RL教師を用いたOPDの方が『転移』の効率が圧倒的に高い」という、OPDを採用すべき理論的・実証的根拠を強く裏付けています。
+</p>
+    </body>
+</html>
