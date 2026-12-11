@@ -20,7 +20,7 @@
 </p>
 <br>
 <p>
-気になる (<a href="summaries_by_ai.html">AIに解説して貰った</a>。素人には真偽判らず･･･)<br>
+気になる (<a href="https://boyoyon.github.io/links2papers/summaries_by_ai.html">AIに解説して貰った</a>。素人には真偽判らず･･･)<br>
 <p>
 [<a href="https://boyoyon.github.io/Glossary_and_Papers/Glossary_and_Papers.html#WSP">WSP</a>] Weight-Space Programming (LLMが他のネットワークの重みを直接編集してバグ修正、性能改善)<br>
 [<a href="https://boyoyon.github.io/Glossary_and_Papers/Glossary_and_Papers.html#RUA">RUA</a>] Robot-use Agent (ロボットを使うエージェント。ロボットがエージェントを使う訳ではない)<br>
