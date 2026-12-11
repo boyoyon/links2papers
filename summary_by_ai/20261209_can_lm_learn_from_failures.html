@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>言語モデルは、テスト時の失敗のみから学習できるか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.15433v1">言語モデルは、テスト時の失敗のみから学習できるか？</a></center></h1>
+
+<p>
+本論文（Can Language Models Learn from Failures Alone at Test Time?）は、従来のテスト時学習（Test-Time Training: TTT）が前提としていた「細かいスコア（スカラー報酬）」を一切使わず、「失敗（不正解）のみ」のフィードバックから推論時に言語モデルを適応させる新しい研究領域（Failure-only TTT）を切り拓いた先駆的な位置づけにあります。
+</p>
+
+<p>
+研究の背景や従来手法との比較から見た、本論文の具体的な立ち位置は以下の通りです。
+</p>
+
+<h3>1. 従来研究との違い（研究上のギャップ）</h3>
+
+<p>
+推論時の計算量を増やして回答精度を高めるアプローチには、大きく2つの流れがありましたが、本論文はその死角を埋めています。
+
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+\text{アプローチ} & \text{パラメータ} & \text{必要な} & \text{課題・限界} \\
+\text{} & \text{更新} & \text{フィードバック} & \text{} \\
+\hline
+
+\text{テスト時} & \text{なし} & \text{不要（または最} & \text{同じ間違いを繰り返しやすく、難問} \\
+\text{スケーリング} & \text{（固定）} & \text{終的な正誤のみ）} & \text{では試行回数を増やしても解けない。} \\
+\text{(Self-Consistency, } & \text{} & \text{} & \text{} \\
+\text{ToT 等)} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{従来のテスト} & \text{あり} & \text{細かい連続値} & \text{「どの失敗が正解に近いか」の順位付けが} \\
+\text{時学習 (TTT)} & \text{} & \text{スコア} & \text{必要。全試行が失敗（報酬ゼロ）だと勾配} \\
+\text{(TTT-Discover 等)} & \text{} & \text{(例：コードの実} & \text{が消失し学習できない。} \\
+\text{} & \text{} & \text{行速度など)} & \text{} \\
+\hline
+
+\text{本論文 } & \text{あり} & \text{「失敗」の二値} & \text{正解が1つも出ない段階から、失敗データ} \\
+\text{(Failure-only} & \text{} & \text{判定のみ} & \text{のみを糧に探索方向を修正できる。} \\
+\text{ TTT)} & \text{} & \text{} & \text{} \\
+\text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. 理論・手法面での貢献</h3>
+
+<p>
+「失敗のみから学ぶ」という設定において、既存手法の限界を明らかにし、新しい最適化フレームワークを確立しました。
+</p>
+
+<p>
+<strong>既存手法の網羅的なベンチマーク化</strong><br>
+これまで別の文脈で使われていた Unlikelihood Training（UL）や自己蒸留（SDPO）、負例強化学習（NSR）などを「失敗のみのTTT」へ初めて適応させ、比較基盤を作りました。
+</p>
+
+<p>
+<strong>新手法「CoRed」の提案</strong><br>
+単純に不正解の文章の確率を下げる（UL）と、推論途中の「正しく自信のある計算ステップ（高確率トークン）」まで過剰に罰してモデルが崩壊する問題を指摘しました。これを解決するため、不確実な分岐点（低確率トークン）へのペナルティを相対的に強める SMO（Smoothed Unlikelihood Objective） と、元のモデルからの逸脱を抑える KL制約 を組み合わせた Controlled Redistribution（CoRed） を提案しました。
+</p>
+
+<h3>3. 実用上の意義</h3>
+
+<p>
+<strong>検証コストが高いタスクへの応用</strong><br>
+プログラムの実行テストや数学の厳密な検証、あるいは人間の専門家による評価など、「1回の試行・検証に高いコストがかかる難問」において、少ない試行回数（高いサンプル効率）で最初の正解に到達できる実用的な道筋を示しました。
+</p>
+    </body>
+</html>

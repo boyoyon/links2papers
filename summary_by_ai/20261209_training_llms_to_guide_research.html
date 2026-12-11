@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>AI研究論文を研究することで、研究を指導する LLM の育成を行う</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.15445v1">AI研究論文を研究することで、研究を指導する LLM の育成を行う</a></center></h1>
+
+<p>
+この論文（『Training LLMs to Guide Research by Studying AI Research Papers』、提案手法：PESTO）の研究分野における位置づけは、「実際のコード実行や実験を伴う高コストな強化学習（RL）を行わずに、既存のAI論文の論理構造から抽出した代替タスク（サロゲートタスク）によって、LLMの『研究指導能力（アイデア創出・実験設計・結果分析）』を向上させる新しい学習パラダイム」です。
+</p>
+
+<p>
+従来のAI研究者（AI Scientist）や関連研究と比較すると、以下の3つの点で明確な差別化と貢献があります。
+</p>
+
+<h3>1. 従来手法との比較（なぜ新しいのか）</h3>
+
+<p>
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{アプローチ} & \text{代表的な従来手法} & \text{課題・限界} & \text{本論文（PESTO）の位置づけ} \\
+\hline
+
+\text{実行ベースのRL} & \text{AI Scientist 等} & \text{実験の実装・実行に数日単位の} & \text{訓練時に実験を実行しない。} \\
+\text{(Execution-} & \text{} & \text{時間と膨大な計算コストがかか} & \text{論文内の論理的つながりを} \\
+\text{grounded RL)} & \text{} & \text{る。また、実験の失敗が「どの} & \text{「短期間の意思決定タスク」} \\
+\text{} & \text{} & \text{意思決定のせいか」特定しづら} & \text{に分解することで、低コスト・} \\
+\text{} & \text{} & \text{い。} & \text{高スケーラブルに学習させる。} \\
+\hline
+
+\text{論文ベースの} & \text{PaperGym, } & \text{論文の背景から「研究計画} & \text{論文を依存関係グラフ} \\
+\text{計画生成} & \text{GIANTS 等} & \text{全体」を一度に生成させるなど} & \text{（DAG）に変換し、「ギャップ} \\
+\text{(Paper-based} & \text{} & \text{粒度が粗く、個々の意思決定の} & \text{特定」「手法提案」「実験設計」} \\
+\text{planning)} & \text{} & \text{質を細かく評価・最適化しにく} & \text{「結果分析」といった個別の意思} \\
+\text{} & \text{} & \text{い。} & \text{決定単位に細分化して学習する。} \\
+\hline
+
+\text{単なるSFT / } & \text{論文テキスト} & \text{論文は「最終的にうまくいった} & \text{参照回答から作成した「評価基} \\
+\text{継続事前学習} & \text{での追加学習} & \text{完成品」しか書かれていないた} & \text{準（ルーブリック）」を用いた強} \\
+\text{(SFT / CPT)} & \text{} & \text{め、試行錯誤や意思決定のプロ} & \text{化学習（RL）を行うことで、多} \\
+\text{} & \text{} & \text{セスが身につかない（実験でも} & \text{様なアプローチを許容しつつ質} \\
+\text{} & \text{} & \text{ベースモデルよりスコアが低} & \text{の高い推論を引き出す。} \\
+\text{} & \text{} & \text{下）。} & \text{} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. 技術的なコア（3つの柱）</h3>
+
+<p>
+① <strong>論文の依存関係グラフ化とタスク分解</strong><br>
+ICML/ICLR/NeurIPSやarXivの約1万本の論文を構造化し、「先行研究 → 課題（ギャップ）」「手法 → 実験設計」といった局所的な意思決定問題（QAタスク）を約33万件自動生成しています。
+</p>
+
+<p>
+② <strong>洗練されたルーブリック報酬（Refined Rubrics）</strong><br>
+単一の正解に縛られないよう、参照回答から10個の二値評価基準（ルーブリック）を作成し、複数モデルの回答を使って「曖昧すぎる基準」や「厳しすぎる基準」を修正した上でRLの報酬として使っています。
+</p>
+
+<p>
+③ <strong>「実行なし訓練」から「実行あり研究」への転移（Transfer）の証明</strong><br>
+最も重要な学術的貢献は、「紙の上のQA（サロゲートタスク）で訓練したモデルが、実際にコードを書いて実験を回すオープンエンドな研究タスク（nanoGPTの改善や未学習のICML 2026採択論文の拡張など）でも優れた成果を出す」ことを実証した点です。
+</p>
+
+<h3>3. 今後の研究における役割（ロードマップ上の位置づけ）</h3>
+
+<p>
+著者らは、PESTOを完全自律型AI研究者の「最終形態」ではなく、「本格的なエージェント型RL（実際に実験を回して学習する段階）に入る前の、極めて効率的な事前準備フェーズ（Preparatory Stage）」として位置づけています。人間がまず論文を読んで研究の作法や勘所を身につけてから実際の実験に臨むのと同じプロセスを、LLMのポストトレーニングに持ち込んだ研究と言えます。
+</p>
+    </body>
+</html>
