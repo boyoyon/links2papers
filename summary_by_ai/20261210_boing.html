@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>BOING</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.15950v1">BOING: 情報幾何学を用いたベイズ最適化の最適化</a></center></h1>
+
+<p>
+この論文（『BOING: Optimizing Bayesian Optimization with Information Geometry』）は、高次元ベイズ最適化（HDBO）における最大の計算ボトルネックである「獲得関数（AF）の最適化」を、情報幾何学を用いて劇的に高速化する新しいフレームワークを提案した研究という位置づけです。
+</p>
+
+<p>
+従来の手法と比較した際の技術的な立ち位置と主な貢献は以下の通りです。
+</p>
+
+<h3>1. 研究の背景と課題（なぜ重要か）</h3>
+
+<p>
+<strong>高次元でのボトルネック</strong><br>
+ベイズ最適化（BO）において入力次元が高くなると、サロゲートモデル（ガウス過程など）の学習よりも、次の探索点を選ぶための獲得関数の最大化（L-BFGSやAdamなどの反復的な勾配法）に膨大な計算時間がかかるという問題がありました。
+</p>
+
+<p>
+<strong>従来手法の限界</strong><br>
+TuRBOやFITRなどの信頼領域（Trust-Region）ベースの手法でも、領域内の最適化には反復計算が必要であり、逐次的な勾配評価が高速化の妨げになっていました。
+</p>
+
+<h3>2. 本論文のコアアイデア（技術的ブレイクスルー）</h3>
+
+<p>
+<strong>探索空間の次元削減（入力空間 \(\rightarrow \) 統計多様体）</strong><br>
+多くの獲得関数が「入力 \(\mathbf{x}\)」そのものではなく、サロゲートモデルが出力する「予測分布のパラメータ（ガウス過程なら平均と分散の2次元）」のみに依存することに着目しました。
+</p>
+
+<p>
+<strong>反復不要（Iteration-free）の1次元探索</strong><br>
+高次元の入力空間で勾配法を回す代わりに、低次元の予測多様体上で信頼領域内の最適化を行います。情報幾何学（フィッシャー情報行列など）の制約を用いることで、この最適化が1次元単体（1-D simplex）上のシンプルなグリッドサーチに帰着することを示しました。
+</p>
+
+<p>
+<strong>GPUによる完全並列化</strong><br>
+反復計算が不要になったため、多数の初期点や信頼領域の半径に対する探索をGPU上で一括並列処理でき、最適解をヤコビアンの擬似逆行列で入力空間へ射影し直します。
+</p>
+
+<h3>3. 実用上のインパクト（実験結果からの評価）</h3>
+
+<p>
+<strong>圧倒的な計算速度</strong><br>
+BoTorchの標準であるL-BFGSなどの従来手法と比較して、最適化の精度（最終的な目的関数の値）を維持または上回りつつ、獲得関数の最適化時間を数倍〜100倍以上高速化しました。
+</p>
+
+<p>
+<strong>汎用性の高さ</strong><br>
+ピーク時のGPUメモリ使用量は従来手法と同等に抑えられており、微分可能なサロゲートモデルと獲得関数（LogEI, GIBBON, MESなど）であれば幅広く適用可能な汎用フレームワークとなっています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は「高次元ベイズ最適化の『計算が遅い』という実用上の壁を、情報幾何学の理論によって『GPU並列可能な1次元探索』へと変換することで打破した、計算効率と最適化性能を両立する新しい標準候補の提案」と位置づけられます。
+</p>
+    </body>
+</html>

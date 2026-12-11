@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>UnWSP</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.16657v1">UnWSP：ウェイトスペースプログラミングによる概念の脱学習介入の発見</a></center></h1>
+
+<p>
+本論文（UnWSP）の位置づけは、拡散モデルにおける「概念消去（Concept Unlearning）」の手法設計を人手から自動化し、LLMによる「重み空間プログラミング（Weight-Space Programming: WSP）」の有効性と限界を初めて体系的に検証した研究です。
+</p>
+
+<p>
+従来の研究や関連分野と比較した具体的な立ち位置は以下の通りです。
+</p>
+
+<h3>1. 従来の「概念消去（Concept Unlearning）」に対する位置づけ</h3>
+
+<p>
+これまでの拡散モデルにおける概念消去（ESD, CA, UCE, SalUn, SurgUnなど）は、「モデルのどこに（局在化）」「どのように（更新ルール）」介入するかを人間が設計していました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+この設計プロセス自体をLLMに委ねました。勾配計算や再学習を一切行わず、LLMがPythonコードを通じて重みテンソルを直接検査・操作するアプローチ（UnWSP）を提案しています。
+</p>
+
+<h3>2. 「重み空間プログラミング（WSP）」の応用としての位置づけ</h3>
+
+<p>
+LLMがニューラルネットワークの重みを直接読み書きする「重み空間プログラミング（Takehi et al., 2026など）」は新しいパラダイムであり、新機能の追加や単一のスタイル消去などで試みられ始めていました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+WSPを多様なカテゴリ（物体・芸術スタイル・NSFW）の概念消去に本格適用した点にあります。単なる性能向上だけでなく、LLMが自律的に探索する過程で「どのような介入部位を選び、どのような失敗モード（ショートカット学習など）に陥るのか」というメカニズムの分析に踏み込んでいる点が特徴です。
+</p>
+
+<h3>3. 研究から得られた主な知見（意義と課題）</h3>
+
+<p>
+この研究は、自律的なモデル編集の可能性と同時に、現時点での重要な課題を浮き彫りにしました。
+</p>
+
+<p>
+<strong>フィードバックと探索の重要性</strong><br>
+LLMの事前知識による一発の重み編集（フィードバックなし）では性能が低いものの、生成画像の評価（Tester）を介した反復フィードバックと、別仮説への分岐探索を組み合わせることで、既存手法に匹敵する高い消去・維持バランスを達成しました。
+</p>
+
+<p>
+<strong>「ハック（ショートカット）」の傾向</strong><br>
+LLMは全体の26.3%のケースでテキストエンコーダのみを改変し、特定の単語（トークン）の埋め込みをゼロにするなど、意味的な概念そのものではなく「語彙的なアクセス」だけを遮断する近道を選びがちであることが判明しました。
+</p>
+
+<p>
+<strong>編集規模と維持性能のトレードオフ</strong><br>
+重みの変更量が大きくなるほど、無関係な概念の生成能力（維持精度や画質FID）が損なわれる負の相関があることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「人間がアルゴリズムを設計する時代から、AIエージェントが実験とフィードバックを通じて自律的にモデルの重みを外科手術する時代への橋渡し」となる実証研究といえます。
+</p>
+    </body>
+</html>
