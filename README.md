@@ -27,6 +27,9 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_boing.html">BOING: 情報幾何学を用いたベイズ最適化の最適化</a><br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_memory_formation_and_organization.html">適応型機械ネットワークにおける記憶の形成と組織化</a><br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_unwsp.html">[WSP] UnWSP：ウェイトスペースプログラミングによる概念の脱学習介入の発見</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_weight_space_misfolding.html">[WSP] 重量空間の折り畳みミス</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_what_can_a_reservoir_compute.html">リザーバーは何を計算できるのか？ 量子力学から計算構造を明らかにする</a><br>
 ・2026/12/09★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_on_the_science_of_autonomous_research_and_discovery.html">自律的な研究と発見の科学についてⅠ</a><br>
