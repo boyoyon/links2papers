@@ -27,27 +27,19 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_boing.html">BOING: 情報幾何学を用いたベイズ最適化の最適化</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_memory_formation_and_organization.html">適応型機械ネットワークにおける記憶の形成と組織化</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_unwsp.html">[WSP] UnWSP：ウェイトスペースプログラミングによる概念の脱学習介入の発見</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_weight_space_misfolding.html">[WSP] 重量空間の折り畳みミス</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_what_can_a_reservoir_compute.html">リザーバーは何を計算できるのか？ 量子力学から計算構造を明らかにする</a><br>
-・2026/12/09★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_on_the_science_of_autonomous_research_and_discovery.html">自律的な研究と発見の科学についてⅠ</a><br>
-・2026/12/09★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_omni_syntax.html">OmniSyntax：エージェントのための統一されたマルチモーダル表現としてのコード</a><br>
-・2026/12/09★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_training_llms_to_guide_research.html">AI研究論文を研究することで、研究を指導する LLM の育成を行う</a><br>
-・2026/12/09★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_can_lm_learn_from_failures.html">言語モデルは、テスト時の失敗のみから学習できるか？</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_lets_fail_step_by_step.html">段階的に失敗してみよう：信頼できる劣等教師による、より良い対照的蒸留法</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_back_to_structure.html">構造に戻る：潜在グラフ表現を用いたワールドモデルにおけるオブジェクト状態予測の精緻化</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_emotion_activation_steering_across_languages.html">言語を超えた感情活性化の制御：共通の幾何学、一貫性、転移、および副作用</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_llm_can_edit_robot_policies_in_weight_space.html">[WSP] 大規模言語モデルは、重み空間でロボットポリシーを編集できる</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_label_free_consistency_correction_for_w2s_generalization.html">弱汎化から強汎化へのラベルフリー一貫性補正</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_proof_or_hack.html">証明か、それともハッキングか？ ハッキングは伝染するが、知性はそうではない</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_skill_discovery.html">AIモデルにおける新たな 超越様式としてのスキル発見</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_recovery_transfer_and_forgetting_with_opd.html">オンポリシー蒸留によるリカバリ、転送、および忘却</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_ai4sci_bench.html">AI4Sci-Bench：AIエージェントのためのエンドツーエンドの科学タスク</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_many_sites_rich_gates.html">多数のサイト、豊富なゲート：層ごとのNグラム埋め込みによるLLMのスケーリング</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_training_lm_to_orchestrate_their_own_exploration.html">言語モデルが自ら探索をオーケストレーションできるように訓練する</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_why_does_dl_generalize.html">深層学習はなぜ汎化するのか？一貫性のあるフィッティング</a><br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_atlas.html">アトラス：自己回帰ビュー合成：再構築から生成まで</a><br>
+・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_scaling_looped_lm.html">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a><br>
+・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_nanolize_code_with_agents.html">エージェントを使ったコードのナノ化</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_boing.html">BOING: 情報幾何学を用いたベイズ最適化の最適化</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_memory_formation_and_organization.html">適応型機械ネットワークにおける記憶の形成と組織化</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_unwsp.html">[WSP] UnWSP：ウェイトスペースプログラミングによる概念の脱学習介入の発見</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_weight_space_misfolding.html">[WSP] 重量空間の折り畳みミス</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_what_can_a_reservoir_compute.html">リザーバーは何を計算できるのか？ 量子力学から計算構造を明らかにする</a><br>
+・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_on_the_science_of_autonomous_research_and_discovery.html">自律的な研究と発見の科学についてⅠ</a><br>
+・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_omni_syntax.html">OmniSyntax：エージェントのための統一されたマルチモーダル表現としてのコード</a><br>
+・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_training_llms_to_guide_research.html">AI研究論文を研究することで、研究を指導する LLM の育成を行う</a><br>
+・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_can_lm_learn_from_failures.html">言語モデルは、テスト時の失敗のみから学習できるか？</a><br>
 　：
 </p>
 <br>
