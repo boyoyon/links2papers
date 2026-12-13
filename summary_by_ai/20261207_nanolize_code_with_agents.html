@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>エージェントを使ったコードのナノ化</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.10354v1">エージェントを使ったコードのナノ化</a></center></h1>
+
+<p>
+この論文『nanolize Code with Agents』は、AIコーディングエージェントのトークン消費量と認知負荷を削減するために、肥大化した既存リポジトリをゼロからコンパクトに書き直す（ナノ化する）フレームワークとして位置づけられています。
+</p>
+
+<p>
+従来のリポジトリ変換・最適化手法と比較した際の、研究上の位置づけと特徴は以下の通りです。
+</p>
+
+<h3>1. 解決しようとする課題（背景）</h3>
+
+<p>
+<strong>コードの肥大化によるAIコスト増</strong><br>
+長年の機能追加や互換性レイヤーの蓄積に加え、エージェントによるコード生成がその肥大化を加速させています。
+</p>
+
+<p>
+<strong>単純圧縮の限界</strong><br>
+行数を減らすだけの圧縮では構造的な複雑さは解消されず、AIエージェントがコードを理解・修正・実行する際のトークンコストが下がりません。
+</p>
+
+<h3>2. 既存パラダイムとの違い（新規性）</h3>
+
+<p>
+論文内の比較表（Table 4）では、既存手法と明確に区別されています。
+
+\[
+\begin{array}{|l|l|l|l|l|}
+\hline
+
+\text{手法・パラダイム} & \text{既存の} & \text{機能選択} & \text{テスト隔離} & \text{主な目的} \\
+\text{} & \text{ファイル構造} & \text{} & \text{ (不正防止)} & \text{} \\
+\hline
+
+\text{インプレース・} & \text{維持して編集} & \text{非対応} & \text{なし} & \text{保守性の向上} \\
+\text{リファクタリング} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{ソフトウェアの} & \text{維持して削除} & \text{対応} & \text{なし} & \text{バイナリサイズの縮小} \\
+\text{デブロート} & \text{} & \text{} & \text{} & \text{} \\
+\text{ (不要削除)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{仕様からの} & \text{新規作成} & \text{非対応} & \text{なし} & \text{仕様通りの新規実装} \\
+\text{新規生成} & \text{} & \text{} & \text{（テスト可視）} & \text{} \\
+\text{ (Commit0等)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{人手による} & \text{新規作成} & \text{対応} & \text{対象外} & \text{人間の理解・学習用} \\
+\text{最小化実装} & \text{（手動）} & \text{} & \text{} & \text{} \\
+\text{(nanoGPT等)} & \text{} & \text{} & \text{} & \text{} \\
+\hline
+
+\text{nanolize} & \text{ゼロから} & \text{対応} & \text{あり} & \text{エージェントの} \\
+\text{（本研究）} & \text{再構築} & \text{} & \text{（ファイアウォール）} & \text{トークンコスト削減} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>3. 技術的な核心（2つの柱）</h3>
+
+<p>
+<strong>ゼロからの再構築と機能選択</strong><br>
+既存コードを部分修正するのではなく、公開インターフェースの「振る舞い仕様書」をもとに、空のワークスペースからモジュール構造を整理して書き直します。全機能の維持だけでなく、ユーザーが必要な機能だけを選ぶことも可能です。
+</p>
+
+<p>
+<strong>アンチハッキング・ファイアウォール</strong><br>
+コードを書くエージェント（Author）にテストコードを見せず、テストを強化・凍結するエージェント（Test designer）に新しいコードを見せない厳格な隔離環境を構築しています。これにより、エージェントがテストに過剰適合したりチェックを緩めたりする「ズル（仕様ゲーミング）」を防ぎ、機能の一貫性を保証します。
+</p>
+
+<h3>4. 実証されたインパクト</h3>
+
+<p>
+PythonやC++、Rust、Goなど7言語・23のオープンソースリポジトリで検証され、機能テストを100%パスしたまま、コードサイズ（トークン数）を平均45.3%〜58.8%削減しました。
+</p>
+
+<p>
+書き直されたDetectron2を用いた後続のタスクでは、AIエージェントがコードを理解する際のトークン消費量が36.5%削減されており、「AIエージェントが扱いやすいコードベースへ自動変換する前処理基盤」としての有用性を示しています。
+</p>
+    </body>
+</html>

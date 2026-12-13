@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ループ型言語モデルのスケーリング</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.13385v1">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a></center></h1>
+
+<p>
+この論文（arXiv:2612.13385v1、Xiaomi LLM-Coreらによる研究）は、重みを共有して層を繰り返し実行する「Looped Language Models（ループ型言語モデル）」を、史上初めて700B（7000億）パラメータ規模の超大規模MoEモデルにスケールさせ、実用的なエージェントタスクにおいてその有効性を実証した研究という位置づけです。
+</p>
+
+<p>
+これまでの研究との違いや、学術的・技術的な位置づけは以下の4点に集約されます。
+</p>
+
+<h3>1. スケールの壁の突破（数十Bから700Bへ）</h3>
+
+<p>
+<strong>従来の限界</strong><br>
+これまでのループ型モデルの制御された比較実験は最大でも数百億（数十B）パラメータ規模にとどまっており、多くがスクラッチ（ゼロ）からの学習でした。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+約700Bパラメータの巨大MoEモデル（HySparse2ベース）の事前学習済みチェックポイントにループ構造を導入し、現在主流となっている長大なエージェント軌跡（agentic trajectories）の事後学習（SFT）で有効性を初めて検証しました。
+</p>
+
+<h3>2. 事前学習済みMoEに最適なループ設計（MiMiMo）の発見</h3>
+
+<p>
+既存の「全重みを共有する（Model loop）」手法や「各層を個別に繰り返す（Layer loop）」手法ではなく、ブロック全体を繰り返しつつ、2回のパス間で「エキスパート（Experts）の重みのみを共有」し、Attentionやルーターはパスごとに独立させる（Expert-tied loop）手法が最も優れていることを突き止めました（このアーキテクチャを MiMiMo と命名）。
+</p>
+
+<p>
+パラメータ増加をわずか 0.74% に抑えながら、パラメータを38%増加させる「Depth Upcycling（層の複製による深層化）」と同等以上のベンチマーク性能と、より低い検証損失を達成しました。
+</p>
+
+<h3>3. 「構造的正則化（Self-Regularizing）」としての役割の解明</h3>
+
+<p>
+高品質な学習データが不足し、同じデータを複数エポック繰り返し学習させる現代のLLM開発において、重みの共有が過学習（暗記）を防ぐ強力な正則化として機能することを示しました。
+</p>
+
+<p>
+データを最大8回繰り返す環境では、ループなしのモデルよりも訓練損失は高くなる一方で検証損失は11%低下し、さらに学習負荷が高い条件ではDepth Upcyclingをも上回る汎化性能を発揮しました。
+</p>
+
+<h3>4. 推論時のトークン効率（Latent Reasoningの実証）</h3>
+
+<p>
+層を深く繰り返し計算することで、言語化（トークン出力）せずに内部の潜在表現で思考を進める効果が働き、エージェントタスク（DeepSWEなど）の成功率を8.5〜20.9ポイント向上させつつ、生成トークン数を11%〜36%削減できることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+単なるパラメータ削減の実験にとどまらず、「データ枯渇時代の過学習対策」と「エージェント推論のトークン効率向上」を、パラメータをほぼ増やさずに実現する実践的なアーキテクチャ指針を示した点に大きな意義があります。
+</p>
+    </body>
+</html>
