@@ -27,6 +27,8 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_code_as_pixels.html">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a><br>
+・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_opsd_as _automatisation.html">ポリシーに基づく自己蒸留を自動化として捉える：推論モデルにおいて思考が崩壊する時期と理由</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_atlas.html">アトラス：自己回帰ビュー合成：再構築から生成まで</a><br>
 ・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_scaling_looped_lm.html">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a><br>
