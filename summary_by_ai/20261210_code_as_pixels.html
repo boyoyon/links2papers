@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Code as Pixels</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.17346v1">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a></center></h1>
+
+<p>
+この論文『Code as Pixels: Language Model Programs for Better Image Diffusion』は、画像生成・編集モデル（Diffusion / Flow-Matching）の制御性を追加学習（ファインチューニング）なしで飛躍的に高める新しいフレームワーク「Code as Pixels (CaP)」を提案する研究です。
+</p>
+
+<p>
+これまでのAI画像生成・編集の限界を打破し、オープンウェイト（公開）モデルでありながらクローズドな最先端商用モデル（GPT-Image-2やNano-Banana-3など）に匹敵・凌駕する性能を引き出す「橋渡し」的な位置づけにあります。
+</p>
+
+<h3>1. 解決しようとしている課題（従来手法の限界）</h3>
+
+<p>
+これまでの画像生成・編集アプローチには、それぞれ以下の弱点がありました。
+</p>
+
+<p>
+<strong>従来の拡散モデル（自然言語プロンプトのみ）</strong><br>
+写実的な表現は得意ですが、「正確な文字の描画」「オブジェクトの厳密な数」「空間的な配置」「複数回の編集（マルチターン）での背景の維持」が苦手でした。
+</p>
+
+<p>
+<strong>潜在空間（Latent Space）での編集手法</strong><br>
+要素が複雑に絡み合った潜在空間を操作するため、局所的な修正が難しく、編集を重ねると元の画像から劣化・変化（ドリフト）してしまいます。
+</p>
+
+<p>
+<strong>純粋なコード生成（SVGやHTML描画など）</strong><br>
+配置や文字は正確ですが、写真のような自然な質感やライティングを表現できません。
+</p>
+
+<p>
+<strong>プロンプト改善型エージェント</strong><br>
+VLMがプロンプトを書き直して再生成する手法では、毎回画像全体が作り直されるため一貫性が保てません。
+</p>
+
+<h3>2. 「Code as Pixels」の核心的アイデア</h3>
+
+<p>
+伝統的なコンピュータグラフィックスが「レイアウト・幾何構造の構築」と「ピクセルへのレンダリング」を分離している点に着想を得て、以下のハイブリッドな手法をとっています。
+</p>
+
+<p>
+<strong>① ピクセル空間でのPythonコード編集</strong><br>
+生成の途中段階（または元画像）をピクセル画像としてデコードし、VLM（視覚言語エージェント）がPythonスクリプト（PIL, NumPy, OpenCVなど）を書いて文字入れ、配置変更、個数の調整、論理的な状態変化などを直接ピクセル上で実行します。
+</p>
+
+<p>
+<strong>② マスク領域のみの局所デノイズ（Flow Rendering）</strong><br>
+コードで変更されたピクセルの差分からマスクを自動生成し、既存の凍結された（Frozen）拡散モデルを使って変更部分だけに自然な質感や光の当たり方を合成します。編集していない領域は元のピクセルがそのまま保持されます。
+</p>
+
+<p>
+<strong>③ タスクの統一と反復改善</strong><br>
+最大3ラウンドの視覚フィードバックループにより、テキストからの画像生成（T2I）、1回の画像編集、複数回の連続編集（マルチターン）をすべて単一の枠組み（追加学習なし）で実現します。
+</p>
+
+<h3>3. 研究のインパクト・評価（なぜ重要なのか）</h3>
+
+<p>
+\[
+\begin{array}{|l|l|}
+\hline
+
+\text{評価軸} & \text{本研究が達成した成果}\\
+\hline
+
+\text{学習不要} & \text{既存の画像生成モデル（FLUX.1-dev, Qwen-Image, LongCat-Image,}\\
+\text{（Training-Free）} & \text{MiniMax-H3-Image）の重みを一切変更せず、推論時の仕組みだけで性能を}\\
+\text{} & \text{底上げできます。}\\
+\hline
+
+\text{推論（Reasoning）} & \text{「酢にミルクを混ぜる」「タイマーから20秒引く」といった物理・化学・}\\
+\text{編集への強さ} & \text{算術的な推論を伴う編集（RISEBench++）において、Pythonで状態を計算}\\
+\text{} & \text{できるため、従来モデルを大きく引き離す精度（42.5%）を達成しました。}\\
+\hline
+
+\text{ドリフトのない} & \text{未編集領域を再エンコード・デコードしないため、10ターンに及ぶ連続}\\
+\text{連続編集} & \text{編集（LME-Bench）でも画質劣化や背景の崩壊が起きず、96〜98%という}\\
+\text{} & \text{極めて高い成功率を維持しました。}\\
+\hline
+
+\text{商用モデル超え} & \text{14の公開ベンチマークで評価され、テスト時スケーリング（Test-Time}\\
+\text{の性能} & \text{Scaling）を組み合わせることで、オープンモデルをベースにしながらクロー}\\
+\text{} & \text{ズドな最先端モデル（Nano-Banana-3やGPT-Image-2）を上回るスコアを}\\
+\text{} & \text{記録しています。}\\
+\hline
+
+\end{array}
+\]
+
+</p>	 
+
+<h3>まとめ</h3>
+
+<p>
+この論文は「オープンモデルの生成能力自体はすでに十分高く、ボトルネックは『テキスト指示だけのインターフェース』にある」という洞察を示し、「決定論的なプログラムコード（構造制御）」と「確率的な拡散モデル（質感生成）」の融合という新たなパラダイムを提示した点に大きな意義があります。
+</p>
+    </body>
+</html>
