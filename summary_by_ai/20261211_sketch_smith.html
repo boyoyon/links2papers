@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>SketchSmith</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.18510v1">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a></center></h1>
+
+<p>
+この論文『SketchSmith: Seeing What Should Be There, Not Just What Is Drawn』の学術的・技術的な位置づけは、従来の視覚言語モデル（LVLM）が苦手としていた「描かれていない（欠損している）パーツの空間的な特定（Implied-part segmentation）」という新たなタスクを開拓し、視覚的な根拠がない状態でも「本来あるべき場所」を推論・補完できるようにした研究です。
+</p>
+
+<p>
+具体的な位置づけを3つの観点から整理します。
+</p>
+
+<h3>1. 既存タスクの限界と「Implied-part segmentation」の確立</h3>
+
+<p>
+これまでのセグメンテーション技術は、画像内に何らかの視覚的な手がかりがあることを前提としていました。
+</p>
+
+<p>
+<strong>従来の参照・推論セグメンテーション（LISAなど）</strong><br>
+画像内に「完全に描かれている（可視の）パーツ」を特定するタスク。
+</p>
+
+<p>
+<strong>アモーダルセグメンテーション（AURAなど）</strong><br>
+遮蔽物によって「一部が隠れているパーツ」の全体像を予測するタスク（一部は見えているため、それがアンカーになる）。
+</p>
+
+<p>
+<strong>本研究（Implied-part segmentation）</strong><br>
+スケッチにおいて「まったく描かれていない（ストロークが0の）パーツ」がどこにあるべきかを特定し、さらに「完全に描かれている・一部描かれている・欠損している」の3状態を統一的に扱う新しいタスクを定義しました。
+</p>
+
+<h3>2. 「視覚的な欠損に対する空間認識」の欠如の解明</h3>
+
+<p>
+論文内では、既存の最先端VLMやセグメンテーションモデル（計10〜14モデル）を検証し、以下の重要な知見を示しています。
+</p>
+
+<p>
+<strong>言葉では答えられても「指差す」ことができない</strong><br>
+例えば取っ手のないマグカップの絵を見て「何が足りないか？」と聞かれれば、言語知識から「取っ手」と推測することはできます。しかし、「どこに描くべきか（マスクやバウンディングボックス）」を空間的に特定する能力は既存モデルにはほぼありませんでした（指示を無視して最大の空白領域を選ぶベースラインにも劣る結果）。
+</p>
+
+<p>
+<strong>ボトルネックは「形状」ではなく「配置（場所）」</strong><br>
+モデルをファインチューニングすると知識自体は引き出せるものの、失敗の主な原因は「パーツの形」ではなく「どこに配置すべきかという空間的な位置決め」にあることを突き止めました。
+</p>
+
+<h3>3. アーキテクチャと応用面での貢献</h3>
+
+<p>
+この課題を解決するために提案された SketchSmith は、以下の仕組みによってベンチマークで最高性能を達成しています。
+</p>
+
+<p>
+<strong>Segment-then-State Decoding,/strong><br>
+状態（欠損しているか等）を言語で出力する前にセグメンテーション用トークンを生成することで、誤った状態判定に引きずられずにマスクを予測します。
+</p>
+
+<p>
+<strong>Locus Map（位置マップ）</strong><br>
+画像パッチごとにターゲットパーツが存在する確率スコアを予測してデコーダに与えることで、空白のキャンバス上からでも正確な位置を特定します。
+</p>
+
+<p>
+<strong>生成モデルとの連携による編集パイプライン</strong><br>
+従来の画像編集モデルは「どこを編集すべきか」の制御が苦手でしたが、SketchSmithが「本来あるべき領域」と「すでに描かれている領域」の2つのマスクを正確に特定することで、学習なしのインペインティングモデル（FLUX.1 Fill）と組み合わせ、スケッチの補完・削除・置換、さらには元写真の編集まで高精度に実現しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+単なる「描かれた線の認識」にとどまっていたマルチモーダルAIに対し、人間（6歳児の知能テストレベル）が当たり前に持つ「全体構造から欠けている部分の場所を想像する空間推論能力」を付与し、推論から編集までを繋いだ先駆的な研究と言えます。
+</p>
+    </body>
+</html>
