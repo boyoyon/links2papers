@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_sketch_smith.html">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a><br>
 ・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_what_where_why.html">[WSP] 何が、どこで、なぜ：視覚言語モデルにおける説明可能な重み空間 バイアス除去</a><br>
 ・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_manifold_recrystallization.html">多様体再結晶化：大規模言語モデルにおける相転移、幾何学的障壁、 および機能の存続</a><br>
 ・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_how_editable_Is_ood_generalization.html">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a><br>
