@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>OODの汎化はどの程度編集可能か？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.18094v1">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a></center></h1>
+
+<p>
+提供された論文（『How Editable Is OOD Generalization? Exploring Beyond Trained Weights』）の位置づけは、「分布内（ID）の出力（ロジット）をほぼ変化させないという強い制約のもとで、学習済みモデルの重み空間の近傍にどれだけの分布外（OOD）汎化性能の多様性が潜んでいるか」を体系的に検証・解明する分析研究です。
+</p>
+
+<p>
+先行研究との比較から、この論文の学術的・技術的な位置づけは以下の4点に整理できます。
+</p>
+
+<h3>1. 「アンダースペシフィケーション（過小特定）」のより厳密な検証</h3>
+
+<p>
+<strong>従来の知見</strong><br>
+同じ分布内（ID）の精度（Accuracy）を達成する異なるモデルであっても、OOD環境での振る舞いが異なること（Underspecification）は知られていました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+単なる「ID精度の一致」ではなく、「固定されたIDプローブセットに対する個々の出力（ロジット）そのものをほぼ一致させる」という極めて強い関数保存の制約を課した上で、単一の学習済み重み（アンカー）のすぐ近くにOOD精度を大きく向上（または低下）させる重みが存在することを示しました。
+</p>
+
+<h3>2. 重み空間の探索・モデル編集（Model Editing）の応用と幾何学的構造の解明</h3>
+
+<p>
+<strong>従来の知見</strong><br>
+モード連結性（Mode Connectivity）やタスク算術（Task Arithmetic）、Model Soups、知識編集（ROMEやAlphaEditなど）により、学習後の重み操作でモデルの振る舞いを変えられることは示されていました。
+</p>
+
+<p>
+<strong>本論文の貢献</strong><br>
+ヘッセ行列の零空間を利用した探索手法（HNC: Hessian Null Space Continuation）を用いることで、ID出力を維持したままOOD性能を変化させる重み変位の「幾何学的構造」を明らかにしました。具体的には、以下の性質を実証しています。
+</p>
+
+<p style="padding-left:4em;">
+<strong>方向の再現性と反転</strong><br>
+ランダムシードやステップを超えて一貫した変位方向が存在し、悪影響を与える変位方向を反転させるとOOD精度が向上します。
+</p>
+
+<P style="padding-left:4em;">
+<strong>局所安定性と線形連結性</strong><br>
+見つけ出された有望な重みは一点だけでなく局所的な近傍でも維持され、最悪の重みと最良の重みの間を線形補間すると、ID出力を保ったままOOD精度がほぼ線形に変化します。
+</p>
+
+<h3>3. 汎用的なロバスト性改善の限界（ターゲット依存性）の提示</h3>
+
+<p>
+<strong>本論文の貢献</strong><br>
+OOD性能を劇的に変える重みが近傍に存在する一方で、「ある分布シフト（例：ImageNet-V2）でOOD精度を高める重みの変化は、別の分布シフト（例：ImageNet-Sketch）にはほとんど転移しない」という分布依存性・非対称性を明確にしました。これは、単一の「万能なOOD改善方向」が存在するわけではないという重要な示唆を与えています。
+</p>
+
+<h3>4. 今後の研究への橋渡し（診断的分析からラベルなし編集へ）</h3>
+
+<p>
+本研究はターゲットデータセットのラベルを「診断的なガイド」として用いて重み空間のポテンシャルを調査したものであり、実用的なOOD適応アルゴリズムを提案するものではありません。
+</p>
+
+<p>
+そのため、「ターゲットのラベルを使わずに、ID出力を保ったままOOD汎化を高める重み変位方向をどうやって見つけるか（例：LLMによる重み空間プログラミングの活用など）」という次なる研究課題を提示する位置づけとなっています。
+</p>
+    </body>
+</html>
