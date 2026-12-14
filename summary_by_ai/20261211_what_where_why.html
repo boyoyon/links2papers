@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>何が、どこで、なぜ</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.18990v1">何が、どこで、なぜ：視覚言語モデルにおける説明可能な重み空間 バイアス除去</a></center></h1>
+
+<p>
+この論文「What, Where, Why: Explainable Weight-Space Debiasing of Vision-Language Models（提案手法：WεFix）」は、視覚言語モデル（CLIP）の事後デバイアス（Post-hoc debiasing）と重み空間の解釈可能性（Weight-space interpretability）を橋渡しする、世界初のアプローチとして位置づけられています。
+</p>
+
+<p>
+具体的には、以下の3つの観点から研究上の位置づけが明確になります。
+</p>
+
+<h3>1. 既存研究のギャップを埋める位置づけ</h3>
+
+<p>
+従来のデバイアス手法と解釈可能性手法には、それぞれ以下のような限界がありました。
+</p>
+
+<p>
+<strong>従来の事後デバイアス手法（Orth-Cali, B2Tなど）</strong><br>
+バイアス属性を事前に与える必要があったり、ラベル付きの誤分類データからバイアスを発見したりする必要がありました。また、埋め込み空間の方向を抑制するものの、「モデルのどこにそのショートカットが符号化されているか」までは特定できませんでした。
+</p>
+
+<p>
+<strong>従来の重み空間解釈手法（SITHなど）</strong><br>
+モデルの内部コンポーネントを説明して重みを直接編集できますが、対象とするバイアス属性を人間が事前に指定する必要があり、「未知のショートカットを自動発見して意思決定への影響を特定する」ことはできませんでした。
+</p>
+
+<p>
+<strong>WεFixの革新性</strong><br>
+これら2つの領域を統合し、「バイアスの事前知識」も「タスク画像」も一切使わず（クラス名のみから）、未知のショートカット（偽の相関）を自動発見してメカニズムを説明し、重み空間の編集によって直接除去する初の手法です。
+</p>
+
+<h3>2. 手法の特徴（「What, Where, Why」の解明）</h3>
+
+<p>
+モデルを「説明可能な形（Auditable debiasing）」で修正するため、以下の3段階を踏みます。
+</p>
+
+<p>
+<strong>What（何がバイアスか）</strong><br>
+LLMに各クラスの一般的なシーンを描写させ、テキスト空間で対比することで、モデルが依存している偽の属性を人間が読める単語リストとして特定します。
+</p>
+
+<p>
+<strong>Where（どこにあるか）</strong><br>
+アテンションヘッドを特異値分解（SVD）して細かい読み書きコンポーネントに分け、特定の属性を読み取ってクラス決定方向に書き込むコンポーネントを特定します。
+</p>
+
+<p>
+<strong>Why（なぜ影響するか）と除去</strong><br>
+クラス本来の証拠よりも偽の属性を優先して予測を歪めているコンポーネントを特定し、推論コストを増やさない閉形式（closed-form）の重み編集でその影響のみを除去します。
+</p>
+
+<h3>3. 性能面での達成度</h3>
+
+<p>
+<strong>事前知識なしでの圧倒的優位性</strong><br>
+バイアスの事前知識を使わない既存手法の中で最強のベースライン（B2T）に対し、平均ワーストグループ精度（Worst-group accuracy）を 11.3ポイント 大幅に向上させました。
+</p>
+
+<p>
+<strong>事前知識あり手法への肉薄</strong><br>
+バイアス属性を事前に与えられている手法との精度差を、従来の17.9ポイントから 6.6ポイント まで縮め、一部のデータセット（CelebAなど）ではそれらをも上回る性能を示しました。
+</p>
+
+<p>
+<strong>画像活用による拡張（WεFix+）</strong><br>
+ラベルなし画像が利用できる場合は、それを組み合わせた「WεFix+」によって視覚的根拠に基づいたさらなる精度向上が可能であることも示されています。
+</p>
+    </body>
+</html>
