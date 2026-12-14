@@ -27,6 +27,9 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_manifold_recrystallization.html">多様体再結晶化：大規模言語モデルにおける相転移、幾何学的障壁、 および機能の存続</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_how_editable_Is_ood_generalization.html">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_beyond_the_gate.html">Beyond the Gate: MoE LLM のための貢献度を考慮した専門家スキップ</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_code_as_pixels.html">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_opsd_as _automatisation.html">ポリシーに基づく自己蒸留を自動化として捉える：推論モデルにおいて思考が崩壊する時期と理由</a><br>
 ・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
