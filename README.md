@@ -27,26 +27,19 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_sketch_smith.html">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_what_where_why.html">[WSP] 何が、どこで、なぜ：視覚言語モデルにおける説明可能な重み空間 バイアス除去</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_manifold_recrystallization.html">多様体再結晶化：大規模言語モデルにおける相転移、幾何学的障壁、 および機能の存続</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_how_editable_Is_ood_generalization.html">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_beyond_the_gate.html">Beyond the Gate: MoE LLM のための貢献度を考慮した専門家スキップ</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_code_as_pixels.html">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_opsd_as _automatisation.html">ポリシーに基づく自己蒸留を自動化として捉える：推論モデルにおいて思考が崩壊する時期と理由</a><br>
-・2026/12/10★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_atlas.html">アトラス：自己回帰ビュー合成：再構築から生成まで</a><br>
-・2026/12/08★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_scaling_looped_lm.html">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a><br>
-・2026/12/07★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_nanolize_code_with_agents.html">エージェントを使ったコードのナノ化</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_boing.html">BOING: 情報幾何学を用いたベイズ最適化の最適化</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_memory_formation_and_organization.html">適応型機械ネットワークにおける記憶の形成と組織化</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_unwsp.html">[WSP] UnWSP：ウェイトスペースプログラミングによる概念の脱学習介入の発見</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_weight_space_misfolding.html">[WSP] 重量空間の折り畳みミス</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_what_can_a_reservoir_compute.html">リザーバーは何を計算できるのか？ 量子力学から計算構造を明らかにする</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_on_the_science_of_autonomous_research_and_discovery.html">自律的な研究と発見の科学についてⅠ</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_omni_syntax.html">OmniSyntax：エージェントのための統一されたマルチモーダル表現としてのコード</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_training_llms_to_guide_research.html">AI研究論文を研究することで、研究を指導する LLM の育成を行う</a><br>
-・2026/12/09 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261209_can_lm_learn_from_failures.html">言語モデルは、テスト時の失敗のみから学習できるか？</a><br>
+・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_where_does_forgetting_live_in_actor_critic.html">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a><br>
+・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_wsp_needs_a_standard_library.html">[WSP] ウェイト空間プログラミングには標準ライブラリが必要だ</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_sketch_smith.html">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_what_where_why.html">[WSP] 何が、どこで、なぜ：視覚言語モデルにおける説明可能な重み空間 バイアス除去</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_manifold_recrystallization.html">多様体再結晶化：大規模言語モデルにおける相転移、幾何学的障壁、 および機能の存続</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_how_editable_Is_ood_generalization.html">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_beyond_the_gate.html">Beyond the Gate: MoE LLM のための貢献度を考慮した専門家スキップ</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_code_as_pixels.html">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_opsd_as _automatisation.html">ポリシーに基づく自己蒸留を自動化として捉える：推論モデルにおいて思考が崩壊する時期と理由</a><br>
+・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_atlas.html">アトラス：自己回帰ビュー合成：再構築から生成まで</a><br>
+・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_scaling_looped_lm.html">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a><br>
+・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_nanolize_code_with_agents.html">エージェントを使ったコードのナノ化</a><br>
 　：
 </p>
 <br>
