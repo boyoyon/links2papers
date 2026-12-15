@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>アクター・クリティックにおける忘却はどこに存在するのか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.22921v1">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a></center></h1>
+
+<p>
+この論文（arXiv:2612.22921v1、「Where Does Forgetting Live in Actor–Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning」）は、継続強化学習（Continual RL）における「破滅的忘却」のメカニズムをコンポーネント単位で解明し、それに基づく新しい保護手法（COMPASS）を提案した研究として位置づけられます。
+</p>
+
+<p>
+従来の研究との違いや学術的な貢献は、以下の3点に集約されます。
+</p>
+
+<h3>1. 従来手法の前提への疑問と実態の解明（診断）</h3>
+
+<p>
+<strong>従来の前提</strong><br>
+既存の継続学習手法は、「ネットワークのすべての重みを均等に保護する（EWCなど）」あるいは「Actor（方策）のみを保護する（方策蒸留など）」といったように、どの部分を保護すべきかを学習前に固定で決めていました。しかし、実際にエージェントのどの部分がどのように忘却しているかはほとんど検証されていませんでした。
+</p>
+
+<p>
+<strong>本研究の発見</strong><br>
+Actor–Critic（PPO）の3つの要素（Actor、Critic、共有エンコーダ）の変化を監視した結果、「最初に変化（劣化）が観測される要素」と「保護すべき要素」が一致しないことを突き止めました。
+</p>
+
+<p style="padding-left:3em;">
+<strong>Critic（価値関数）</strong><br>
+タスク切り替わり後に最も早く誤差（Value error）が上昇しますが、ここを保護しても過去タスクの性能維持には最も効果がありません。
+</p>
+
+<p style="padding-left:3em;">
+<strong>共有エンコーダ</strong><br>
+タスク性能が崩壊した後でも、過去タスクの情報を表現として保持し続けています。
+</p>
+
+<p style="padding-left:3em;">
+<strong>Actor（方策）</strong><br>
+Criticに遅れて変化しますが、同じ予算で保護した場合、過去タスクの性能を最も高く維持できます。
+</p>
+
+<h3>2. 理論的な裏付け</h3>
+
+<p>
+過去タスクの収益低下の上限はActorの方策の乖離（KLダイバージェンス）のみによって抑えられることを理論的に示し、なぜActorの保護が最も有効なのかを説明しました。
+</p>
+
+<p>
+一方でCriticを過度に保護すると、新しいタスクのアドバンテージ推定にバイアスが生じ、新タスクの学習を阻害することも明らかにしました。
+</p>
+
+<h3>3. 動的保護手法「COMPASS」の提案</h3>
+
+<p>
+以上の知見に基づき、学習中に各コンポーネントの「過去タスクからの逸脱度（センサー値）」を監視し、保護予算を動的に配分する手法「COMPASS」を提案しました。
+</p>
+
+<p>
+<strong>優位性</strong><br>
+事前に保護対象を指定しなくても、Actor中心の保護を自動的に実現し、従来の最良手法と同等の記憶維持と、保護なしと同等の新規学習スピードを両立しています。さらに、「1タスクあたりの学習ステップ数が限られており、かつ次のタスクの目標が過去の目標と対立する（例：逆方向に進む必要がある）状況」では、保護予算の一部をActorから逃がすことで柔軟に新タスクを学習できるため、従来のActorのみを固定で保護する手法（BC-distillなど）を上回る性能を示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+これまで経験則や固定ルールで行われていた継続強化学習の「忘却防止」に対し、「どこで忘却が起きているか」というコンポーネント単位の分析と理論的根拠を与え、状況に応じて保護対象を動的に切り替える適応的なアプローチを切り開いた論文といえます。
+</p>
+    </body>
+</html>

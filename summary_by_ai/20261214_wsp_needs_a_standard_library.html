@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ウェイト空間プログラミングには標準ライブラリが必要だ</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.22773v1">ウェイト空間プログラミングには標準ライブラリが必要だ</a></center></h1>
+
+<p>
+この論文（Weight-Space Programming Needs a Standard Library）は、LLM（大規模言語モデル）エージェントが勾配降下法や通常の推論（フォワードパス）を使わずにニューラルネットワークの重みを直接編集する「Weight-Space Programming（WSP）」の分野において、専用の標準ライブラリ（wsp_toolkit）を構築・提供し、その有効性と限界を実証した研究として位置づけられます。
+</p>
+
+<p>
+これまでの研究と本論文の役割・貢献は以下の3点に整理できます。
+</p>
+
+<h3>1. 先行研究からの発展（なぜこの研究が必要だったか）</h3>
+
+<p>
+<strong>背景</strong><br>
+従来、Takehiら（2026）によってLLMが重みを見て代数的にモデルを編集できることが示され、Marasiniら（2026）が安全なサンドボックス環境でその能力を測るベンチマーク「WeightBench」を標準化しました。
+</p>
+
+<p>
+<strong>課題</strong><br>
+既存のエージェントは編集スクリプトをゼロから書かされていたため、テンソル形状のバグ修正でタイムアウトしたり、監視システム（agent_guard）に不正なフォワードパスと誤認されて隔離（スコア0）されたり、観測できない隠れ層を編集して失敗するケースが多発していました。
+</p>
+
+<p>
+<strong>本論文の解決策</strong><br>
+検証済みの静的代数プリミティブ（線形代数や凸境界に基づく9つのツール）をまとめた標準ライブラリ wsp_toolkit を提供し、エージェントを「泥臭い数値計算やデバッグ」から「編集計画の立案」へとシフトさせました。
+</p>
+
+<h3>2. 「知識」と「実行ツール」の切り分け（理論的・実証的貢献）</h3>
+
+<p>
+エージェントに「数式や手順のガイド（知識）」だけを与えた場合と、「実行可能なツール（wsp_toolkit）」を与えた場合を比較し、以下の法則を明らかにしました。
+</p>
+
+<p>
+<strong>知識だけで十分な領域</strong><br>
+28タスク中10タスクでは、ガイドを与えるだけでツールありと同等の性能が出ます。
+</p>
+
+<p>
+<strong>実行ツールが不可欠な領域</strong><br>
+計算量がモデルの処理能力を超えるタスク（死んだニューロンの枝刈りや複雑な推論ループの修復など）ではツールが必須となります。これにより、軽量モデルのClaude Haiku 5.5が、最上位のOpusのベースラインを約15分の1のAPIコストで上回るなどの結果を出しています。
+</p>
+
+<h3>3. インターフェース設計と「現在の限界（壁）」の明確化</h3>
+
+<p>
+<strong>UI/UXの重要性</strong><br>
+同じバックエンドでも、Python SDKやMCPよりUnix CLIの方がエージェントの利用率が高く（92.6%）、高速に動作することを示しました。また、補助ヘッドの回避やテキストからのトークンID検索といった小さな入力の工夫が、スコア0から高スコアへの飛躍を左右することを突き止めました。
+</p>
+
+<p>
+<strong>技術的限界（今後の課題）</strong><br>
+重みだけを見る静的代数では、実際の活性化ヘッシアンが必要な「2:4スパース化」や、特定のヘッドに局在しない「おべっか（Sycophancy）の修復」には歯が立たないという境界線を明確にしました。また、ツールが完璧でもベースモデル自体に「どこを編集すべきか特定する能力（局在化能力）」がないとスコアが0になることも示しており、今後は「回路発見プランナー」との統合が課題と結論づけています。
+</p>
+
+    </body>
+</html>
