@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Looking Without Seeing</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.18988v2">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a></center></h1>
+
+<p>
+この論文（Looking Without Seeing: Visual Grounding Is Frozen at the Prompt in Vision-Language Models）の位置づけは、Vision-Language Models（VLM）における「生成時の画像アテンション（Generation-time visual attention）の役割」を因果的介入によって解明し、既存の推論効率化（トークン削減）とハルシネーション抑制（アテンション増幅）の2つの研究潮流の前提と適用限界を明確にした研究です。
+</p>
+
+<p>
+これまでの研究動向と比較した具体的な位置づけは以下の通りです。
+</p>
+
+<h3>1. 既存研究の前提への問い直し</h3>
+
+<p>
+VLMは回答を生成する際も常に画像トークンにアテンションを向け続けており、これを前提として以下の2つのアプローチが活発に研究されてきました。
+</p>
+
+<p>
+<strong>効率化・KVキャッシュ圧縮の潮流</strong><br>
+推論を高速化するため、生成時にどの画像トークンを削減（プルーニング）すべきかを検討する研究。
+</p>
+
+<p>
+<strong>ハルシネーション抑制の潮流</strong><br>
+モデルの視覚的根拠（グラウンディング）を取り戻すため、生成時に画像トークンへのアテンションを強制的に増幅・再配分する研究。
+</p>
+
+<p>
+これらはいずれも「生成中に画像を見ることで、プロンプト処理時には得られなかった新しい視覚情報を獲得している」という暗黙の仮定に立っていました。本研究は、プロンプト処理後に画像へのアテンションを遮断する実験（Generation-blinding）などを通じ、その仮定がタスクによって大きく異なることを示しました。
+</p>
+
+<h3>2. 「2つのレジーム（領域）」による適用限界の整理</h3>
+
+<p>
+本研究の最大の貢献は、タスクが要求する出力の性質によってVLMの視覚情報の使い方が大きく2つに分かれることを示し、既存手法が有効な領域とそうでない領域の境界線を引いた点にあります。
+</p>
+
+<p>
+<strong>質問応答（QA）レジーム（選択肢・短答）</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>実態</strong><br>
+視覚情報の大部分（平均87%）はプロンプト読み込み時の中間層の「質問トークン」内にすでに固定されており、生成時に画像を見る行為は実質的に冗長です。
+</p>
+
+<p style="padding-left:4em;">
+<strong>既存手法への示唆</strong><br>
+推論時のKVキャッシュから画像情報をすべて破棄（Eviction）しても精度低下はわずか（2.1ポイント減）でありながらメモリを69%削減できるため、プルーニングやキャッシュ圧縮の強い根拠になります。一方で、アテンションを増幅してハルシネーションを抑える手法は、QAタスクにおいてはほとんど効果が見込めないと結論づけています。
+</p>
+
+<p>
+<strong>描写（Captioning / 詳細説明）レジーム</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>実態</strong><br>
+フレーズごとに新たな視覚的特定が必要になるため、生成時の画像参照が不可欠です。ここで画像を遮断すると、キャプション品質（CIDEr）が最大90%低下し、オブジェクトのハルシネーションが平均4倍に急増します。
+</p>
+
+<p style="padding-left:4em;">
+<strong>既存手法への示唆</strong><br>
+この領域では安易なKVキャッシュ削除は破綻を招く一方で、生成時のアテンション操作によるハルシネーション抑制手法の前提が正しく機能することが裏付けられました。
+</p>
+
+<h3>3. メカニズム解明と応用への位置づけ</h3>
+
+<p>
+<strong>従来分析の補完</strong><br>
+従来の因果分析は「ネットの正答率（全体の平均）」のみを見ていたため、正解が不正解に変わるケース（Break）と不正解が正解に変わるケース（Fix）が相殺される現象（Churn）を見落としていました。本研究は回答単位での変化（Flip）を追跡することで、その実態を精密に解剖しています。
+</p>
+
+<p>
+<strong>CoT（思考の連鎖）研究との接続</strong><br>
+マルチモーダルなCoTが知覚タスクの精度向上に寄与しないという近年の報告と整合し、CoTを行っても回答が確定する層の深さは変わらない（＝生成前に視覚的根拠が固まっている）ことをメカニズム面から裏付けました。
+</p>
+
+<p>
+<strong>新たな応用（信頼度推定）</strong><br>
+生成時に画像を遮断しても回答が変わらないかどうかを見ることで、追加の学習なしでモデルの予測信頼度を測る指標（Survival probe）として利用できることも提示しています。
+</p>
+    </body>
+</html>

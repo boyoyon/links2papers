@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>The Scar of RL</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.18954v1">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a></center></h1>
+
+<p>
+本論文『The Scar of RL: Membership Inference Attack for Reasoning Models』の位置づけは、推論モデル（Reasoning Models）の強化学習（RLVR）段階におけるデータ汚染・学習データ漏洩（メンバーシップ推論攻撃：MIA）を検出する、新しい監査フレームワーク「SCAR」の提案にあります。
+</p>
+
+<p>
+従来の研究との違いや技術的な意義は、以下の3点に整理できます。
+</p>
+
+<h3>1. 「正解シーケンスの尤度」から「生成分布の振る舞い」へのパラダイムシフト</h3>
+
+<p>
+<strong>従来研究の限界</strong><br>
+事前学習（PT）や教師あり微調整（SFT）向けの既存MIA（PPL、Min-K%など）は、「固定された正解テキストに対するモデルの損失（尤度）の低さ」を指標にしていました。しかし、RLVR（検証可能な報酬による強化学習）ではモデル自身が生成した推論過程（ロールアウト）に対して報酬を与えて最適化するため、監査者が参照できる固定の正解シーケンスが存在しません。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+監査者が入手できる「プロンプトのみ」から複数の出力をサンプリングし、出力分布そのものに残るRL特有の痕跡（Scar）を分析するアプローチを確立しました。
+</p>
+
+<h3>2. 単一指標の限界を克服する「4軸・15シグネチャ」の統合</h3>
+
+<p>
+<strong>先行RL-MIAの課題</strong><br>
+近年のRL向けMIA（自己修正時のエントロピー変化を見るSelf-Critiqueや、出力間の編集距離を見るMin-kNNなど）は単一の現象に依存しており、モデルやデータセットが変わると検出精度が大きく変動（ほぼランダム水準まで低下するケースも発生）していました。
+</p>
+
+<p>
+<div class="styleBullet">
+<ul><li>
+
+<strong>SCARの貢献</strong><br>
+RLの報酬最適化がもたらす振る舞いの変化を以下の4つの相補的な軸（計15の指標）に体系化しました。
+
+</li><br><li>
+
+<strong>S (Self-sharpening)</strong><br>
+1つの推論内でのトークン生成確率の鋭敏化（自信の高まり）
+<ul><li>
+• C (Collapse): 複数回生成した際の推論経路の収束・多様性の低下
+</li><li>
+• A (Answer saturation): 最終回答の正答率や最頻値への集中（飽和）
+</li><li>
+• R (Rollout-sharpening): 独立した複数回の生成間での確信度のばらつきの減少
+</li></ul>
+</li></ul></div>
+</p>
+
+<h3>3. ラベルなし（教師なし）自己較正による実用的な監査の実現</h3>
+
+<p>
+実際のベンチマーク汚染監査では、どの問題が学習済み（メンバー）かの正解ラベルは事前に分かりません。
+</p>
+
+<p>
+本論文は、監査対象のプロンプト群（プール）内の統計的構造（軸同士の一致度や2群への分離度、軸間の共分散）のみから各軸の信頼度を自動重み付けする手法（Scar-Cal）を導入しました。これにより、ラベルなしで8つの異なるモデル・データセット環境において平均ROC-AUC 0.764（既存最強ベースラインは0.673）を達成し、どの環境でも安定した検出性能を示しています。
+</p>
+
+<h3>今後の課題としての位置づけ（限界）</h3>
+
+<p>
+論文内でも言及されている通り、現状の手法はプロンプトの大幅な言い換え（パラフレーズ）や数値変更を伴う改変に対しては検出精度が低下するほか、検証可能な数学推論タスクを中心に検証されているため、今後は表現の変化に頑健な意味的シグネチャの開発や他ドメインへの拡張が次の研究ステップとして位置づけられています。
+</p>
+    </body>
+</html>

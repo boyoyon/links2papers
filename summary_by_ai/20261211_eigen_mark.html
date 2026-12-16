@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>EigenMark</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.19030v1">EigenMark：堅牢で検出不可能な画像透かし</a></center></h1>
+
+<p>
+本論文（EigenMark）の位置づけは、拡散モデル向け画像電子透かし（ウォーターマーキング）において「暗号学的な検出不可能性（秘密鍵なしでの識別困難性）」と「幾何学的変換（クロップ・リサイズなど）に対する高い頑健性」という、これまでトレードオフの関係にあった2つの要件を初めて高い次元で両立させた研究です。
+</p>
+
+<p>
+これまでの拡散モデルにおける電子透かし研究の流れの中で、本論文がどのようなギャップを埋め、どのような貢献を果たしているかを整理します。
+</p>
+
+<h3>1. 既存研究の課題（背景）</h3>
+
+<p>
+従来の拡散モデル向け電子透かしは、大きく以下の2つのアプローチに分かれており、それぞれに弱点がありました。
+</p>
+
+<p>
+<strong>暗号学的アプローチ（GZS-PRC [14]、Gaussian Shading [44] など）</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>強み</strong><br>
+擬似ランダム誤り訂正符号（PRC）などを用いることで、生成画像の周辺分布を変化させず（歪みなし）、秘密鍵を持たない攻撃者が透かしの有無を判別できない「計算量的検出不可能性」を理論的に保証できます。
+</p>
+
+<p style="padding-left:4em;">
+<strong>弱点</strong><br>
+潜在変数の全次元に均等に透かしを埋め込むため、クロップ＆リサイズや平行移動といった幾何学的変換を受けると復元時の符号が大きく崩れ、検出率が極端に低下します（実験では平均3〜5%程度まで低下）。
+</p>
+
+<p>
+<strong>周波数・パターンベースのアプローチ（Tree-Ring [42]、RingID [6]、HSTR [22] など）</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>強み</strong><br>
+初期潜在変数のフーリエ空間（特に低周波領域）に特定のリング状パターンなどを埋め込むため、クロップなどの幾何学的変換に対して非常に高い頑健性を持ちます。
+</p>
+
+<p style="padding-left:4em;">
+<strong>弱点</strong><br>
+画像の生成分布を歪めてしまうため、秘密鍵を持たない第三者であっても、簡単な分類器（ResNetなど）を学習させることで透かし入り画像を高精度に見破れてしまいます（本論文の実験ではAUC 0.77〜0.99で識別可能）。
+</p>
+
+<h3>2. 本論文（EigenMark）の革新性と貢献</h3>
+
+<p>
+本論文は、上記の2つのアプローチの「いいとこ取り」を実現するために、「全次元ではなく、編集や拡散逆変換（Inversion）を経ても誤差が小さくなる『安定した部分空間（Stable Subspace）』だけを学習して特定し、そこにPRC符号を埋め込む」という手法を提案しました。
+</p>
+
+<p>
+<strong>理論的基盤の構築（拡散逆変換と統計学の融合）</strong><br>
+画像編集による摂動が拡散逆変換のプロセスでどのように伝播するかを解析し、データの分散が大きい方向では逆変換によって誤差が減衰することを示しました。さらに、高次元共分散推定の手法を用いて、フーリエ基底における復元誤差の共分散構造から安定した部分空間を学習し、符号長と信頼性のトレードオフを最適化する次元選択基準を導出しました。
+</p>
+
+<p>
+<strong>安全性・品質の完全な維持</strong><br>
+部分空間を事前に学習・固定してから鍵生成を行うことで、元のPRC透かしが持つ「歪みなし（Distortion-free）」および「計算量的検出不可能性」の理論的保証をそのまま引き継いでいます。実験でも、鍵なし分類器による識別精度（AUC）はほぼランダム（約0.49）に抑えられ、画質（FID）も劣化しません。
+</p>
+
+<p>
+<strong>大幅な頑健性の向上</strong><br>
+16種類の画像編集に対する平均検出率において、従来の全次元PRC（GZS-PRC）の約67%から95〜96%へと劇的に改善しました。特に弱点だった幾何学的変換に対しては99%以上の検出率を達成し、非歪みなし手法であるRingIDやTree-Ringに匹敵・凌駕する性能を示しています。
+</p>
+
+<h3>まとめ：研究分野における位置づけ</h3>
+
+<p>
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{手法	} & \text{計算量的検出不可能性} & \text{幾何学的変換への頑健性} & \text{生成分布の保持} \\
+\text{} & \text{（鍵なしでの秘匿性）} & \text{（クロップ・回転・移動など）} & \text{（歪みなし・画質維持）} \\
+\hline
+
+\text{GZS-PRC / GS++} & \text{◎（理論保証あり）} & \text{×（非常に弱い）} & \text{◎} \\
+\hline
+
+\text{Tree-Ring / RingID} & \text{×（分類器で見破られる）} & \text{◎（非常に強い）} & \text{△（分布が変化）} \\
+\hline
+
+\text{EigenMark（本論文）} & \text{◎（理論保証を継承）} & \text{◎（99%以上の検出率）} & \text{◎（分布を完全保持）} \\
+\hline
+
+\end{array}
+\]
+
+</p>
+
+<p>
+結論として、EigenMarkは「実用的な耐性（特に幾何学的編集への強さ）」と「厳密な暗号学的安全性・秘匿性」を両立させた、次世代の拡散モデル用電子透かしのスタンダードになり得る重要なマイルストーンと位置づけられます。
+</p>
+    </body>
+</html>

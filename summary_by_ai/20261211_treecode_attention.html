@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Treecode Attention</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="">Treecode Attention：GPU上での準線形長コンテキストLLM復号のための多重極遠方場近似</a></center></h1>
+
+<p>
+この論文「Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs」（提案手法：Birch-TC）は、長文コンテキスト（64k〜256kトークンなど）を持つ大規模言語モデル（LLM）の推論（デコーディング）における「メモリ帯域幅のボトルネック」を、天体物理学などのN体問題（N-body physics）の手法を応用して解決するという位置づけの研究です。
+</p>
+
+<p>
+既存の手法と比較した際の、この論文の主な立ち位置は以下の3点に集約されます。
+</p>
+
+<h3>1. 解決しようとしている課題：ハードな「トークン削除」の限界</h3>
+
+<p>
+<strong>背景</strong><br>
+LLMが1トークンずつ文章を生成（デコーディング）する際、毎回過去の巨大なKVキャッシュ全体をGPUメモリから読み込む必要があり、これが処理速度の最大の足かせ（メモリ帯域幅律速）になっています。
+</p>
+
+<p>
+<strong>既存手法（Quest, H2O, StreamingLLMなど）</strong><br>
+重要でないと判断したトークンを「完全に切り捨てる（ゼロにする）」ことでデータ転送量を減らしていました。しかし、圧縮率を高めたり（85〜90%削減など）、文脈全体に情報が散らばっているタスク（長編小説の読解や要約など）を行ったりすると、切り捨てた情報の欠落によって精度（パープレキシティやKLダイバージェンス）が急激に悪化する問題がありました。
+</p>
+
+<h3>2. 本論文のアプローチ：「切り捨て」から「多重極展開による遠方場近似」への転換</h3>
+
+<p>
+<strong>物理学（Barnes–Hutツリーコード）の応用</strong><br>
+天体シミュレーションでは、遠くにある星々の集まりを無視（削除）するのではなく、一つの塊（クラスタ）としてまとめ、その「重心（単極子：p=0）」や「分布の広がり・傾き（四重極子：p=2）」を使って遠方からの影響を連続的に近似計算します。
+</p>
+
+<p>
+<strong>4段階の階層的評価（Birch-TC）</strong><br>
+トークンを捨てる代わりに、クエリ（現在の質問・文脈）との関連度に応じて以下の4段階で計算精度とデータ読み込み量を動的に調整します。
+</p>
+
+<p style="padding-left:3em;">
+<strong>① Exact（完全計算）</strong><br>
+　 文頭のAttention Sinkや直近のトークン、孤立した重要トークン。
+</p>
+
+<p style="padding-left:3em;">
+<strong>② P2P（粒子間直接計算）</strong><br>
+　 クエリと強く関連するクラスタ内のトークンを正確に計算。
+</p>
+
+<p style="padding-left:3em;">
+<strong>③ Quadrupole (p=2, 四重極子近似)</strong><br>
+　 中程度の関連を持つクラスタを、低ランク（ランク4）の統計量だけで高速に近似。
+</p>
+
+<p style="padding-left:3em;">
+<strong>④ Monopole (p=0, 単極子近似)</strong><br>
+　 関連が薄い遠方のクラスタを、重心ベクトルのみで超軽量に近似。
+</p>
+
+<h3>3. 技術的・実用的な貢献（トレーニング不要＆GPU最適化）</h3>
+
+<p>
+<strong>追加学習（ファインチューニング）不要</strong><br>
+既存の学習済みモデル（Qwen2.5やLlama 3.1など）の重みを一切変更せず、推論時にそのまま適用できます。
+</p>
+
+<p>
+<strong>高次元データへの適応</strong><br>
+従来の空間分割（八分木など）は128次元もの高次元ベクトルでは破綻するため、GPU上で高速に動作する距離ベースのクラスタリング（BIRCH）と、外れ値（「干し草の中の針」のような重要トークン）を見逃さない独自のルーティング基準（EVT-MAC）を考案しました。
+</p>
+
+<p>
+<strong>圧倒的なGPU実装効率</strong><br>
+パディング（無駄な空き領域）をなくしたメモリ配置（CSR形式）と5つの融合Tritonカーネルにより、RTX 5090のメモリ帯域幅の98.2%を引き出し、KVキャッシュの読み込み量を約10分の1（8.4%〜10.2%）に圧縮しても、既存手法（Questなど）より高い精度と最大1.45倍のモデル全体推論速度を達成しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「長文推論の高速化において、従来の『不要な記憶を消す』アプローチから、『遠くの記憶をぼかして（統計的に要約して）保持する』アプローチへとパラダイムシフトを起こし、極限の圧縮率でも精度崩壊を防いだ実用的なシステム研究」という位置づけになります。
+</p>
+    </body>
+</html>
