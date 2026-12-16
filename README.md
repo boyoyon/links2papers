@@ -27,6 +27,11 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_looking_wo_seeing.html">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_corrector_based_diffusion_posterior_sampling.html">補正子に基づく拡散事後サンプリング</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_scar_of_rl.html">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_eigen_mark.html">EigenMark：堅牢で検出不可能な画像透かし</a><br>
+・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_treecode_attention.html">Treecode Attention：GPU上での準線形長コンテキストLLM復号のための多重極遠方場近似</a><br>
 ・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_where_does_forgetting_live_in_actor_critic.html">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a><br>
 ・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_wsp_needs_a_standard_library.html">[WSP] ウェイト空間プログラミングには標準ライブラリが必要だ</a><br>
 ・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_sketch_smith.html">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a><br>
