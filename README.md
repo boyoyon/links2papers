@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/15★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_weight_space_in_context_rl.html">重み空間コンテキスト内強化学習</a><br>
 ・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_looking_wo_seeing.html">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a><br>
 ・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_corrector_based_diffusion_posterior_sampling.html">補正子に基づく拡散事後サンプリング</a><br>
 ・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_scar_of_rl.html">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a><br>
