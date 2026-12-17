@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>行動からエージェントへ</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.27078v1">行動からエージェントへ：因果モデルから標準的な知覚-行動ループを構築する</a></center></h1>
+
+<p>
+この論文（From Actions to Agents: Constructing canonical percept-action loops from causal models）は、構造的因果モデル（SCM）を用いて「何を行動（Action）とみなすか」というモデリングの選択から、エージェントと環境の境界および正準的な知覚-行動ループ（PAL）を体系的に構築・比較するための理論的基盤としての位置づけを持っています。
+</p>
+
+<p>
+従来の研究との違いや学術的な貢献は以下の3点に集約されます。
+</p>
+
+<h3>1. 「エージェント前提」から「行動起点」へのアプローチの転換</h3>
+
+<p>
+<strong>従来研究の課題</strong><br>
+既存の力学系や情報理論、自由エネルギー原理（マルコフブランケットなど）を用いた研究では、あらかじめエージェントと環境の物理的・時空間的な境界や相互作用のインターフェースが与えられていることを前提としていました。
+</p>
+
+<p>
+<strong>本論文の位置づけ</strong><br>
+観測可能なプロセスの因果モデル（SCM）を出発点とし、モデラーが「どの変数を『行動』として説明したいか」を選択する（行動の優位性：Action primacy）ことで、後からエージェントの内部記憶構造や環境との境界が自動的に導出される逆向きの構成法（ボトムアップなエージェント定義）を提示しています。
+</p>
+
+<h3>2. 既存の多様な知覚-行動ループ（PAL）モデルの統一的枠組み</h3>
+
+<p>
+<strong>既存モデルの包含</strong><br>
+これまで提案されてきた様々な因果的・グラフィカルなPALモデル（Ay & Zahedi、Tishby & Polani、Klyubinら、自由エネルギー原理のマルコフブランケットなど）が、本論文で導出された「正準PALアーキテクチャ（Canonical PAL）」の特殊なケースとして統一的に復元できることを証明しています。
+</p>
+
+<p>
+<strong>比較の基準</strong><br>
+記憶変数の配置（フル配置か制限配置か）や参照モデルの因果的制約を変えるだけで既存モデルと対応づけられるため、異なるエージェント定義を「因果的整合性（介入に対する予測の一致）」を保ったまま公平に比較する共通の土台（メタフレームワーク）を提供します。
+</p>
+
+<h3>3. 階層的・マルチエージェントシステムへの拡張性</h3>
+
+<p>
+<strong>スケールの柔軟性</strong><br>
+同じ物理現象（論文内では魚の群れの運動を例示）であっても、行動変数の選び方を変えることで、「個々の魚をエージェントとみなす視点」と「群れ全体を1つの集団的エージェントとみなす視点」を、元の因果モデルと矛盾なく切り替えて表現できます。
+</p>
+
+<p>
+<strong>今後の研究への接続</strong><br>
+「あるシステムが自律性や目的指向性、適応性といった『エージェンシー（主体性）』をどの程度持っているか」を情報理論的指標などで評価する前段階（ステージ2）として、候補となるエージェントモデルを厳密に定義するための標準ツールとして位置づけられています。
+</p>
+    </body>
+</html>

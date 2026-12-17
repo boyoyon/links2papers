@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ウェイトスペースプログラミングは、LLM事後学習においてGRPOの代替となり得るか？</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="">ウェイトスペースプログラミングは、LLM事後学習においてGRPOの代替となり得るか？</a></center></h1>
+
+<p>
+この論文の位置づけは、近年急速に注目されている「Weight-Space Programming（WSP：勾配を使わずにLLMエージェントがモデルの重みを直接書き換える手法）」の限界を明らかにし、従来の強化学習（GRPOなど）の代替にはならないことを実証した批判的・検証的な研究です。
+</p>
+
+<p>
+研究の背景と、分野における具体的な位置づけは以下の3点に集約されます。
+</p>
+
+<h3>1. 先行研究の「過剰な期待」に対する初の対照比較・検証</h3>
+
+<p>
+<strong>背景</strong><br>
+フロンティアLLMエージェントにモデルの重みを直接編集させるWSPは、「勾配計算なしでモデルの推論精度を大幅に向上できる（例：ループ現象の解消により正答率が7.9%から48.1%に急上昇したなど）」として急速に注目を集めていました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+従来のWSP研究は「編集前のベースモデル」としか精度を比較しておらず、標準的なポストトレーニング手法である強化学習（GRPO）と比較されていませんでした。本研究は同一のデータ・評価プロトコル下でWSPとGRPOを直接比較した初の体系的ベンチマークとしての役割を果たしています。
+</p>
+
+<h3>2. 「推論能力の向上」と「フォーマット修正」を切り分ける評価軸（FCS）の導入</h3>
+
+<p>
+<strong>背景</strong><br>
+従来の推論ベンチマークでは、厳格なフォーマット指定（<answer>タグなど）で採点するため、「中身は合っているがタグを閉じ忘れた」といった出力形式のミスと、「純粋な推論の誤り」が混同されていました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+厳格採点と緩和採点を組み合わせるFormat-Content Split（FCS）という新しい分析フレームワークを導入しました。これにより、ポストトレーニングによる精度向上が「単なるフォーマットの修復（Format）」によるものか、「回答内容・推論そのものの改善（Content）」によるものかを明確に分離して評価する基準を提示しています。
+</p>
+
+<h3>3. WSPの正体と実用上の限界の解明</h3>
+
+<p>
+<strong>実証された結論</strong><br>
+5つのモデルと4つの推論ベンチマークでの実験の結果、WSPの精度向上のほぼすべてが「すでに正しい答えを出せていたが、終了トークンやタグの不備で不正解扱いになっていた回答の救済」によるものであることが判明しました。
+</p>
+
+<p>
+<strong>実務・研究への示唆</strong>
+</p>
+
+<p style="padding-left:3em;">
+WSPは「出力フォーマットと終了タイミングの修復ツール（format and termination repair）」として機能しているに過ぎず、純粋な推論能力を高めるGRPOの代替にはなり得ないと結論づけています。
+</p>
+
+<p style="padding-left:3em;">
+さらに、重みを一切書き換えない制約付きデコーディング（Constrained Decoding）でWSPと同等の精度向上が再現できること、またWSPの編集は他タスクへの転移性が低くコスト面の優位性もないことを示し、実運用や今後の研究における現実的な立ち位置を明確にしました。
+</p>
+    </body>
+</html>

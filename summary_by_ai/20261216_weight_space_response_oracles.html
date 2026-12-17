@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>重み空間応答オラクル</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.26840v1">重み空間応答オラクル： プログラム平衡をコードからニューラル重みへと一般化する</a></center></h1>
+
+<p>
+この論文（Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights, arXiv:2612.26840v1）の学術的・技術的な位置づけは、「オープンソース・ゲーム理論（プログラム均衡）の枠組みを、従来の『ソースコード（記号表現）』から『ニューラルネットワークの重み（連続パラメータ空間）』へと拡張し、表現の多様性に起因する脆弱性と検証問題をゲーム理論・形式検証の観点から定式化・解決した研究」です。
+</p>
+
+<p>
+これまでの研究の系譜と比較すると、本論文の立ち位置は明確に整理できます。
+</p>
+
+<h3>1. 研究の系譜における位置づけ（行動 → コード → 重み）</h3>
+
+<p>
+マルチエージェントの戦略的相互作用において、互いに協調的な均衡を達成するためのパラダイムは以下のように進化してきました。
+</p>
+
+<p>
+<strong>ナッシュ均衡（行動レベル）</strong><br>
+相手の行動を固定して最適反応をとるため、囚人のジレンマなどで非効率な結果（相互裏切り）に陥りやすく、毎ステップLLMに推論させるとコストもかかります。
+</p>
+
+<p>
+<strong>プログラム均衡 / Code as Policy（コードレベル）</strong><br>
+プレイ前に互いにソースコードを提出・検査（Inspection）し合うことで協調を維持します（例：FairBot、CSRO [Hennes et al., 2026]、PCP [Lin et al., 2025]）。しかし、ソースコードは状態空間が連続・複雑になると肥大化し、未知の状態への汎化性能が低く、勾配法などの数値最適化が直接使えないという課題がありました。
+</p>
+
+<p>
+<strong>本研究（Weights as Policy / WSRO）</strong><br>
+提出・検査の対象を「フィードフォワードReLUネットワークの重みとアーキテクチャ」に一般化しました。これにより、毎ステップのLLM推論なしに軽量なニューラル制御器で連続空間に対応でき、さらに合成後の重みに対する数値最適化（Powell法など）も可能にしました。
+</p>
+
+<h3>2. 「重み空間プログラミング（Weight-Space Programming）」研究の中での位置づけ</h3>
+
+<p>
+近年、LLMにニューラルネットワークの重みを直接読み書き・編集させる「重み空間プログラミング」の研究（Takehi et al., 2026; Goworek et al., 2026; Crayton, 2026; Hsu & Yen, 2026 など）が急速に立ち上がっています。
+</p>
+
+<p>
+<strong>既存研究との違い</strong><br>
+従来の重み空間プログラミング研究は、単一エージェント環境や、固定された相手に対する一方的な重み編集・ベンチマークが中心でした。
+</p>
+
+<p>
+<strong>本研究の独自性</strong><br>
+エージェント同士が「プレイ前に互いの重みを公開・検査し合い、コミットメント（事前拘束）を形成するオープンソース・ゲーム」に初めてこの概念を本格導入し、均衡概念（Function Equilibrium）と応答探索アルゴリズム（WSRO）を確立した点にあります。
+</p>
+
+<h3>3. AI安全性（AI Safety）および形式検証の観点からの位置づけ</h3>
+
+<p>
+ニューラルネットワークの重みを「検査可能なコミットメント」として扱う際、ソースコード以上に深刻な問題となるのが「多対一写像（同じ入出力関数を実現する無数の異なる重み配列の存在）」です。
+</p>
+
+<p>
+<strong>問題の発見（重み空間の監査回避 / Audit Evasion）</strong><br>
+隠れ層の順列入れ替えやスケーリング、相殺するユニットの追加（パディング）などを行うと、実行される関数（裏切り行動など）は全く同じまま、数値配列の見た目だけを変えてLLMの生の重み検査（Raw-weight inspection）を騙せることが実証されました。
+</p>
+
+<p>
+<strong>解決策の提示（Function Equilibrium と ReLU-MILP）</strong><br>
+実行されるポリシーと検査器（Reader）を分離した「関数均衡（Function Equilibrium）」を定式化し、対象をReLUネットワークに限定した上で、検査サンドボックス内に混合整数線形計画法（MILP）によるホワイトボックス意味検証を組み込みました。これにより、かつてプログラム均衡で「構文一致（CliqueBot）」から「証明可能性による意味検証（FairBot）」へと進化したのと同じブレイクスルーを、重み空間において達成しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「LLMによるコード生成ベースの協調AI（CSROなど）」と「LLMによる重み空間プログラミング」の2つの潮流を合流させ、連続制御への適用可能性と、AI安全性の課題である『重みの難読化による監査回避』への数理的・検証的処方箋を提示した論文という位置づけになります。
+</p>
+    </body>
+</html>
