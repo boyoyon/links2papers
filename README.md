@@ -27,22 +27,15 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_amomo.html">AMoMo：世界運動モデルへのクエリとしての未来</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_artificial_non_neuronal_networks.html">人工非ニューラルネットワーク</a><br>
-・2026/10/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261028_drosophila_connectome_prior.html">ショウジョウバエのコネクトーム事前情報により、適応可能な身体制御が可能になる</a><br>
-・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_why_jepa_and_lejepa_can_fail.html">JEPAとLeJEPAがすべてのグローバル最適解で 失敗する理由：予測表現学習における数学的不可能性結果</a><br>
-・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_can_wsp_replace_grpo.html">[WSP] ウェイトスペースプログラミングは、LLM事後学習においてGRPOの代替となり得るか？</a><br>
-・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_weight_space_response_oracles.html">重み空間応答オラクル： プログラム平衡をコードからニューラル重みへと一般化する</a><br>
-・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_from_actions_to_agents.html">行動からエージェントへ：因果モデルから標準的な知覚-行動ループを構築する</a><br>
-・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_sampling_lm_by_perturbing_its_weights.html">言語モデルの 重みを摂動させることによるサンプリング</a><br>
-・2026/12/15 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_weight_space_in_context_rl.html">重み空間コンテキスト内強化学習</a><br>
-・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_looking_wo_seeing.html">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_corrector_based_diffusion_posterior_sampling.html">補正子に基づく拡散事後サンプリング</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_scar_of_rl.html">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_eigen_mark.html">EigenMark：堅牢で検出不可能な画像透かし</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_treecode_attention.html">Treecode Attention：GPU上での準線形長コンテキストLLM復号のための多重極遠方場近似</a><br>
-・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_where_does_forgetting_live_in_actor_critic.html">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a><br>
-・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_wsp_needs_a_standard_library.html">[WSP] ウェイト空間プログラミングには標準ライブラリが必要だ</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_logical_distillation_of_transformer_encoders.html">トランスフォーマーエンコーダの論理的蒸</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_icl_as_a_rehearsal_of_recovery_for_depth_pruning.html">文脈内学習は、深層剪定の回復のためのリハーサルとなる</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_understanding_deep_one_class_classification.html">深層ワンクラス分類の理解：トレーニングダイナミクスの観点から</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_joint_discrete_diffusion.html">ジョイント離散拡散</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_wamology.html">WAMology：世界行動モデリングにおいて重要なこと</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_to_fool_a_judge_fool_yourself.html">裁判官を欺くには、自分自身を欺くこと：CoTとホワイトボックスモニターは、LLM裁判官との強化学習を通じて学習したバイアスを見逃す可能性がある</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_amomo.html">AMoMo：世界運動モデルへのクエリとしての未来</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_artificial_non_neuronal_networks.html">人工非ニューラルネットワーク</a><br>
+・2026/10/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261028_drosophila_connectome_prior.html">ショウジョウバエのコネクトーム事前情報により、適応可能な身体制御が可能になる</a><br>
 　：
 </p>
 <br>
