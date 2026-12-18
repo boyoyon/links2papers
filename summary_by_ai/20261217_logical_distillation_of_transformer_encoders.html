@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>トランスフォーマーエンコーダの論理的蒸</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.29214v1">トランスフォーマーエンコーダの論理的蒸</a></center></h1>
+
+<p>
+この論文（『Logical Distillation of Transformer Encoders』）は、「Transformerの表現力に関する理論（形式言語理論）」と「説明可能AI（解釈可能性）」を橋渡しし、ブラックボックスなTransformerエンコーダを人間や機械が解読可能な論理式（線形時相論理：LTL）へと蒸留（変換）する新しい枠組みを提示した研究という位置づけです。
+</p>
+
+<p>
+従来の解釈可能性研究や関連分野と比較すると、主に以下の4つの観点からその位置づけが明確になります。
+</p>
+
+<h3>1. 既存の解釈可能性手法（機械的解釈可能性・SAE）との違いと補完</h3>
+
+<p>
+<strong>合成的なルールの抽出</strong><br>
+スパースオートエンコーダ（SAE）などの既存手法はモデル内部の潜在特徴を抽出できますが、それらの特徴が系列（コンテキスト）全体でどのように相互作用・合成されるかというルールまでは表現できません。
+</p>
+
+<p>
+<strong>データ中心のルール記述</strong><br>
+ニューロンやアテンションヘッドの逆工学（モデルの仕組みの解明）を目指す従来の機械的解釈可能性に対し、本研究は「どの系列パターンが予測を駆動しているか」を形式手法で検証・操作可能な論理式として直接抽出する補完的なアプローチをとっています。
+</p>
+
+<h3>2. Transformerの表現力理論の応用</h3>
+
+<p>
+<strong>階層構造の対応付け</strong><br>
+先行研究（BarceloらやYangら）により、\(k\)層のTransformerエンコーダは時間的深さ（temporal depth）が\(k\)までの線形時相論理（LTL）と同等の表現力を持つことが理論的に示されていました。
+</p>
+
+<p>
+<strong>アルゴリズムへの落とし込み</strong><br>
+本研究はこの「Transformerの1層が論理の時間的深さ1に対応する」という理論的知見を実践的な蒸留アルゴリズムへと昇華させ、各層を段階的に決定木へ変換する反復時相決定木（ITDT）を導入しました。
+</p>
+
+<h3>3. グラフニューラルネットワーク（GNN）からの発展</h3>
+
+<p>
+<strong>系列データへの初展開</strong><br>
+モデルの表現力に基づいて論理式へ蒸留するアプローチは、これまでグラフニューラルネットワーク（GNN）の分野（Pluskaらなど）で研究されてきましたが、そのままでは文字列などの系列データには適用できませんでした。
+</p>
+
+<p>
+<strong>Transformerへの初の適用</strong><br>
+本研究は、この表現力ベースの論理蒸留のアイデアをTransformerと文字列データに初めて適用したものです。
+</p>
+
+<h3>4. 理論から実用・科学的発見（バイオインフォマティクス）への架け橋</h3>
+
+<p>
+<strong>ソフトアテンションへの対応</strong><br>
+従来のLTLとの対応理論は主に理想化された「ハードアテンション」を前提としていましたが、本研究は実用的な「ソフトアテンション」のTransformerからも高い精度で論理式を復元できることを実証しました。
+</p>
+
+<p>
+<strong>科学的知見の発見</strong><br>
+タンパク質言語モデル（ESM-2-T6）の蒸留実験を通じて、予測精度を大きく損なうことなく、生化学的な知見（特定の配列モチーフなど）と整合する解釈可能なルールを抽出できることを示し、安全性確保や科学的発見への応用可能性を切り拓いています。
+</p>
+    </body>
+</html>

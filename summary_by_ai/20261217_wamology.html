@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>WAMology</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.29375v1">WAMology：世界行動モデリングにおいて重要なこと</a></center></h1>
+
+<p>
+「WAMology: What Matters in World Action Modeling」（arXiv:2612.29375v1）は、ロボット制御における「世界行動モデル（WAM）」の設計空間を統制された条件で大規模に検証し、高効率・高性能な実践レシピを確立した初の体系的実証研究です。
+</p>
+
+<p>
+これまでのWAM研究は、各論文がバックボーン・データセット・評価プロトコルを同時に変更していたため、「どの設計選択が本当に性能に寄与しているのか」が不透明でした。本研究は200以上のポリシー学習と300万回以上のクローズドループ評価を通じ、WAMのブラックボックスを解き明かしています。
+</p>
+
+<h3>研究の主な位置づけと貢献</h3>
+
+<p>
+<div class="styleBullet">
+<ul><li>
+<strong>1. 「飽和したベンチマークの罠」の指摘と設計要素の切り分け</strong>
+<br><br>
+<ul><li>
+• 従来の標準ベンチマーク（LIBEROなど）では、動画予測損失や未来フレーム条件付けの有無による性能差が隠蔽されていました。
+</li><br><li>
+• 大規模実世界データ（DROID）から未知環境へのゼロショット転移（RoboLab-120、MolmoSpaces）で評価することで、「動画事前学習（頑健性に寄与）」「共同動画損失（学習成立に必須）」「予測未来への条件付け（ゼロショット汎化に最大寄与）」の3要素がそれぞれ不可欠であることを証明しました。
+</li></ul>
+</li><br><li>
+
+<strong>2. 既存研究の「アーキテクチャ偏重」に対するアンチテーゼ</strong>
+<br><br>
+<ul><li>
+• 多くの先行研究が提案してきた「動画と行動の結合アーキテクチャ（MoT、Token Sequence、Action Imageなど）」の違いは、タスク成功率にはほとんど影響せず（約2%以内の差）、主に計算コストと推論遅延を決める要因に過ぎないことを明らかにしました。
+</li></ul>
+</li><br><li>
+
+<strong>3. 計算資源の最適配分に関する新知見</strong>
+<br><br>
+<ul><li>
+• <strong>空間トークン数 ＞ モデルパラメータ数</strong>　動画VAEの空間圧縮率が高すぎる（16×圧縮など）と細部の知覚が失われ、DiTのパラメータを5Bに増やしても性能が伸び悩みます。空間解像度（トークン数）に計算資源を割く方が高効率です。
+
+</lI><br><li>
+• <strong>VLMと動画モデルの相補性</strong>　動画モデルに凍結VLM（RynnBrain）の特徴量を組み合わせることで、わずかな学習コスト増（5〜6%）で未知の物体・指示へのゼロショット汎化性能が大きく向上します。
+
+</lI><br><li>
+
+• <strong>意味的ターゲットの有効性</strong>　動画事前学習を行わずゼロから学習する場合でも、ピクセルVAEではなくDINOv2などの意味的特徴量を予測対象とすることで、分布シフト下でも高い転移性能を発揮します。
+
+</lI><br><li>
+
+• <strong>疎な観測履歴（Sparse History）</strong>　過去フレームを疎に与えることで、把持失敗からのリカバリー能力が向上し、接触を伴うタスクや記憶タスクの成功率が劇的に改善します。
+</li></ul>
+
+</li><br><li>
+<strong>4. 圧倒的な計算効率を誇るベースライン「WAMology-1」の提案</strong>
+<br><br>
+<ul><li>
+• 上記の知見を統合した1.3Bパラメータのレシピ「WAMology-1」は、ロボットデータでの事前学習（Mid-training）を一切行わずDROIDのみで学習したにもかかわらず、RoboLab-120（49.9%）およびMolmoSpaces（53.6%）でオープンウェイトモデル中1位を獲得しました。
+
+</li><br><li>
+
+• Praxis-1（27.3B）やCosmos 3-Nano（16B）などの超大型モデルを、約15分の1の学習計算量で上回っており、今後のWAM開発における標準的な設計指針（ベストプラクティス）としての地位を占めています。
+</li></ul>
+</li></ul></div>
+</p>
+    </body>
+</html>
