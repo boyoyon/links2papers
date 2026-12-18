@@ -27,30 +27,22 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/16★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_why_jepa_and_lejepa_can_fail.html">JEPAとLeJEPAがすべてのグローバル最適解で 失敗する理由：予測表現学習における数学的不可能性結果</a><br>
-・2026/12/16★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_can_wsp_replace_grpo.html">[WSP] ウェイトスペースプログラミングは、LLM事後学習においてGRPOの代替となり得るか？</a><br>
-・2026/12/16★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_weight_space_response_oracles.html">重み空間応答オラクル： プログラム平衡をコードからニューラル重みへと一般化する</a><br>
-・2026/12/16★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_from_actions_to_agents.html">行動からエージェントへ：因果モデルから標準的な知覚-行動ループを構築する</a><br>
-・2026/12/16★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_sampling_lm_by_perturbing_its_weights.html">言語モデルの 重みを摂動させることによるサンプリング</a><br>
-・2026/12/15★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_weight_space_in_context_rl.html">重み空間コンテキスト内強化学習</a><br>
-・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_looking_wo_seeing.html">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_corrector_based_diffusion_posterior_sampling.html">補正子に基づく拡散事後サンプリング</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_scar_of_rl.html">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_eigen_mark.html">EigenMark：堅牢で検出不可能な画像透かし</a><br>
-・2026/12/11★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_treecode_attention.html">Treecode Attention：GPU上での準線形長コンテキストLLM復号のための多重極遠方場近似</a><br>
-・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_where_does_forgetting_live_in_actor_critic.html">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a><br>
-・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_wsp_needs_a_standard_library.html">[WSP] ウェイト空間プログラミングには標準ライブラリが必要だ</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_sketch_smith.html">SketchSmith(スケッチ職人)：描かれているものだけでなく、あるべきものを見出す</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_what_where_why.html">[WSP] 何が、どこで、なぜ：視覚言語モデルにおける説明可能な重み空間 バイアス除去</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_manifold_recrystallization.html">多様体再結晶化：大規模言語モデルにおける相転移、幾何学的障壁、 および機能の存続</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_how_editable_Is_ood_generalization.html">OODの汎化はどの程度編集可能か？学習済み重みの先を探る</a><br>
-・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_beyond_the_gate.html">Beyond the Gate: MoE LLM のための貢献度を考慮した専門家スキップ</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_code_as_pixels.html">Code as Pixels：より良い画像拡散のための言語モデルプログラム</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_opsd_as _automatisation.html">ポリシーに基づく自己蒸留を自動化として捉える：推論モデルにおいて思考が崩壊する時期と理由</a><br>
-・2026/12/10 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261210_thinking_is_talking.html">思考は言葉になる：ループトランスフォーマーは潜在通信をネイティブにサポート</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_atlas.html">アトラス：自己回帰ビュー合成：再構築から生成まで</a><br>
-・2026/12/08 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261208_scaling_looped_lm.html">ループ型言語モデルのスケーリング：正則化と効率性の詳細</a><br>
-・2026/12/07 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261207_nanolize_code_with_agents.html">エージェントを使ったコードのナノ化</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_amomo.html">AMoMo：世界運動モデルへのクエリとしての未来</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_artificial_non_neuronal_networks.html">人工非ニューラルネットワーク</a><br>
+・2026/10/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261028_drosophila_connectome_prior.html">ショウジョウバエのコネクトーム事前情報により、適応可能な身体制御が可能になる</a><br>
+・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_why_jepa_and_lejepa_can_fail.html">JEPAとLeJEPAがすべてのグローバル最適解で 失敗する理由：予測表現学習における数学的不可能性結果</a><br>
+・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_can_wsp_replace_grpo.html">[WSP] ウェイトスペースプログラミングは、LLM事後学習においてGRPOの代替となり得るか？</a><br>
+・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_weight_space_response_oracles.html">重み空間応答オラクル： プログラム平衡をコードからニューラル重みへと一般化する</a><br>
+・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_from_actions_to_agents.html">行動からエージェントへ：因果モデルから標準的な知覚-行動ループを構築する</a><br>
+・2026/12/16 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261216_sampling_lm_by_perturbing_its_weights.html">言語モデルの 重みを摂動させることによるサンプリング</a><br>
+・2026/12/15 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_weight_space_in_context_rl.html">重み空間コンテキスト内強化学習</a><br>
+・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_looking_wo_seeing.html">Looking Without Seeing: 視覚言語モデルでは、視覚的基盤は指示された時点で固定される</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_corrector_based_diffusion_posterior_sampling.html">補正子に基づく拡散事後サンプリング</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_scar_of_rl.html">The Scar of RL (強化学習の傷跡)：推論モデルに対するメンバーシップ推論攻撃</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_eigen_mark.html">EigenMark：堅牢で検出不可能な画像透かし</a><br>
+・2026/12/11 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261211_treecode_attention.html">Treecode Attention：GPU上での準線形長コンテキストLLM復号のための多重極遠方場近似</a><br>
+・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_where_does_forgetting_live_in_actor_critic.html">アクター・クリティックにおける忘却はどこに存在するのか？継続的強化学習におけるコンポーネントごとの診断と標的型保護</a><br>
+・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_wsp_needs_a_standard_library.html">[WSP] ウェイト空間プログラミングには標準ライブラリが必要だ</a><br>
 　：
 </p>
 <br>
