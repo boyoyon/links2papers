@@ -27,6 +27,8 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_complex_systems_approaches_to_brain_dynamics.html">脳ダイナミクスへの複雑系アプローチ：同期から集団モデルまで</a><br>
+・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_brain_learns_building_topology.html">脳は建物そのものを知る前に建物のトポロジーを学習する</a><br>
 ・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_logical_distillation_of_transformer_encoders.html">トランスフォーマーエンコーダの論理的蒸</a><br>
 ・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_icl_as_a_rehearsal_of_recovery_for_depth_pruning.html">文脈内学習は、深層剪定の回復のためのリハーサルとなる</a><br>
 ・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_understanding_deep_one_class_classification.html">深層ワンクラス分類の理解：トレーニングダイナミクスの観点から</a><br>
