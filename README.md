@@ -43,6 +43,7 @@
 <br>
 <p>
 参考文献リスト(論文へのリンクにはなっていない･･･)<br>
+<a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_generative_ai/data/2026_generative_ai_ref.html">2026 Generative AI</a><br>
 <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_NeuroAI_and_Beyond/2026_NeuroAI_and_Beyond.html#Ref">2026 NeuroAIとその先へ</a><br>
 <a href="https://boyoyon.github.io/HTMLs_translated_to_Japanese/papers/2026_the_recipe_for_intelligence/2026_the_recipe_for_intelligence.html#Ref">2026 自然システムおよび人工システムにおける知能のレシピ</a><br>
 <a href="https://boyoyon.github.io/links2papers/references/2026_introduction_to_computer_vision.html">2026 コンピュータビジョン入門</a><br>
