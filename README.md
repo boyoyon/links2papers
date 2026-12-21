@@ -27,17 +27,18 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_complex_systems_approaches_to_brain_dynamics.html">脳ダイナミクスへの複雑系アプローチ：同期から集団モデルまで</a><br>
-・2026/12/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_brain_learns_building_topology.html">脳は建物そのものを知る前に建物のトポロジーを学習する</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_logical_distillation_of_transformer_encoders.html">トランスフォーマーエンコーダの論理的蒸</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_icl_as_a_rehearsal_of_recovery_for_depth_pruning.html">文脈内学習は、深層剪定の回復のためのリハーサルとなる</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_understanding_deep_one_class_classification.html">深層ワンクラス分類の理解：トレーニングダイナミクスの観点から</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_joint_discrete_diffusion.html">ジョイント離散拡散</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_wamology.html">WAMology：世界行動モデリングにおいて重要なこと</a><br>
-・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_to_fool_a_judge_fool_yourself.html">裁判官を欺くには、自分自身を欺くこと：CoTとホワイトボックスモニターは、LLM裁判官との強化学習を通じて学習したバイアスを見逃す可能性がある</a><br>
-・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_amomo.html">AMoMo：世界運動モデルへのクエリとしての未来</a><br>
-・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261215_artificial_non_neuronal_networks.html">人工非ニューラルネットワーク</a><br>
-・2026/10/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261028_drosophila_connectome_prior.html">ショウジョウバエのコネクトーム事前情報により、適応可能な身体制御が可能になる</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_learning_from_what_users_do_not_say.html">ユーザーが口にしないことから学ぶ：潜在的な思考を内面化することで自己進化するアシスタント</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_kuramoto_decision_diffusion_models.html">KDDM：蔵本決定拡散モデル</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_lagrangian_neural_fields.html">ラグランジュニューラルフィールド：無限次元ラグランジュ力学のメッシュ非依存型リーマン学習</a><br>
+・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_hyper_dynamic_robot_manipulation.html">超動的ロボット操作</a><br>
+・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_complex_systems_approaches_to_brain_dynamics.html">脳ダイナミクスへの複雑系アプローチ：同期から集団モデルまで</a><br>
+・2026/12/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261214_brain_learns_building_topology.html">脳は建物そのものを知る前に建物のトポロジーを学習する</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_logical_distillation_of_transformer_encoders.html">トランスフォーマーエンコーダの論理的蒸</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_icl_as_a_rehearsal_of_recovery_for_depth_pruning.html">文脈内学習は、深層剪定の回復のためのリハーサルとなる</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_understanding_deep_one_class_classification.html">深層ワンクラス分類の理解：トレーニングダイナミクスの観点から</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_joint_discrete_diffusion.html">ジョイント離散拡散</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_wamology.html">WAMology：世界行動モデリングにおいて重要なこと</a><br>
+・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_to_fool_a_judge_fool_yourself.html">裁判官を欺くには、自分自身を欺くこと：CoTとホワイトボックスモニターは、LLM裁判官との強化学習を通じて学習したバイアスを見逃す可能性がある</a><br>
 　：
 </p>
 <br>
