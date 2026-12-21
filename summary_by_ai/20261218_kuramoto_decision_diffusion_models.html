@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>KDDM</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.29864v1">KDDM：蔵本決定拡散モデル</a></center></h1>
+
+<p>
+この論文「KDDM: Kuramoto Decision Diffusion Models」は、ロボットの制御や意思決定（Decision Making）の分野において、「従来の拡散モデル（DDPMなど）の計算効率や柔軟性」と「物理学の同期モデル（蔵本モデル）による時空間的整合性の高さ」を両立させた、新しい拡散モデルパラダイムとして位置づけられます。
+</p>
+
+<p>
+これまでの関連研究との比較から、この論文の具体的な立ち位置は以下の3点に集約されます。
+</p>
+
+<h3>1. 解決しようとした課題（研究の背景）</h3>
+
+<p>
+<strong>従来の拡散モデル（DDPM, Diffusion Policyなど）の限界</strong><br>
+各時刻の状態や行動（アクション）に対して独立したランダムノイズを加えるため、ロボットの軌道データ（Trajectory）が本来持つ「関節間の連動（空間的依存関係）」や「動作の滑らかなつながり（時間的依存関係）」がノイズ化の過程で破壊されてしまいます。結果として、全体の整合性を保つ負担がニューラルネットワーク側に丸投げされていました。
+</p>
+
+<p>
+<strong>先行する同期拡散モデル（KODM）の限界</strong><br>
+振動子の同期現象を記述する「蔵本モデル（Kuramoto model）」を拡散モデルに組み込んだKODMが提案されていましたが、非線形な位相計算がノイズと絡み合うことで計算コストが高く（\(O(T)\)）、DDIMのような高速サンプリング（ODE化）や多様な条件付け手法が使えないという実用上の大きな欠点がありました。
+</p>
+
+<h3>2. 本論文のブレークスルー（技術的貢献）</h3>
+
+<p>
+KDDMは、KODMから非線形な要素をうまく切り離し、以下の2つの工夫によって従来の拡散モデル（DDPM）と蔵本モデルの「いいとこ取り」を実現しました。
+</p>
+
+<p>
+<strong>自己同期（Self-Synchronization）とテレスコーピング更新（Telescoping Update）</strong><br>
+同期の相互作用を初期状態（\(\mathbfit{\theta }_{0}\)）から直接計算し、ステップごとに古い同期キャッシュをクリアする数理的トリックを導入しました。これにより、1ステップでの周辺分布の計算や、標準正規分布からのサンプリングが可能になり、学習の安定性と対数尤度の理論的上限が向上しました。
+</p>
+
+<p>
+<strong>既存エコシステムとの完全な互換性</strong><br>
+高速化のためのODE版（KDIM）や、分類器ガイダンス（CG/CFG）、学習不要ガイダンス、逐次モンテカルロ法（SMC）などの制御手法をすべて統合可能にしました。さらに、相互作用項をニューラルネットで事前学習することで計算速度を大幅に向上させています。
+</p>
+
+<h3>3. 応用上の位置づけ（汎用バックボーンとしての役割）</h3>
+
+<p>
+特定のタスク専用のモデルではなく、意思決定における3つの主要な役割すべてにプラグイン（差し替え）可能な汎用バックボーンとして実証されています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{役割} & \text{具体的な用途} & \text{KDDM導入の主な成果} \\
+\hline
+
+\text{データ生成器} & \text{学習用の軌道データ} & \text{時間的・空間的な相関の再現度が最大約16%向上し、} \\
+\text{(Synthesizer)} & \text{拡張・補完} & \text{より滑らかで現実に近い軌道を生成。} \\
+\hline
+
+\text{プランナー} & \text{オフライン強化学習} & \text{長期的な計画において時空間の整合性が保たれ、} \\
+\text{(Planner)} & \text{（D4RLなど）} & \text{既存の拡散プランナーを上回る最高スコアを記録。} \\
+\hline
+
+\text{制御ポリシー} & \text{模倣学習（Robomimicなど）} & \text{6自由度ロボットアームの実機タスクにおいて、} \\
+\text{(Policy)} & \text{および実機ロボット制御} & \text{従来のDiffusion Policy（成功率20%）に対し} \\
+\text{} & \text{} & \text{50%〜80%の成功率と作業時間の短縮を達成。} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>まとめ</h3>
+<p>
+これまで「計算は速いが動作のつながりが壊れやすい（従来手法）」か、「つながりは保てるが重すぎてロボット制御には使えない（KODM）」の二択だった拡散モデルの世界に、「軽くて高速でありながら、物理法則ベースで滑らかな動作を生成できる実用的な新基準」を打ち立てた論文と言えます。
+</p>
+    </body>
+</html>

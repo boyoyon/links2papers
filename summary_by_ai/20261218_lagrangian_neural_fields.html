@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ラグランジュニューラルフィールド</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.30953v1">ラグランジュニューラルフィールド：無限次元ラグランジュ力学のメッシュ非依存型リーマン学習</a></center></h1>
+
+<p>
+この論文『Lagrangian Neural Fields: Mesh-Agnostic Riemannian Learning of Infinite-Dimensional Lagrangian Dynamics』の位置づけは、既存の物理シミュレーションや機械学習によるダイナミクス学習の4つのパラダイムがそれぞれ抱えていた限界を統合し、「離散化に依存しない（メッシュフリー）処理」と「厳密な物理法則（変分構造・エネルギー保存則）の保持」を両立させた初のフレームワークである点にあります。
+</p>
+
+<h3>1. 既存研究の課題と本論文の立ち位置</h3>
+
+<p>
+連続体（変形物体や非線形波動など）の無限次元ダイナミクスを学習する既存手法は、以下のいずれかの欠点を抱えていました。
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{手法ファミリー} & \text{代表例} & \text{強み} & \text{課題・限界} \\
+\hline
+
+\text{ブラックボックス} & \text{MeshGraphNets,} & \text{複雑なデータから直接} & \text{エネルギー保存則などの} \\
+\text{モデル} & \text{DINo} & \text{学習可能（非侵入型）} & \text{物理法則を無視するため、} \\
+\text{} & \text{} & \text{} & \text{長期予測で破綻しやすい。} \\
+\hline
+
+\text{物理情報学習} & \text{PINNs, LNN, ROLNN} & \text{ラグランジュ構造など} & \text{低次元系に限られるか、} \\
+\text{} & \text{} & \text{を組み込み、物理的} & \text{固定された空間メッシュ} \\
+\text{} & \text{} & \text{一貫性が高い} & \text{（離散化）に依存する。} \\
+\hline
+
+\text{ニューラル} & \text{FNO, CORAL} & \text{関数空間を扱い、任意} & \text{潜在空間の時間発展に} \\
+\text{オペレータ	} & \text{} & \text{の解像度・メッシュに} & \text{物理的制約がなく、保存} \\
+\text{} & \text{} & \text{対応可能} & \text{則を満たさない。} \\
+\hline
+
+\text{構造保存型モデル} & \text{幾何学的MOR, } & \text{変分構造やエネルギー} & \text{「離散化してから低次元化」} \\
+\text{低次元化 (MOR)} & \text{侵入型/非侵入型ROM} & \text{収支を厳密に保持し} & \text{するため、学習時のメッシュ} \\
+\text{} & \text{} & \text{安定している} & \text{に縛られる。} \\
+\hline
+
+\text{Lagrangian } & \text{LNF} & \text{無限次元のまま低次元化} & \text{（計算コストは求積点数} \\
+\text{Neural Fields} & \text{} & \text{し、すべての要件を} & \text{に依存する）} \\
+\text{ (本論文)} & \text{} & \text{単一の枠組みで達成} & \text{} \\
+\hline
+
+\end{array}
+\]
+	
+</p>
+
+<h3>2. 学術的・技術的な3つの貢献</h3>
+
+<h4 style="padding-left:1em;">
+① 「離散化する前に低次元化する」微分幾何学的枠組みの確立
+</h4>
+
+<p>
+従来の構造保存型モデル低次元化（MOR）が有限次元の離散化済みモデルを縮小していたのに対し、本論文では無限次元の配位多様体（ヒルベルト多様体）上でハミルトンの原理を有限次元部分多様体に直接制限する理論を構築しました。これにより、従来の「離散化してから縮小する（discretize-then-reduce）」手法やガラーキン法を特殊なケースとして包含する統一的な理論となっています。
+</p>
+
+<h4 style="padding-left:1em;">
+② 陰的ニューラル表現（INR）との融合によるメッシュ非依存性
+</h4>
+
+<p>
+埋め込み写像を条件付きINR（SIRENベースのニューラルフィールド）として学習することで、任意の空間解像度や不規則な観測点群から状態をエンコードし、任意の解像度・時刻でデコードできる連続的な低次元モデル（ROM）を実現しました。
+</p>
+
+<h4 style="padding-left:1em;">
+③ 侵入型（Intrusive）と非侵入型（Non-intrusive）の統一
+</h4>
+
+<p>
+支配方程式が完全に既知の場合（侵入型）、方程式の形のみ既知で物理パラメータ（剛性や減衰係数など）をデータから同定する場合（非侵入型）、そしてエネルギー汎関数自体が未知で潜在空間上のラグランジアンを直接学習する場合（非侵入型）の3つのケースすべてを単一の定式化で扱えるようにしています。
+</p>
+    </body>
+</html>
