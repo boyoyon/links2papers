@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>エージェントリセット合成による模倣不要の人型ロボット移動</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.31359v1">エージェントリセット合成による模倣不要の人型ロボット移動</a></center></h1>
+
+<p>
+この論文『Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis』（提案手法：ResetBot）のヒューマノイドロボット制御および強化学習研究における位置づけは、「タスク固有のモーションデータ（人間の模倣データや軌道生成）への依存を完全に脱却し、単一の汎用的な報酬関数で多様な全身協調（ロコマニピュレーション）スキルを自律学習するための新たなパラダイムを提示した研究」です。
+</p>
+
+<p>
+従来の研究アプローチとの比較から、本研究の具体的な位置づけと貢献は以下の3点に整理できます。
+</p>
+
+<h3>1. 「模倣学習（Motion-Guided RL）」からの脱却</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+従来のヒューマノイド制御では、人間の動画やテレオペレーションから得た参照モーションを追従させる手法（DeepMimic、BeyondMimic、VIRALなど）が主流でした。しかし、タスクや開始・目標地点が変わるたびに新しいモーションデータを収集・リターゲティングするコストが非常に高く、データにない新しい戦略（例：箱をテーブルの上で回転させるか、テーブルの反対側に回り込んで置くか）を自律的に見つけることが困難でした。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+参照モーションを一切使わない（Mimic-Free）純粋なゴール条件付き強化学習（Goal-Conditioned RL）によって、多様なタスクと状況に応じた戦略を自律獲得できることを実証しました。
+</p>
+
+<h3>2. 「エージェントによる状態合成」と「物理的負荷の維持（Forceful Resets）」の導入</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+モーションデータなしで強化学習を行う場合、タスクの途中状態（中間状態）から学習を始める「リセット戦略（OmniResetなど）」が有効ですが、ヒューマノイドのような浮遊ベース・高自由度ロボットでは、単に関節角度や位置（キネマティクス）だけをリセットすると、物体を掴む力（アクチュエータのプリロード）が失われ、シミュレーション再開直後に物体を落としてしまう問題がありました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+コーディングエージェント（LLM）にリセット生成プログラムを書かせる「Agentic Reset Synthesis」を導入し、位置だけでなくアクチュエータの目標値や低レベル制御器の履歴まで復元する「Forceful Resets（力を伴うリセット）」を考案しました。これにより、荷重を支える接触状態を維持したまま、空間全体を網羅する多様な中間状態から効率よく探索を開始できるようになりました。
+</p>
+
+<h3>3. 「行動基盤モデル（BFM）」と「タスク空間探索」の統合</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+LLMに報酬関数を書かせる（Eureka）や制御コード自体を書かせる（Code-as-policy / HuGo）アプローチもありましたが、全身のバランス維持と物体操作を同時に達成する探索空間は広大すぎました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+事前の全身運動トラッキングで学習済みの凍結された行動基盤モデル（Behavior Foundation Model: BFM）を「バランス維持の事前知識（Prior）」として下層に配置し、強化学習ポリシーは主要5部位（骨盤・両手首・両足首）のデカルト空間（3次元空間）上の速度指令のみを探索する階層構造を採用しています。これにより、タスクごとに報酬を設計し直すことなく、単一の共通報酬関数で5種類の異なるロコマニピュレーションタスクの習得と実機（Unitree G1）への転移に成功しています。
+</p>
+    </body>
+</html>
