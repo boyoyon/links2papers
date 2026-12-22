@@ -27,6 +27,8 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_platos_key.html">プラトンの鍵：言語モデルの共通幾何学</a><br>
+　　プラトン表現仮説：「構造が似ている」から「実際に機能する」へのブレイクスルー(らしい･･･)<br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_drifting_and_merging.html">ドリフトとマージ：LLM退化のダイナミクス</a><br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_solo.html">SOLO:オフラインエージェントインタラクション に基づく自己監視型オンポリシー強化学習</a><br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_mimic_free_humanoid_loco_manipulation.html">エージェントリセット合成による模倣不要の人型ロボット移動</a><br>
