@@ -14,7 +14,7 @@
 ・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
 ・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
-・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
+・更新日：2026/12/22　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
 ・更新日：2026/12/21　<a href="https://boyoyon.github.io/links2papers/data/CVPR.html">arxiv CVPR</a> 2MBに切り詰めた<br>
 </p>
@@ -27,6 +27,11 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_drifting_and_merging.html">ドリフトとマージ：LLM退化のダイナミクス</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_solo.html">SOLO:オフラインエージェントインタラクション に基づく自己監視型オンポリシー強化学習</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_mimic_free_humanoid_loco_manipulation.html">エージェントリセット合成による模倣不要の人型ロボット移動</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_can_misalignment_spiral_out_of_control_in_ai_agent_teams.html">AIエージェントチームにおいて、ミスアライメントの連鎖的拡大は制御不能な状態に陥る可能性があるのか​​？</a><br>
+・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_easy_scaling_with_batched_transformers.html">バッチ処理されたトランスフォーマーによる容易なスケーリング</a><br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_learning_from_what_users_do_not_say.html">ユーザーが口にしないことから学ぶ：潜在的な思考を内面化することで自己進化するアシスタント</a><br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_kuramoto_decision_diffusion_models.html">KDDM：蔵本決定拡散モデル</a><br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_lagrangian_neural_fields.html">ラグランジュニューラルフィールド：無限次元ラグランジュ力学のメッシュ非依存型リーマン学習</a><br>
