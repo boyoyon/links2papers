@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>重み空間モデル枝刈り</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.32566v1">重み空間モデル枝刈り</a></center></h1>
+
+<p>
+この論文（arXiv:2612.32566v1『Weight-Space Model Pruning』）の研究分野における位置づけは、「LLMによる重み空間プログラミング（Weight-Space Programming）の応用」と「従来の学習不要モデル圧縮（Post-Training Pruning）の統合」、および「AIエージェントの厳密な評価ベンチマークの確立」の交差点にあります。
+</p>
+
+<p>
+具体的には、以下の3つの観点からその位置づけを整理できます。
+</p>
+
+<h3>1. 「重み空間プログラミング」の実用タスクへの応用</h3>
+
+<p>
+<strong>先行研究とのつながり</strong><br>
+近年、LLMがニューラルネットワークの重みを直接読み書きして機能を修正する「重み空間プログラミング（Takehi et al., 2026 など）」が注目されています。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+これまで概念実証や小規模な修正にとどまっていたこの能力を、「モデル圧縮（プルーニング）」という古典的かつ実用的な最適化問題に本格的に適用しました。エージェントがモデルのコード・重み・活性化値を読み取り、層ごとに最適な古典的閉形式（低ランク近似や最小二乗法による再適合など）を自律的に選択・記述する枠組み（Weight-Space Pruning）を確立しています。
+</p>
+
+<h3>2. 従来の学習不要プルーニング（Post-Training Pruning）の限界の突破</h3>
+
+<p>
+<strong>従来手法の課題</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>非構造化プルーニング（SparseGPT / OBSなど）</strong><br>
+精度は保ちやすいものの、行列の形状が変わらないため、専用ハードウェアがない限り実際の計算量（MACs）や推論速度が改善しません。
+</p>
+
+<p style="padding-left:4em;">
+<strong>構造化プルーニング（SVD-LLM / DepGraphなど）</strong><br>
+行列自体を小さくできるため計算量は減りますが、全層に同じルール・同じ削減率を適用する画一的な手法が多く、再学習なしではパラメータを1%以上削ると精度が崩壊していました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+LLMエージェントに「層ごとの特性を見て編集手法と削減率の両方を個別に決定させる」ことで、再学習なしで全モダリティ（音声・画像・言語）において元のモデルより少ない計算量で精度基準をクリアした初の手法として位置づけられます。
+</p>
+
+<h3>3. MLエージェント評価における厳密なプロトコルの提示</h3>
+
+<p>
+<strong>既存のエージェント研究の課題</strong><br>
+従来のLLMを用いたプルーニング研究やMLエージェント評価では、評価用データへの過剰適合（アダプティブ・オーバーフィッティング）や、実際のストレージ容量（インデックスのバイト数）や計算量を無視した「パラメータ数だけの削減」による見かけ上の成果が課題視されていました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+ファインチューニングの実験と同様に、開発セットへのクエリ回数を制限（最大40回）し、エージェントが一切見られない「封印されたテストセット（Sealed Test Set）」で最終評価を行いました。さらに、パラメータ数だけでなく「保存バイト数」「実行計算量（MACs）」「実測レイテンシ」を厳密に計測し、複数プロバイダ（AnthropicとOpenAI）の6つのエージェントを同条件で比較した点において、エージェント評価の新たな基準（ベストプラクティス）を示すベンチマーク研究としての側面も持っています。
+</p>
+    </body>
+</html>

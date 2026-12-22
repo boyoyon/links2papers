@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>OODを超えて</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.33194v1">OODを超えて：世界外分布による大規模基盤モデルの評価</a></center></h1>
+
+<p>
+この論文「Beyond OOD: Evaluating Large Foundation Models via Out-of-World Distribution」は、大規模基盤モデル（LFM）の「真の汎化能力」をデータ汚染（Data Contamination）の影響を排除して測るための新しい評価フレームワーク（OOWD）を提案した研究です。
+</p>
+
+<p>
+これまでの評価手法の限界を突破し、モデルの「暗記」と「構造的なルール理解・転移」を明確に切り分ける点に大きな学術的・実用的価値があります。
+</p>
+
+<h3>1. 解決しようとした課題（従来研究の限界）</h3>
+
+<p>
+従来の分布外汎化（OOD：Out-of-Distribution）評価では、「学習データに含まれていない未知のテストデータ」を用意してモデルの汎化性能を測っていました。
+</p>
+
+<p>
+<strong>事前学習のブラックボックス化</strong><br>
+現代のLFMはWeb規模の膨大なデータで事前学習されているため、テストデータが本当に「未知」なのか、あるいは「すでに学習済み（データ汚染）」なのかを証明することが不可能になっています。
+</p>
+
+<p>
+<strong>動的ベンチマークの限界</strong><br>
+最新の問題や反事実的（Counterfactual）なタスクを使う試みもありますが、事前学習コーパスとの重複を構造的に完全に防ぐ保証はありませんでした。
+</p>
+
+<h3>2. 本論文の核心的アプローチ（OOWDフレームワーク）</h3>
+
+<p>
+入力分布 \(p(x)\) の未知性に頼るのではなく、現実世界の常識と矛盾する「反世界ルール（Counter-world rules）」によって入出力の法則 \(p(y\vert{}x)\) そのものを意図的に書き換えるアプローチをとりました。
+</p>
+
+<p>
+<strong>① 反世界ルールの定義</strong><br>
+例として「\(a + b \mapsto a + b + 3\)（足し算の結果に3を足す）」や「犬の画像を象と分類する」といった、事前学習の知識とは矛盾するルールを設定します。
+</p>
+
+<p>
+<strong>② ソース領域での注入（ファインチューニング）</strong><br>
+「数式」や「プログラムコード」など、特定の形式（ソース領域）の少量データのみでモデルをファインチューニングし、新しいルールを覚えさせます。
+</p>
+
+<p>
+<strong>③ ターゲット領域での転移評価</strong><br>
+表現形式を「文章題」や「自然言語の推論」「異なる画風の画像」など（ターゲット領域）に変えたとき、ソースで学んだ新ルールを適用できるかをテストします。
+</p>
+
+<h3>3. 主な発見と研究上の意義</h3>
+
+<p>
+<strong>大規模モデルと小規模モデルの質的な違いを証明</strong><br>
+小規模モデル（スクラッチ学習など）はソース領域のルールを暗記できても、別の表現形式（ターゲット領域）へルールを転移させることにほぼ失敗しました。一方、LFMは高い転移率を示し、「単なるWebデータの補間（暗記）ではなく、抽象的な構造レベルでの汎化能力を獲得している」という強力な証拠を提示しました。
+</p>
+
+<p>
+<strong>メカニズムの解明（解釈可能性への貢献）</strong><br>
+部分的ファインチューニングやパスパッチング（Path Patching）という手法を用い、このルール転移がモデルの「深い層（高次推論層）」と、ごく一部の「特定の注意ヘッドやMLPブロック」によって支えられていることを突き止めました。
+</p>
+
+<p>
+<strong>学習アルゴリズムへの応用（OOWDAlign）</strong><br>
+この知見を逆手にとり、異なるドメイン間で「反世界ルールを学習する際の勾配方向を一致させる」正則化手法 OOWDAlign を提案し、ゼロから学習する小規模モデルのドメイン汎化性能を向上させることにも成功しています。
+</p>
+
+<p>
+<strong>AI安全性（Safety）への警鐘</strong><br>
+少量のファインチューニングで注入された「常識と異なるルール」が、全く別の入力形式やモダリティ（テキストから画像など）へ自然に波及してしまうという事実は、悪意あるデータ汚染（バックドア攻撃など）が想定外の領域へ伝播するリスクを示唆しており、安全性評価の重要性を提起しています。
+</p>
+    </body>
+</html>
