@@ -27,6 +27,9 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/20★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261220_linear_time_generative_inference_in_npc.html">ニューラル確率回路における線形時間生成推論</a><br>
+・2026/12/20★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261220_beyond_ood.html">OODを超えて：世界外分布による大規模基盤モデルの評価</a><br>
+・2026/12/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261219_weight_space_modeL_pruning.html">[WSP] 重み空間モデル枝刈り</a><br>
 ・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_platos_key.html">プラトンの鍵：言語モデルの共通幾何学</a><br>
 　　プラトン表現仮説：「構造が似ている」から「実際に機能する」へのブレイクスルー(らしい･･･)<br>
 ・2026/12/18★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_drifting_and_merging.html">ドリフトとマージ：LLM退化のダイナミクス</a><br>
