@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>プラトンの鍵</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.33762v1">プラトンの鍵：言語モデルの共通幾何学</a></center></h1>
+
+<p>
+この論文『Plato's Key: The Shared Geometry of Language Models』（Stanford大学 HazyResearch、2026年12月公開）は、異なるLLM同士が「隠れ状態（潜在表現）」を直接やり取りできることを機能的に実証し、大規模言語モデル（LLM）が共通の「事実の幾何学構造」を持っているという仮説（プラトン的表現仮説）に強力な裏付けを与えた研究という位置づけです。
+</p>
+
+<p>
+これまでの研究との違いや、技術的・応用的な意義は以下の3点に集約されます。
+</p>
+
+<h3>1. 「構造が似ている」から「実際に機能する」へのブレイクスルー</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+これまで「独立して学習されたAIモデルは似たような内部表現（幾何学構造）に収束する」というプラトン的表現仮説（PRH）が提唱され、CKAなどの指標で「構造の類似性」は示されていました。しかし、モデルAの内部状態をモデルBに直接流し込んで「実際に正しい推論結果を出せるか（機能的転移）」までは証明されていませんでした。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+複雑なニューラルネットや勾配学習によるアダプタを使わず、中心化・直交変換（回転）・均一スケーリングという極めてシンプルな線形写像（Plato's Key）だけで、異なるファミリー・規模のモデル間で隠れ状態を移植し、推論結果を書き換えられる（例：「ドイツの首都」の内部状態を「フランス」に差し替えて「パリ」と出力させる）ことを示しました。
+</p>
+
+<h3>2. 12種類の異なるモデルを統合する「共通空間」の発見</h3>
+
+<p>
+Llama、Qwen、Gemma、Mistral、DeepSeekなど8ファミリー・12種類のモデル（1.5B〜27B）を用いた実験で、異なるモデル間でも同モデル内転移の中央値72.5%という高い精度で知識が転移しました。
+</p>
+
+<p>
+さらに、これら12モデルすべてをたった1つの共通空間（Shared Space）にマッピングできることや、モデルA→B→Cと中継しても精度がほとんど落ちない（97.9%維持）ことを示し、モデルごとにバラバラの変換器を作る必要がないことを明らかにしました。
+</p>
+
+<h3>3. 「ダークメモリー（眠っている記憶）」の呼び起こしと将来への応用</h3>
+
+<p>
+<strong>ダークメモリーの回復</strong><br>
+モデルが内部に知識を保持しているのにゼロショットでは思い出せない事実（ダークメモリー）に対し、別のモデルから変換した隠れ状態を注入することで、24.5%の確率で記憶を引き出せることを発見しました。
+</p>
+
+<p>
+<strong>システム面でのインパクト</strong><br>
+現在は複数のAIエージェントが連携する際、一度「テキスト（自然言語）」に変換してやり取りするボトルネックが存在します。本研究は、KVキャッシュのモデル間再利用（軽量モデルで事前計算した状態を大型モデルへ渡すなど）や、テキストを介さない「潜在空間での直接コミュニケーション」の実現に向けた基礎技術としての位置づけを持っています。
+</p>
+    </body>
+</html>
