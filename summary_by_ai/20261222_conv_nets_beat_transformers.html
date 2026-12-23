@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.37755v1">パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</a></center></h1>
+
+<p>
+この論文（『ConvNets Beat Transformers in Parameter-Matched Looped Vision Models』、2026年12月公開）は、近年LLMや画像認識分野で注目を集めている「重み共有によるループ型（再帰型）ビジョンモデル」のアーキテクチャ設計において、「自己注意機構（Transformer）ではなく、従来の畳み込みネットワーク（ConvNet）こそが最適である」と主張し、その常識を覆す位置づけの論文です。
+</p>
+
+<p>
+研究背景と技術的な貢献に基づき、その位置づけを3つのポイントで整理します。
+</p>
+
+<h3>1. 「ループ処理にはグローバルな注意機構が必要」という通説への反証</h3>
+
+<p>
+近年のビジョンモデル研究では、パラメータ数を抑えつつ計算量を増やす手法として、ブロックを何度も繰り返し適用する「ループ型Transformer（Looped ViT / bViT / Looped SiTなど）」が主流になりつつありました。その理由は「畳み込み（ConvNet）は受容野が局所的であるのに対し、自己注意機構（Self-Attention）は1回のパスで画像全体の情報をやり取りできるため、反復計算に向いている」と考えられていたからです。
+</p>
+
+<p>
+本論文は「何度もループ（反復）させるのであれば、局所的な畳み込みでもパスを重ねるごとに受容野が画像全体へと広がるため、自己注意機構は不要である」という逆転の発想を提示し、実際にパラメータ数を揃えた条件でConvNet（Looped ConvNeXt）がTransformerを全タスクで上回ることを実証しました。
+</p>
+
+<h3>2. パラメータ効率と推論コスト（FLOPs）の両立におけるブレイクスルー</h3>
+
+<p>
+これまでの研究では、ネットワークのどの層をどれだけ繰り返すかという設計が均質的（イソトロピック）なものに偏っていました。本論文は、ConvNeXt V2の階層構造に着目し、「パラメータが集中する後半のステージ（深い層）だけを集中的にループさせる」というステージごとの最適化（Stage-wise Looping）を提案しました。
+</p>
+
+<p>
+これにより、以下のような圧倒的な効率性を達成し、軽量・高効率なビジョンモデルの新たな基準（SOTA）を示しています。
+</p>
+
+<p>
+<strong>画像分類（ImageNet-1K）</strong><br>
+パラメータ数を約60%削減（28.6M → 11.87M）しながら元のConvNeXt V2-Tinyの精度を維持し、同等の計算量（約10 GFLOPs）のループ型ViT-5を精度で2.03ポイント上回りました。
+</p>
+
+<p>
+<strong>自己教師あり学習（DINO）</strong><br>
+わずか3.39Mパラメータのモデルで、ループ型ViTよりも38%少ない計算量で高い\(k\)-NN精度を達成し、ラベルなしでも画像間のパーツ対応（鳥の頭同士やTシャツの文字同士など）を正確に捉えられることを示しました。
+</p>
+
+<p>
+<strong>画像生成（Flow Matching）</strong><br>
+階層型（Hourglass）構造において、ループ型SiT（Transformer）よりも低いFID（より高品質な画像生成）を達成しました。
+</p>
+
+<h3>3. 既存モデルの「後付け」拡張と推論時の柔軟性の提示</h3>
+
+<p>
+ゼロから学習するだけでなく、実用面でも重要な位置づけを持っています。
+</p>
+
+<p>
+<strong>事前学習済みモデルへの後付け適用</strong><br>
+すでに公開されている事前学習済みモデル（FCMAE版ConvNeXt V2）に対し、ファインチューニングの段階で特定ステージのループを「後付け」するだけで、パラメータを増やさずに精度を向上できることを示しました。
+</p>
+
+<p>
+<strong>テスト時の計算量調整（早期終了）</strong><br>
+推論時にループの回数を減らしても精度の劣化が極めて小さく（計算量を10.7%削減して精度低下はわずか0.04ポイント）、画像生成でも補助損失を導入することで途中のパスで処理を打ち切る（Early Exit）ことが可能であることを示しました。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+本論文は、スケーリング則（パラメータ数の増大）やTransformer一辺倒だった近年のコンピュータビジョン研究に対し、「パラメータを共有して反復計算するなら、ConvNetの局所性と階層構造の方がはるかに合理的で高性能である」ことを理論・実験の両面から証明した、効率的ビジョンモデル設計の転換点となる研究です。
+</p>
+    </body>
+</html>

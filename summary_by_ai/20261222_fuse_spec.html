@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>FuseSpec</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.37709v1">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a></center></h1>
+
+<p>
+この論文（FuseSpec）は、LLMの推論高速化技術である「投機的デコーディング（Speculative Decoding）」の分野において、「ターゲットモデル自身をドラフターとして使い、現在の検証（Verify）と次ラウンドのドラフト作成（Draft）を1回のフォワードパスに融合（Fuse）させることで、既存の自己投機的手法の計算爆発（O(B²)）を防ぎつつ高速化を達成した手法」という位置づけです。
+</p>
+
+<p>
+これまでの関連研究との違いや技術的な立ち位置を3つの軸で整理します。
+</p>
+
+<h3>1. 「外部軽量ドラフター」との違い（品質と長文脈耐性の克服）</h3>
+
+<p>
+<strong>従来手法（EAGLE-3, DFlash, DSparkなど）の課題</strong><br>
+推論コストを下げるために小型の専用ドラフターや予測ヘッドを用いますが、元のターゲットモデルより表現力（容量）が低いため、提案トークンの質や受け入れ長（Acceptance Length）に限界がありました。特に学習時より長いコンテキスト（長文脈）になると精度が落ちる課題が報告されていました。
+</p>
+
+<p>
+<strong>FuseSpecの立ち位置</strong><br>
+凍結したターゲットモデル自体に軽量なLoRAアダプター（行ゲート付きLoRA）を装着し、ターゲットモデル自身の高い表現力をドラフト作成に活用します。これにより、学習時の文脈長を超えた長文（16K〜32K）でも高いトークン受け入れ長を維持できます。
+</p>
+
+<h3>2. 「逐次型の自己投機的デコーディング」との違い（フォワードパス回数の削減）</h3>
+
+<p>
+<strong>従来手法（Uno, Nemotron-labs-diffusionの線形モードなど）の課題</strong><br>
+ターゲットモデル自身にドラフト作成と検証の両方を担わせる場合、通常は「ドラフト生成で1回」「検証で1回」と2回のフルモデル・フォワードパスを逐次実行する必要があり、スループット向上の足かせになっていました。
+</p>
+
+<p>
+<strong>FuseSpecの立ち位置</strong><br>
+特殊なアテンションマスクと「行ゲート付きLoRA（検証行ではLoRAを無効化し、ドラフト行でのみ有効化）」を用いることで、現在のドラフトの厳密な検証と、次ラウンドのドラフト生成を1回のフォワードパスに統合しました。
+</p>
+
+<h3>3. 「全網羅型の並列デコーディング（Quadratic Decoding）」との違い（計算量の削減）</h3>
+
+<p>
+<strong>従来手法（TiDARなど）の課題</strong><br>
+1回のパスで検証と次ラウンドのドラフト生成を同時に行う先行研究では、どこまでトークンが承認されるか事前に分からないため、「長さ \(B\) のドラフトのあらゆる承認位置（\(0 \sim B\)）」を想定して次ラウンドの候補をすべて用意していました。これには \(O(B^2)\) のドラフト計算が必要になり、メモリと計算資源の浪費が激しいという欠点がありました。
+</p>
+
+<p>
+<strong>FuseSpecの立ち位置</strong><br>
+ドラフト生成時にすでに得られている特徴量（隠れ状態や確信度）を再利用する超軽量な「マイクロ検証器（Micro-Verifier）」を導入しました。これにより「どの長さまで承認されそうか」を事前予測し、見込みの高い \(M\) 個のプレフィックス（接頭辞）に絞って次ラウンドのドラフトを並列準備します。その結果、計算量を \(O(B^2)\) から \(O(MB)\) へと大幅に削減しつつ、実環境（GB200 GPU・FP8）でDSpark比30〜51%の高速化を達成しています。
+</p>
+
+<h3>まとめ（技術系譜上のポジション）</h3>
+
+<p>
+\[
+\begin{array}{|l|l|l|l|l|}
+\hline
+
+\text{手法カテゴリ} & \text{代表例} & \text{ドラフターの表現力} & \text{1ラウンドのパス数} & \text{次ラウンド準備の計算量} \\
+\hline
+
+\text{外部軽量} & \text{EAGLE-3, } & \text{低い（長文脈で} & \text{1回（＋軽量} & \text{—} \\
+\text{ドラフター} & \text{DFlash, DSpark} & \text{劣化しやすい）} & \text{モデル）} & \text{} \\
+\hline
+
+\text{逐次型・} & \text{Uno} & \text{高い（ターゲット} & \text{2回（ドラフト} & \text{—} \\
+\text{自己投機} & \text{} & \text{本体）} & \text{＋検証）} & \text{} \\
+\hline
+
+\text{全網羅型・} & \text{TiDAR} & \text{高い（ターゲット} & \text{1回（融合）} & \text{\(O(B^2)\)} \\
+\text{並列} & \text{} & \text{本体）} & \text{} & \text{（無駄が多い）} \\
+\hline
+
+\text{選択的・融合型} & \text{FuseSpec} & \text{高い（ターゲット} & \text{1回（融合）} & \text{\(O(MB)\)（マイクロ} \\
+\text{（本論文）} & \text{} & \text{本体＋LoRA）} & \text{} & \text{検証器で厳選）} \\
+\hline
+
+\end{array}
+\]
+
+要するに、「ターゲットモデル本体をドラフターにする高品質さ」と「1パス融合の低レイテンシ」を両立させつつ、これまでボトルネックだった「次ラウンド予測の計算爆発」をマイクロ検証器による選択的ドラフティングで解決した、実用性の高い最新アプローチと言えます。
+</p>
+    </body>
+</html>

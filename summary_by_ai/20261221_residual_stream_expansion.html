@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>残余ストリーム拡張の実践</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.36000v1">残余ストリーム拡張の実践：コスト、トレードオフ、およびスキップ接続の組み込み</a></center></h1>
+
+<p>
+この論文（Residual Stream Expansion in Practice: Costs, Trade-offs, and Embedding Skip Connections, FAIR at Metaら, 2026年12月）の位置づけは、「近年注目されるTransformerの『残差ストリーム拡張手法』について、統一条件でのスケーリング比較と実用上のコスト（計算時間・メモリ・実装工数）を初めて体系的に検証し、さらに極めて低コストな代替・補完手法として『Embedding Skip Connections (ESC)』を提案・実証した研究」です。
+</p>
+
+<p>
+研究の背景と学術的・実用的な位置づけは、以下の3つの観点から整理できます。
+</p>
+
+<h3>1. 「精度向上」から「実用上のトレードオフ検証」へのシフト</h3>
+
+<p>
+DeepSeekの mHC、Moonshot AIの Attention Residuals (AttnRes)、Qwenの Gated Residuals (GR) など、従来の単一ベクトルの残差ストリームを拡張・改良する手法が相次いで提案され、高い精度向上を示してきました。
+しかし、元の論文では大規模なMoE（Mixture-of-Experts）モデルや高度に最適化されたカスタムカーネルを前提としており、「実際に導入する際のメモリ消費量・通信量・実装の複雑さ（エンジニアリングコスト）と、得られる精度向上のバランス」が不透明でした。本研究は、これら3手法を300M〜6Bの密（Dense）モデルで統一的に比較し、実測のステップ時間やメモリ負荷を含めた「現実的な費用対効果」を明らかにした点に重要な意義があります。
+</p>
+
+<h3>2. 「なぜ効くのか」への洞察と、超軽量な代替案（ESC）の提示</h3>
+
+<p>
+先行研究の多くで「学習された重みが初期のトークン埋め込み（Token Embedding）を強く参照している」という現象が報告されていました。
+本研究はこの点に着目し、「複雑なストリーム拡張を行わず、正規化したトークン埋め込みを各層に学習可能なスカラー倍して足し込むだけ（ESC）」でどこまで性能を再現できるかを検証しました。
+</p>
+
+<p>
+わずか数行のコードで実装でき、追加のメモリや計算負荷がほぼゼロであるにもかかわらず、単体でベースラインと同等の性能を約11%少ない学習FLOPsで達成できることを示しました。<br>
+
+（注：modded-nanogpt や nanochat などのコミュニティ実装で経験的に使われていたアイデアを、6Bスケールまで体系的に評価・確立した位置づけでもあります。）
+</p>
+
+<h3>3. 既存手法との組み合わせによる「軽量化・高効率化」の提案</h3>
+
+<p>
+単なる比較や代替にとどまらず、ESCを既存の残差拡張手法と組み合わせることで、拡張幅を減らしても同等の性能が出せることを実証しました。
+</p>
+
+<p>
+mHC：4ストリーム（\(n=4\)）の性能を、2ストリーム（\(n=2\)）＋ ESC で達成し、ステップ時間のオーバーヘッドをほぼ半減、メモリ増加を40%削減。
+</p>
+
+<p>
+Gated Residuals：4ストリームの性能を、2ストリーム ＋ ESC で達成。
+</p>
+
+<p>
+Block AttnRes：長期学習（100 TPP）において、ブロック数を半分（\(N \approx 8 \to 4\)）にしても ESC を加えることで同等以上の性能を維持。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+Transformerのアーキテクチャ改良競争において、「最新の残差拡張手法の現実的な導入コストを可視化したベンチマーク論文」であると同時に、「最小限の実装コストで最大の計算効率を引き出すプラクティカルな設計指針（ESCの活用）を示した論文」と位置づけられます。
+</p>
+    </body>
+</html>
