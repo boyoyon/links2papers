@@ -13,8 +13,6 @@
 <p>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
-　　学習パラメータなしで十分 (なところもある？)<br>
-　　github <a href="https://github.com/generatebio-canele/oraclediff">https://github.com/generatebio-canele/oraclediff</a><br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
 ・更新日：2026/12/24　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
@@ -31,6 +29,8 @@
 ★：追加・変更項目<br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_fuse_spec.html">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_non_parametric_diffusion_models_for_proteins.html">タンパク質のノンパラメトリック拡散モデル</a><br>
+　　学習パラメータなしで十分 (なところもある？)<br>
+　　github <a href="https://github.com/generatebio-canele/oraclediff">https://github.com/generatebio-canele/oraclediff</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_conv_nets_beat_transformers.html">パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</a><br>
 　　CNN の逆襲？<br>
 ・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_residual_stream_expansion.html">残余ストリーム拡張の実践：コスト、トレードオフ、およびスキップ接続の組み込み</a><br>
