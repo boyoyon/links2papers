@@ -14,7 +14,7 @@
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/AI.html">arxiv AI</a> 2MBに切り詰めた<br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/neurons_cognition.html">arxiv Neurons and Cognition</a><br>
 　　学習パラメータなしで十分 (なところもある？)<br>
-　　github <a href="https://github.com/generatebio-canele/oraclediff"></a><br>
+　　github <a href="https://github.com/generatebio-canele/oraclediff">https://github.com/generatebio-canele/oraclediff</a><br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/history.html">arxiv History Physics,Math</a><br>
 ・更新日：2026/12/24　<a href="https://boyoyon.github.io/links2papers/data/fly51fly.html">fly51fly</a><br>
 ・更新日：2026/12/23　<a href="https://boyoyon.github.io/links2papers/data/ML.html">arxiv ML</a>　2MBに切り詰めた<br>
