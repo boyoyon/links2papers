@@ -30,6 +30,7 @@
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_fuse_spec.html">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_non_parametric_diffusion_models_for_proteins.html">タンパク質のノンパラメトリック拡散モデル</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_conv_nets_beat_transformers.html">パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</a><br>
+　　CNN の逆襲？<br>
 ・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_residual_stream_expansion.html">残余ストリーム拡張の実践：コスト、トレードオフ、およびスキップ接続の組み込み</a><br>
 ・2026/11/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261119_2dsd.html">2DSD：ループ言語モデルのための二次元投機的復号</a><br>
 ・2026/12/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261220_linear_time_generative_inference_in_npc.html">ニューラル確率回路における線形時間生成推論</a><br>
