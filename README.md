@@ -27,30 +27,20 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_universality_and_equivalence_classes_in_ml_dynamics.html">機械学習ダイナミクスにおける普遍性と同値類</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_emergence_of_a_minimal_world_model_in_model_free_agents.html">モデルフリーエージェントにおける最小限の世界モデルの出現 ― それが制御を支援する身体によって形作られる</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_fuse_spec.html">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_non_parametric_diffusion_models_for_proteins.html">タンパク質のノンパラメトリック拡散モデル</a><br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_memory_as_program.html">記憶をプログラムとして捉える：エージェントは 経験を再読み込みするのではなく、経験を実行するべきだろうか？</a><br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_research_tree.html">ResearchTree：言語モデルの研究地平を測定する</a><br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_kda.html">KDA：カーネル設計エージェント</a><br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_memor.html">Memor: 空間知能のための柔軟なメモリデコーディングのスケーリング</a><br>
+・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_universality_and_equivalence_classes_in_ml_dynamics.html">機械学習ダイナミクスにおける普遍性と同値類</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_emergence_of_a_minimal_world_model_in_model_free_agents.html">モデルフリーエージェントにおける最小限の世界モデルの出現 ― それが制御を支援する身体によって形作られる</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_fuse_spec.html">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_non_parametric_diffusion_models_for_proteins.html">タンパク質のノンパラメトリック拡散モデル</a><br>
 　　学習パラメータなしで十分 (なところもある？)<br>
 　　github <a href="https://github.com/generatebio-canele/oraclediff">https://github.com/generatebio-canele/oraclediff</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_conv_nets_beat_transformers.html">パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_conv_nets_beat_transformers.html">パラメータ整合ループビジョンモデルにおいて、畳み込みニューラルネットワークはトランスフォーマーを凌駕する</a><br>
 　　CNN の逆襲？<br>
-・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_residual_stream_expansion.html">残余ストリーム拡張の実践：コスト、トレードオフ、およびスキップ接続の組み込み</a><br>
-・2026/11/19★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261119_2dsd.html">2DSD：ループ言語モデルのための二次元投機的復号</a><br>
-・2026/12/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261220_linear_time_generative_inference_in_npc.html">ニューラル確率回路における線形時間生成推論</a><br>
-・2026/12/20 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261220_beyond_ood.html">OODを超えて：世界外分布による大規模基盤モデルの評価</a><br>
-・2026/12/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261219_weight_space_modeL_pruning.html">[WSP] 重み空間モデル枝刈り</a><br>
-・2026/12/21 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_platos_key.html">プラトンの鍵：言語モデルの共通幾何学</a><br>
-　　プラトン表現仮説：「構造が似ている」から「実際に機能する」へのブレイクスルー(らしい･･･)<br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_drifting_and_merging.html">ドリフトとマージ：LLM退化のダイナミクス</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_solo.html">SOLO:オフラインエージェントインタラクション に基づく自己監視型オンポリシー強化学習</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_mimic_free_humanoid_loco_manipulation.html">エージェントリセット合成による模倣不要の人型ロボット移動</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_can_misalignment_spiral_out_of_control_in_ai_agent_teams.html">AIエージェントチームにおいて、ミスアライメントの連鎖的拡大は制御不能な状態に陥る可能性があるのか​​？</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_easy_scaling_with_batched_transformers.html">バッチ処理されたトランスフォーマーによる容易なスケーリング</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_learning_from_what_users_do_not_say.html">ユーザーが口にしないことから学ぶ：潜在的な思考を内面化することで自己進化するアシスタント</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_kuramoto_decision_diffusion_models.html">KDDM：蔵本決定拡散モデル</a><br>
-・2026/12/18 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261218_lagrangian_neural_fields.html">ラグランジュニューラルフィールド：無限次元ラグランジュ力学のメッシュ非依存型リーマン学習</a><br>
-・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_hyper_dynamic_robot_manipulation.html">超動的ロボット操作</a><br>
+・2026/12/21 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_residual_stream_expansion.html">残余ストリーム拡張の実践：コスト、トレードオフ、およびスキップ接続の組み込み</a><br>
+・2026/11/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261119_2dsd.html">2DSD：ループ言語モデルのための二次元投機的復号</a><br>
 　：
 </p>
 <br>
