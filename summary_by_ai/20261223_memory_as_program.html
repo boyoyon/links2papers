@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>記憶をプログラムとして捉える</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.38570v1">記憶をプログラムとして捉える：エージェントは 経験を再読み込みするのではなく、経験を実行するべきだろうか？</a></center></h1>
+
+<p>
+この論文「Memory as Program: Should Agents Run Their Experience Instead of Rereading It?（MemAP）」の研究分野における位置づけは、LLMエージェントの「メモリ（記憶）と行動制御のインターフェース」を、従来の「プロンプトによる文脈（コンテキスト）参照」から「実行可能なプログラムによる直接的な意思決定制御」へとパラダイムシフトさせる研究です。
+</p>
+
+<p>
+主な研究上の位置づけと新規性は以下の4点に集約されます。
+</p>
+
+<h3>1. 既存研究との決定的な違い：「参考情報（Context）」から「制御ルール（Control）」へ</h3>
+
+<p>
+従来のメモリ拡張型エージェント（Mem0、A-MEM、AWMなど）やスキル学習型エージェント（SkillWeaver、ASIなど）は、過去の経験を蓄積・整理しても、最終的な行動選択時には「プロンプトの文脈としてLLMに読み直させ、解釈を委ねる」アプローチをとっていました。
+</p>
+
+<p>
+そのため、過去に失敗した行動であってもLLMの事前知識（バイアス）が優先されて同じミスを繰り返す課題がありました。MemAPは経験をプログラムとして実行することで、過去の経験に行動の許容性（やってよいか）や価値スコア（どれほど有望か）を直接決定する強制力を持たせています。
+</p>
+
+<h3>2. ニューロ・シンボリック制御における位置づけ（ステップ単位の精密な適応）</h3>
+
+<p>
+本研究は、記号推論とLLMを組み合わせるニューロ・シンボリック（Neuro-Symbolic）エージェントの系譜（NesyProActやNSIなど）に属します。
+</p>
+
+<p>
+<strong>従来手法（スキルライブラリ型）</strong><br>
+成功した一連の軌跡を「スキル（サブルーチン）」としてまとめ、前提条件が一致したときに塊として再利用します。しかし、未知のWebサイトや長大なタスクでは前提条件が一致しにくく、汎用性に欠ける弱点がありました。
+</p>
+
+<p>
+<strong>MemAP（ステップ単位のプログラム化）</strong><br>
+軌跡をスキルとして固めず、1ステップごとの経験（失敗例も含む）を構造化データとして保持します。これにより、異なるWebサイトやタスク間でも部分的な経験の転移（クロスサイト汎化）が可能になっています。
+</p>
+
+<h3>3. 古典的AI手法の統合と現代化</h3>
+
+<p>
+強化学習やプランニングにおける以下の古典的手法を、事前のドメインモデル構築やモデルの再学習（ファインチューニング）なしで、LLMエージェントの軌跡から自動構築・統合した点に独創性があります。
+</p>
+
+<p>
+<strong>• 事例ベース推論（CBR）</strong>　構造的な類似度に基づく検索（\(\mathcal{F}_{R}\)）<br>
+<strong>• シールド（Shielding）</strong>　文脈に応じた禁止行動のフィルタリング（\(\mathcal{F}_{C}\)）<br>
+<strong>• エピソード制御（Episodic Control）</strong>　過去の報酬に基づく行動価値の算出（\(\mathcal{F}_{V}\)）<br>
+<strong>• カウントベース探索</strong>　経験が不足している領域での新規性重視の探索（\(\mathcal{F}_{N}\)）
+</p>
+
+<h3>4. 「プログラムのコード」ではなく「プログラム状態」の進化</h3>
+
+<p>
+プログラム定義（関数）そのものを書き換えるのではなく、フィードバック（リフレクション）を通じて「プログラム状態（記憶レコード、転移グラフの重み、閾値）」をオンラインで更新するアーキテクチャを採用しています。これにより、誤った記憶による行動制限も数回の試行で自己修復できる柔軟性と説明可能性（トレーサビリティ）を両立しています。
+</p>
+    </body>
+</html>

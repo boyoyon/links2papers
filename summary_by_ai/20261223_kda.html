@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>カーネル設計エージェント</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.38337v1">KDA：カーネル設計エージェント</a></center></h1>
+
+<p>
+この論文「KDA: Kernel Design Agents（arXiv:2612.38337v1、NVIDIA・MIT・CMUなどの研究チームによる2026年12月公開の論文）」の位置づけは、「AIコーディングエージェントを用いてGPUカーネルを自動生成・最適化し、その高速化されたカーネルによってAI自身の推論トークン生成をさらに加速させる」という再帰的な自己改善ループ（Recursive Improvement Loop）を本番環境レベルで実用化したシステム研究です。
+</p>
+
+<p>
+従来の研究や関連分野と比較した際の具体的な位置づけは、以下の4つのポイントに整理できます。
+</p>
+
+<h3>1. 「単体オペレータの実験」から「本番推論エンジンのエンドツーエンド最適化」への架け橋</h3>
+
+<p>
+<strong>従来研究の限界</strong><br>
+これまでのGPUカーネル生成エージェント（KernelBenchやK-Searchなど）は、孤立した単一の計算オペレータの高速化に留まることが多く、テストの甘さからエージェントが近道（報酬ハッキング／チート）をしてしまう問題や、実際の推論エンジン（SGLangなど）に組み込むと遅くなる・動かないといった課題がありました。
+</p>
+
+<p>
+<strong>KDAの位置づけ</strong><br>
+本番の推論エンジンからボトルネックを自動抽出し（Engine → Kernel）、厳格な多段階評価（不正防止や隠しテストを含む）を経て、実モデルの重みやCUDAグラフ環境下で検証・統合する（Kernel → Engine）までの一連のエンジニアリングワークフローを確立しました。
+</p>
+
+<h3>2. モデルの再学習や独自言語（DSL）ではなく「インフラ・ワークフロー・スキル設計」によるアプローチ</h3>
+
+<p>
+<strong>従来研究との違い</strong><br>
+カーネル生成に特化したLLMを強化学習で新規にトレーニングする手法（CUDA Agentなど）や、新しいDSLを作るアプローチとは異なり、KDAは既存の汎用コーディングエージェント（Claude CodeやCodexなど）と既存のDSL（Triton, CuTe DSLなど）をそのまま活用します。
+</p>
+
+<p>
+<strong>KDAの核となる思想</strong><br>
+「実装（コード生成）は安価だが、タスク定義と評価は貴重である」「人間の注意力は希少である」「専門家の知識は依然として価値がある」という3つの教訓に基づき、隔離された実行環境・共有GPUスケジューラ・Pythonベースの制御フロー（Humanize / Ralph Loop）・簡潔なハードウェア／プロファイリングスキルを組み合わせることで最高性能を引き出しています。
+</p>
+
+<h3>3. コンペティションとOSSエコシステムにおける圧倒的な実証実績</h3>
+
+<p>
+単なるベンチマーク上の提案にとどまらず、実社会・オープンソースのエコシステムに直結する成果を出している点が特徴です。
+</p>
+
+<p>
+<strong>主要コンペでの優勝・上位独占</strong><br>
+「Muse Spark Open Kernel Challenge」のサービング部門で1位（SGLang比4.42倍のスループット）、「MLSys'26 FlashInfer Contest」のFull-Agent部門で全3トラック（1位・2位・3位）を独占しました。
+</p>
+
+<p>
+<strong>本番OSSへの貢献</strong><br>
+KDAによって生成されたコードは、SGLang（43件）、FlashInfer（5件）、Megatron-LM（4件）、cuDNN Frontend（1件）の計53件のプルリクエスト（PR）として実際にマージされています。
+</p>
+
+<h3>4. 次世代GPUアーキテクチャへの迅速な適応（スケーラビリティ）</h3>
+
+<p>
+新しいGPU世代（Hopper → Blackwell → 次世代Rubin）が登場するたびに人間がゼロからカーネルを書き直すのではなく、その世代のハードウェア特性や測定限界をまとめた「簡潔なスキルファイル（SKILL.md）」を差し替えるだけで、エージェントが新しいアーキテクチャ向けの最適化を自律的に行えることを実証しています（Rubin GPUへの転移実験で性能向上を確認）。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+この論文は、AIエージェントによるGPUカーネル最適化を「研究用のトイプロブレム」から「実際のLLM推論インフラや次世代GPU開発の現場で稼働する実用的なエンジニアリング基盤」へと引き上げたマイルストーン的な位置づけの論文です。
+</p>
+    </body>
+</html>

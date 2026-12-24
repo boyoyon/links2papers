@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ResearchTree</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.39702v1">ResearchTree：言語モデルの研究地平を測定する</a></center></h1>
+
+<p>
+ResearchTree（arXiv:2612.39702v1）は、言語モデルの「研究ホライズン（Research Horizon）」を自動的かつ継続的に測定・学習するためのベンチマーク兼RL学習環境です。
+</p>
+
+<p>
+既存のベンチマークや先行研究に対する本論文の立ち位置（位置づけ）は、大きく以下の4点に整理できます。
+</p>
+
+<h3>1. 既存研究ベンチマークの限界の克服（多階層・自動・汚染防止）</h3>
+
+<p>
+<strong>既存手法の課題</strong><br>
+従来の研究ベンチマーク（PaperBench、SciCode、FrontierMathなど）は、論文全体の再現や特定の1〜2段階のサブ問題など、固定された粒度でしか評価できませんでした。そのため「個々のステップは解けるが、それらを組み合わせて論文全体を導出できない（構成力の欠如）」という失敗の要因を切り分けられず、また専門家による手動作成のためコストが高く、データ汚染（リーク）やスコアの飽和がすぐに起きる課題がありました。
+</p>
+
+<p>
+<strong>ResearchTreeのアプローチ</strong><br>
+論文の主結果（ルート）から大学院生が試験問題として解ける最小単位の「原子ステップ（リーフ）」までをLLMが自動で木構造（ツリー）に分解し、全階層のノードを独立した問題として出題します。日々投稿される最新のarXiv論文から自動生成できるため、モデルの学習カットオフ後にベンチマークを動的に更新（汚染防止）できます。
+</p>
+
+<h3>2. 「時間ホライズン」の理論研究版（人間による計測不要の難易度尺度）</h3>
+
+<p>
+<strong>先行研究との関係</strong><br>
+ソフトウェアエージェントの能力を「人間が作業した場合の所要時間（時間ホライズン）」で測るKwa et al. (2025) のアプローチを、理論研究の領域に拡張した位置づけです。
+</p>
+
+<p>
+<strong>独自指標の導入</strong><br>
+人間の作業時間を計測する代わりに、論文の論理構成から抽出された「原子ステップ数」を問題サイズの尺度とし、期待スコアが0.5に落ちるサイズを「研究ホライズン（\(H_{50}\)）」、論文を細かく分割した際にどれだけスコアが回復するかを示す指標を「分解欠損（Decomposition Deficit, \(D\)）」として定義しました。
+</p>
+
+<h3>3. 長期推論における「失敗の正体」の解明（構成ギャップの実証）</h3>
+
+<p>
+<strong>位置づけ</strong><br>
+合成タスクなどで知られていた「個別のスキルはあっても組み合わせると失敗する（Compositionality Gap）」現象を、実際の最先端の理論研究（組合せ論、計算複雑性、統計力学、高エネルギー理論）の導出プロセスにおいて実証しました。
+</p>
+
+<p>
+<strong>主な知見</strong><br>
+最強クラスのフロンティアモデル（Claude Opus 5.5やGPT-6 Astraなど）は原子ステップ単体では97%近いスコアを出すものの、論文全体では60%以下に留まり、失点の大半（約9割）は「計算や論理の誤り」ではなく「導出過程の省略（やり残し）」によるものであることを明らかにしました。
+</p>
+
+<h3>4. 評価環境から「長期的推論の学習環境（Curriculum RL）」への展開</h3>
+
+<p>
+<strong>位置づけ</strong><br>
+単なる評価用データセットにとどまらず、生成された問題ツリーをそのまま強化学習（RL）のカリキュラムとして活用する枠組みを提案しています。
+</p>
+
+<p>
+<strong>有効性</strong><br>
+原子ステップ（高さ0）からボトムアップで段階的に大きな複合問題へと学習させる「Curriculum RL」により、全難易度を混ぜて学習する従来のBatch RLを上回る汎化性能（未知の論文、未学習の研究分野、外部の物理・数学ベンチマークへの転移）を示しました。
+</p>
+    </body>
+</html>
