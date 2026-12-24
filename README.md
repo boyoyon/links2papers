@@ -27,6 +27,8 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_universality_and_equivalence_classes_in_ml_dynamics.html">機械学習ダイナミクスにおける普遍性と同値類</a><br>
+・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_emergence_of_a_minimal_world_model_in_model_free_agents.html">モデルフリーエージェントにおける最小限の世界モデルの出現 ― それが制御を支援する身体によって形作られる</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_fuse_spec.html">FuseSpec: 効率的な自己推測的デコードのための統一モデルを用いた並行ドラフトと検証</a><br>
 ・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_non_parametric_diffusion_models_for_proteins.html">タンパク質のノンパラメトリック拡散モデル</a><br>
 　　学習パラメータなしで十分 (なところもある？)<br>
