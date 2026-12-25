@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>GeoMo</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41154v1">GeoMo：カメラの動き認識には幾何学的情報だけで十分</a></center></h1>
+
+<p>
+この論文（GeoMo: Geometry Is Enough for Camera-Motion Recognition）の位置づけは、「現在の主流である大規模ビジョン・ランゲージモデル（VLM）によるアプローチに一石を投じ、幾何学的計測（ジオメトリ）ベースのアプローチへ回帰・進化させた研究」です。
+</p>
+
+<p>
+具体的には、以下の3つの観点からその位置づけが明確になります。
+</p>
+
+<h3>1. 研究潮流における位置づけ（VLM全盛期へのアンチテーゼ）</h3>
+
+<p>
+カメラワーク（カメラモーション）認識の分野は、歴史的に以下のように変遷してきました。
+</p>
+
+<p>
+<strong>初期（従来手法）</strong><br>
+オプティカルフローやSfM（Structure from Motion）・SLAMを用い、物理的な幾何学計測と「固定ルール」で動きを判定していた（例：COLMAP、MegaSaM）。しかし、精度に限界があった（CameraBenchで最高58.2 mAP）。
+</p>
+
+<p>
+<strong>近年の主流（VLMベース）</strong><br>
+動画を直接入力し、カメラワークの質問応答データでファインチューニングしたVLM（ShotVL、CamDistillなど）がベンチマークを席巻するようになった。
+</p>
+
+<p>
+<strong>本研究（GeoMo）</strong><br>
+「言語モデル（LLM）を完全に排除し、純粋な幾何学計測と軽量な学習モデルだけでVLMを圧倒できる」ことを実証しました。VLMが巨額の計算コストをかけても解決できない弱点を、物理・幾何学の基本に立ち返ることで突破しています。
+</p>
+
+<h3>2. 解決した課題（VLMの致命的な弱点の克服）</h3>
+
+<p>
+既存のファインチューニング済みVLMには、「2Dの見た目（画像上の動き）には反応できるが、奥行き（3D構造）を考慮した視差（パララックス）を正しく使えていない」という課題がありました。
+</p>
+
+<p>
+そのため、画面上の動きが似ているペア（パン vs トラック、チルト vs ペデスタル、ズーム vs ドリー）の区別が非常に苦手でした（合成データCJ-Synthで34〜41%の確率で混同）。
+</p>
+
+<p>
+本研究は、最新のフィードフォワード3D推定モデル（DA3）や点群追跡（CoTracker3）から得られる「2Dのオプティカルフロー・点追跡・ホモグラフィ」と「3Dのカメラ軌跡・深度」を組み合わせ、それを軽量な時間軸畳み込みネットワーク（Temporal CNN）で学習させることで、この課題を解決しました。
+</p>
+
+<h3>3. 技術的・実用的なインパクト（圧倒的な精度と省コスト）</h3>
+
+<p>
+単なる理論提案にとどまらず、実用面でも既存手法を大きく上回る成果を出しています。
+</p>
+
+<p>
+<strong>最高精度（SOTA）の達成</strong><br>
+評価された4つの主要ベンチマーク（ShotBench、ACaM、CineTechBench、CameraBench）すべてにおいて、11種類の比較対象VLM（GPT-4oや最新の特化型VLMを含む）を上回る最高スコアを記録しました（例：CameraBenchで従来VLM比 +29.0 mAP）。
+</p>
+
+<p>
+<strong>極小のパラメータと低コスト</strong><br>
+凍結された推定器を含めても総パラメータ数は約437M（学習対象はわずか0.94M）であり、一般的なVLM（3B〜9B）の9分の1〜22分の1の規模です。学習もH100 GPUで約1.2時間と極めて低コストで完了します。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「『カメラの動きを知るには、VLMに動画を丸ごと見せて考えさせるよりも、優れた3D/2D幾何学ツールで動きを測り、軽量なネットワークに読み取らせるだけで十分（Enough）である』ことを証明した、高効率・高精度な新しいベースラインを提示する論文」と位置づけられます。
+</p>
+    </body>
+</html>

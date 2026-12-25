@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>PDE制約付き逆問題に対するフィッシャー情報に基づくニューラル演算子</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41307v1">PDE制約付き逆問題に対するフィッシャー情報に基づくニューラル演算子</a></center></h1>
+
+<p>
+この論文（Fisher-Informed Neural Operators for PDE-Constrained Inversion, Park et al., 2026）は、科学技術計算における偏微分方程式（PDE）を制約条件とする逆問題（パラメータ推定）を高速かつ高精度に解くための、新しいニューラルサロゲート（代理モデル）の学習フレームワーク（FINO）を提案する研究です。
+</p>
+
+<p>
+既存のニューラルオペレータや微分情報付きサロゲート研究の中で、本論文は以下のような独自の立ち位置を占めています。
+</p>
+
+<h3>1. 解決しようとしている課題：「順問題の精度 ≠ 逆問題の精度」</h3>
+
+<p>
+従来のニューラルオペレータ（FNOなど）は、入力パラメータから物理場（解）を予測する「順問題」の誤差（\(L^{2}\)誤差）を小さくするように学習されます。
+</p>
+
+<p>
+しかし、勾配法を用いて観測データから未知のパラメータを逆算（最尤推定）する際には、モデルの出力値だけでなく「入力パラメータに対する出力の感度（ヤコビアン・微分情報）」の正確さが不可欠です。順問題の予測精度がほぼ同じであっても、微分が不正確だと逆問題の最適化が誤った局所解で停滞してしまいます。
+</p>
+
+<h3>2. 先行研究との違い（本論文の独自性）</h3>
+
+<p>
+微分情報を学習に取り入れる先行研究（Sobolev学習、DINO、DE-DeepONetなど）や物理法則を組み込む研究（PINO）に対し、本論文は以下の点で差別化されています。
+</p>
+
+<p>
+<strong>「観測モデルとノイズ」を考慮した方向選択（フィッシャー情報行列の活用）</strong>
+</p>
+
+<p style="padding-left:4em;">
+従来の微分情報付き手法（DE-DeepONetやDIFNOなど）は、出力場全体への影響が大きい方向（Full-field sensitivity）の微分を学習させていました。
+</p>
+
+<P style="padding-left:4em;">
+しかし、逆問題では「センサーで観測できない変化」や「ノイズに埋もれる変化」の微分を学習してもパラメータ推定の精度向上には繋がりません。FINOはフィッシャー情報行列（FIM）の固有ベクトルを用いることで、「観測データとノイズの観点から、逆問題の推定に本当に効く方向」だけに絞って微分教師データを割り当てます。
+</p>
+
+<p>
+<strong>次元削減をしない（フルフィールド表現の維持）</strong>
+</p>
+
+<p style="padding-left:4em;">
+既存の尤度情報を用いた手法（Likelihood-informed subspaceやDINOなど）は、計算コストを下げるために「入力や出力の次元そのものを低次元空間に圧縮（次元削減）」していました。
+</p>
+
+<p style="padding-left:4em;">
+対してFINOは、ニューラルオペレータの入出力や探索空間の次元は削減せず（フルスケールのまま維持し）、「どの方向の微分（JVP）を教師データとして計算・学習させるか」の予算配分（ラベル割り当て）のみにフィッシャー部分空間を利用します。これにより、汎用的で再利用可能なフルフィールドのサロゲート表現を保っています。
+</p>
+
+<p>
+<strong>行列フリー（Matrix-free）な効率的計算</strong>
+</p>
+
+<p style="padding-left:4em;">
+高次元空間で巨大なヤコビアンやフィッシャー情報行列を直接構築するのは計算コストが高すぎるため、ランダム化SVD（観測空間でのランダムプローブとベクトル・ヤコビアン積：VJP）を用いて、必要な上位のフィッシャー固有ベクトルを効率的に抽出しています。
+</p>
+
+<h3>3. 理論と実証における貢献</h3>
+
+<p>
+<strong>「いつ有効で、いつ有効でないか」の解明</strong>
+</p>
+
+<p style="padding-left:4em;">
+フィッシャー情報行列の固有値の減衰速度（スペクトル減衰）によってFINOの有効性が決まることを理論・実験の両面で示しました。
+</p>
+
+<p style="padding-left:4em;">
+固有値の減衰が緩やか（多くのパラメータ方向が観測に影響を与える「実効ランクが高い」問題：ナビエ・ストークス方程式やバーガース方程式、地震波トモグラフィなど）な場合は劇的な精度向上（例：2Dナビエ・ストークスでパラメータRMSEを42.8%削減）をもたらします。
+</p>
+
+<p style="padding-left:4em;">
+一方、固有値が急激に減衰する（少数の方向だけで観測が決まる：ダルシー流など）場合は、従来の値のみの学習（FNO）でも十分なため、FINOの優位性は限定的になるという限界や適用条件も明確に示しています。
+</p>
+    </body>
+</html>

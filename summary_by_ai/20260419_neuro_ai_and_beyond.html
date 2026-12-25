@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ニューロAIとその先</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2604.18637v1">ニューロAIとその先：神経科学と人工知能の進歩をつなぐ</a></center></h1>
+
+<p>
+この論文（NeuroAI and Beyond: Bridging Between Advances in Neuroscience and Artificial Intelligence）は、現在のLLM（大規模言語モデル）中心のAI研究に対する「次世代アーキテクチャの戦略的ロードマップ（政策提言・ビジョンペーパー）」という位置づけです。
+</p>
+
+<p>
+米国国立科学財団（NSF）が2025年8月に開催したワークショップの成果をベースに、アンソニー・ザドール（Anthony Zador）やテレンス・セジュノフスキー（Terrence Sejnowski）ら神経科学・AI・ロボティクスの第一線研究者約70名の議論をまとめたものです。
+</p>
+
+<p>
+本論文の具体的な役割と位置づけは以下の3点に集約されます。
+</p>
+
+<h3>1. 「スケーリング則」の限界を見据えた代替パラダイムの提示</h3>
+
+<p>
+<strong>現状への問題意識</strong><br>
+現在の産業界の巨額投資は「静的データで学習するトランスフォーマー」という単一パラダイムに集中していますが、これには構造的な限界があると指摘しています。
+</p>
+
+<p>
+<strong>歴史的文脈での役割</strong><br>
+パーセプトロンやCNN、トランスフォーマーがそうであったように、次のブレークスルーも産業界のスケール拡大ではなく、神経科学の知見を取り入れたアカデミアの基礎研究から生まれると位置づけています。
+</p>
+
+<h3>2. 現行AIの「3つの根本的欠陥」と神経科学的処方箋の整理</h3>
+
+<p>
+単なる技術レビューではなく、現在のAIが抱える課題を3つに分類し、それぞれに対応する生物学的メカニズム（設計原則）を明確に紐づけています。
+
+\[
+\begin{array}{|l|l|}
+\hline
+\text{現行AIの3つのギャップ（限界）} & \text{神経科学から導かれる解決原則}\\
+\hline
+
+\text{物理世界との相互作用の欠如} & \text{・身体と制御系の共進化（Co-design）}\\
+\text{(テキストは理解できても皿洗いや} & \text{・行動を通じた予測符号化（Prediction}\\
+\text{　卵を割ることができない)} & \text{　through interaction）}\\
+\hline
+
+\text{学習の硬直性と脆さ} & \text{・異なる時間スケールを持つ多重}\\
+\text{（デプロイ後に継続学習できず、} & \text{　記憶システム（海馬と新皮質の連携など）}\\
+\text{　未知の環境で破綻する）} & \text{・階層的フォールバック構造（脊髄反射}\\
+\text{} & \text{　のような高速・安全な下位制御）}\\
+\text{} & \text{・発達プログラムによる適切な初期値}\\
+\text{} & \text{　（帰納的バイアス） の付与}\\
+\hline
+
+\text{エネルギーとデータの非効率性} & \text{・スパース（疎）でイベント駆動型の}\\
+\text{（学習に莫大な電力とデータを} & \text{　スパイク計算}\\
+\text{要し、脳の約20Wと乖離）} & \text{・メモリと演算が一体化したニューロ}\\
+\text{} & \text{　モーフィック構造}\\
+\hline
+
+\end{array}
+\]
+
+<h3>3. 今後20年間の研究ロードマップとエコシステム改革の提言</h3>
+
+<p>
+<strong>時間軸別のマイルストーン</strong><br>
+短期（0〜5年）、中期（5〜10年）、長期（10〜20年）の目標を設定しています。特に、ショウジョウバエからマウス、霊長類、最終的にはヒトへと至る「コネクトーム（神経回路網）に基づく身体性デジタルツイン」を共通の実験基盤として重視している点が特徴です。
+</p>
+
+<p>
+<strong>制度・教育への提言</strong><br>
+技術論にとどまらず、神経科学と工学の両方に精通した次世代人材の育成プログラム、アカデミアがチップ試作や計算資源にアクセスできるインフラ整備、標準化や倫理規定の策定といった「研究環境（Enabling Conditions）」の変革を強く訴えています。
+</p>
+    </body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>空間世界モデル</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41156v1">空間世界モデル：空間的に構造化された潜在的ダイナミクスと計画</a></center></h1>
+
+<p>
+この論文（Spatial World Model: Spatially Structured Latent Dynamics and Planning）は、「報酬なしの潜在世界モデル（JEPA系）」の予測精度だけでなく、その潜在空間に「現実の空間構造（方向と順序）」を明示的に組み込むことで、長距離プランニングを劇的に改善するという位置づけの研究です。
+<p>
+
+<p>
+これまでの研究の課題と照らし合わせると、以下の3つの点で独自の立ち位置を持っています。
+</p>
+
+<h3>1. 従来の世界モデル（JEPA系）の限界へのアプローチ</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+LeWMやDINO-WMといった近年のJEPA（Joint-Embedding Predictive Architecture）ベースの世界モデルは、ピクセルを再構成せずに将来の潜在表現を精度良く予測できます。しかし、その潜在空間の幾何学的な構造は絡み合っており（無秩序であり）、「潜在空間上での移動が、現実空間でのどの方向への移動に対応するのか」という空間的な手がかりをプランナーに与えてくれませんでした。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+予測精度を追求する従来のパラダイムの上に、脳の海馬・嗅内皮質（場所細胞やグリッド細胞）の空間表現にヒントを得た「空間的な幾何学構造（直交性と方向順序）」を直接学習させる枠組み（SWM）を導入しています。
+</p>
+
+<h3>2. 構造化世界モデルとしての新規性</h3>
+
+<p>
+従来の「構造化された潜在ダイナミクス」の研究は、オブジェクトごとの要因分解（Object factorization）や離散表現の導入に焦点を当てていました。
+</p>
+
+<p>
+本研究はそれらと補完的な関係にあり、「空間的な状態遷移（\(\Delta x, \Delta y\) など）」に合わせて潜在空間の遷移ベクトルを整理する点に特徴があります。互いに直交する空間方向ベクトルを学習し、符号付きRank-N-Contrast（RnC）損失を用いて、実際の空間移動量と潜在空間上の射影係数の順序（大小関係・向き）を一致させています。
+</p>
+
+<h3>3. 長距離プランニング手法（SLP）におけるブレイクスルー</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+従来の潜在世界モデルでの行動計画は、CEMやMPPIといったサンプリングベースの軌道最適化に頼ることが一般的でした。しかし、空間的な方向の手がかりがないため、ゴールが遠くなる（長ホライズンになる）と探索が困難になり、成功率が大きく低下していました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+学習した空間方向へ「現在地からゴールまでの潜在変位」を射影することで、空間座標そのものを使わずにゴールへの方向と近さを測るヒューリスティック（発見的関数）を構築しました。これをオフラインの潜在ロードマップ上のA*探索と組み合わせる「Spatial-Aware Latent Planning（SLP）」を提案し、長距離タスク（OGBench PointMazeの最大設定など）において既存手法を大きく上回る成功率と、低次元射影による高速なランドマーク検索（kNN）を両立しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「高精度だがブラックボックス（無秩序）だったJEPA系世界モデルの潜在空間に、地図のような『直交する空間軸と順序』を持たせることで、サンプリング頼みだったプランニングを『目的地の方角がわかる効率的な経路探索』へと進化させた研究」と位置づけられます。
+</p>
+    </body>
+</html>

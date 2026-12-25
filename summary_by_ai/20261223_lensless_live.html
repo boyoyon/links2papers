@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>Lensless Live</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.38406v1">レンズレスライブ：市販のカメラでリアルタイムイメージングを実現</a></center></h1>
+
+<p>
+この論文（Lensless Live: Real-Time Imaging with an Off-the-Shelf Camera）の位置づけは、「市販のレンズ交換式カメラを無改造のまま利用し、実際の撮影・画像復元・表示までを一貫してリアルタイム（ライブ）で行うレンズレスカメラのシステム構成と実測性能を体系的に報告した研究」です。
+</p>
+
+<p>
+これまでの研究との違いや技術的な貢献は、以下の3点に整理できます。
+</p>
+
+<h3>1. 研究背景とギャップの解消</h3>
+
+<p>
+<strong>従来の研究</strong><br>
+裸の（むき出しの）イメージセンサーを用いた試作機や、事前に録画・保存されたデータに対する画像復元アルゴリズムの評価が中心でした。また、Raspberry Piベースのプラットフォーム（LenslessPiCam）などは存在していましたが、高感度・大型センサーを備えた市販カメラを用いた「ライブ動作」の構成や実測性能（フレームレート、遅延、解像度など）はほとんど文書化されていませんでした。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+Sony α7S III のような市販のミラーレスカメラのボディ・センサー・カバーガラスを一切改造せず、レンズマウントに符号化マスク（Coded Mask）を装着するだけでレンズレスカメラ化を実現しています。
+</p>
+
+<h3>2. 実用的なシステム構成とボトルネックの解明</h3>
+
+<p>
+<strong>非同期パイプラインの構築</strong><br>
+撮影（SDK経由のUSB転送）・復元（GPU）・表示（ブラウザGUI）を共有メモリを介して非同期に動作させるライブ処理パイプラインを実装しました。
+</p>
+
+<p>
+<strong>性能とボトルネックの可視化</strong><br>
+実測で毎秒約1.8フレーム（1.8 fps）の更新レートを達成しました。処理時間の内訳を計測した結果、GPUでの画像復元（Wienerフィルタ＋深層学習）自体はわずか73 msで完了する一方、カメラからの撮影・JPEG転送（約344 ms）が最大のボトルネックであることを明らかにし、今後の高速化に向けた明確な指針を示しています。
+</p>
+
+<h3>3. 学習済みモデルのハードウェア間での再利用性の実証</h3>
+
+<p>
+<strong>再学習なしでの適用</strong><br>
+Wienerフィルタによる初期復元の後に、拡散モデルを1ステップに蒸留した「NSDD（Null-Space Diffusion Distillation）」を用いて画質を向上させています。
+</p>
+
+<p>
+<strong>ハードウェア非依存性の示唆</strong><br>
+このNSDDモデルは、本研究とは異なるセンサー・異なるマスク（かつ顔画像データセット）で学習された重みをそのまま使用しています。システム固有の点広がり関数（PSF）をキャリブレーションしてWienerフィルタに通すだけで、モデルを再学習することなく未知のハードウェアや一般的な物体にも有効に機能することを示しました。
+</p>
+    </body>
+</html>
