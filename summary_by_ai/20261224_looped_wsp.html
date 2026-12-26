@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ループ式ウェイトスペースプログラミング</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41432v1">ループ式ウェイトスペースプログラミング：
+LLMが作成した、長大なアルゴリズム推論のためのトランスフォーマー</a></center></h1>
+
+<p>
+この論文（Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning）は、「LLMにアルゴリズムの1ステップ分だけをTransformerの重みとして記述させ、それをループ実行（Looped Transformer）させることで、長大な推論タスクを100%の精度・低コスト・高い汎化性能で解く」という新手法を提案し、従来の学習ベース手法やLLM単体の推論の限界を突破する位置づけにあります。
+</p>
+
+<p>
+研究の核心となる位置づけは以下の4点に集約されます。
+</p>
+
+<h3>1. 既存アプローチの「いいとこ取り」と限界の突破</h3>
+
+<p>
+従来のニューラルネットワークによるアルゴリズム推論には、それぞれ大きな弱点がありました。
+</p>
+
+<p>
+<strong>LLMによるテキスト推論（CoTなど）</strong><br>
+アルゴリズムの説明は得意でも、テキスト上で実際に何百ステップも実行すると途中で1箇所でもミスをして破綻し、出力トークン上限にも達します。
+</p>
+
+<p>
+<strong>外部プログラム実行（PALなど）</strong><br>
+Pythonコードを書かせて実行させる手法は正確ですが、「ニューラルネットワーク自体がアルゴリズムを表現・実行できるか」という問いには答えられません。
+</p>
+
+<p>
+<strong>勾配降下法による学習モデル（HRM, TRMなど）</strong><br>
+訓練データと同じサイズの問題は解けても、入力サイズが大きくなると（サイズ汎化）精度がゼロに急落します。
+</p>
+
+<p>
+<strong>本論文の手法（Looped Weight-Space Programming）</strong><br>
+LLMが解析的な数式で「1ステップ分の処理」を重みとして書き込み、入力サイズに応じてループ回数 \(R\) を増やすことで、外部インタプリタなしにTransformer単体で、未知の巨大サイズ（例：\(100,000 \times 100,000\) の迷路や20枚のハノイの塔）まで100%の精度で汎化させます。
+</p>
+
+<h3>2. 「表現力の限界」ではなく「最適化（学習）の限界」の証明</h3>
+
+<p>
+迷路タスク（Maze-Hard）において、LLMが書き込んだ約2万パラメータのモデルは100%の正答率を出しますが、全く同じアーキテクチャを勾配降下法（AdamWなど）で一から学習させると正答率は0%になります（パラメータを16倍に増やし、強力なベースライン以上の計算量を投じても0%）。
+</p>
+
+<p>
+重みにわずか0.01%のランダムノイズを混ぜただけで正答率が0%に落ちることから、正解の重みは損失関数の地形において「極めて鋭い針の穴（narrow peak）」のような場所にあり、現在の勾配降下法では到達できないことを示しました。
+</p>
+
+<h3>3. 最適化と解釈可能性（Interpretability）研究への「正解データ（ベンチマーク）」の提供</h3>
+
+<p>
+本手法で生成されたTransformerは、各隠れ次元やニューロンの役割が設計段階で定義されているため、「構造が完全に解明された既知の正解（Ground Truth）」として機能します。
+</p>
+
+<p>
+論文内でも、このモデルをテストベッドとして使うことで、既存の解釈可能性手法（Attribution Patchingなど）がなぜ重要なニューロンを見逃すのかを実証し、また数個の重みを手動で書き換えるだけで「壁をすり抜ける迷路探索」などへアルゴリズムを直接編集できることを示しています。
+</p>
+
+<h3>4. 実務・コスト面でのパラダイムシフト</h3>
+
+<p>
+推論のたびにLLMを呼び出して膨大なトークンを消費するのではなく、「最初の1回だけ（$1〜$37程度のトークンコストで）重みを生成（ビルド）すれば、あとはLLMの呼び出しなしで何度でも高速・正確に推論できる」という、コスト構造を根本から変えるアプローチを提示しています。
+</p>
+    </body>
+</html>
