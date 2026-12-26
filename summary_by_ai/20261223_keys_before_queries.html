@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>クエリの前にキーを予測する</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.40067v1">クエリの前にキーを予測する：長コンテキストLLM推論におけるキーの重要性の予測</a></center></h1>
+
+<p>
+この論文（『Keys Before Queries: Predicting Key Importance for Long-Context LLM Inference』）は、長文脈（ロングコンテキスト）のLLM推論におけるKVキャッシュのメモリ帯域幅と容量のボトルネックを解消する、新しいスパースアテンション手法「Predictive Sparse Attention (PSA)」を提案する研究という位置づけです。
+</p>
+
+<p>
+具体的には、既存の手法と比較して以下のような独自の立ち位置を持っています。
+</p>
+
+<h3>1. 解決しようとしている課題（クリティカルパス上の遅延）</h3>
+
+<p>
+従来のスパースアテンション手法（QuestやDeepSeek Sparse Attentionなど）は、現在の層の「クエリ（Query）」が計算されてから重要な「キー（Key）」を選択します。そのため、KVキャッシュをCPU側のホストメモリに退避（オフロード）させている場合、クエリ計算後にキーを選択してGPUへ転送する待ち時間が推論のクリティカルパス（処理のボトルネック）になっていました。
+</p>
+
+<h3>2. 本論文のコアとなるアプローチ（クエリ計算前の予測とプリフェッチ）</h3>
+
+<p>
+PSAは、「現在の層のクエリが計算される前」に、1つ前の層（\(L-1\)層）のソフトマックス前のアテンションスコアを使って、現在の層（\(L\)層）で重要になるキーを小型のMLP予測器で予測します。
+</p>
+
+<p>
+<strong>計算と転送のオーバーラップ</strong><br>
+前の層の残りの計算を実行している間に、ホストメモリから必要なキーだけを先読み（プリフェッチ）できます。
+</p>
+
+<p>
+<strong>モデルの重み変更が不要（ポストトレーニング手法）</strong><br>
+LLM本体の重みを一切変更せず、後から小型の予測器を追加するだけで適用できます。また、トークンごとの追加インデックス（DSAなど）も不要です。
+</p>
+
+<h3>3. 主な成果と実用上のインパクト</h3>
+
+<p>
+<strong>高い汎用性と外挿性</strong><br>
+16Kトークンのウィンドウで学習した小型予測器をそのまま使い、8倍の128Kトークンの文脈長まで精度を大きく落とさずに適用できます。
+</p>
+
+<p>
+<strong>大幅なスループット向上とメモリ節約</strong><br>
+Gemma 4 31B（32Kコンテキスト）を用いたH100 GPU 1枚での実験では、KVキャッシュをホストメモリに置いた状態でも、GPUメモリに全キャッシュを置く通常の密なアテンション（Dense Attention）と比較して1.6倍のデコードスループットを達成しています。
+</p>
+
+<p>
+<strong>精度の維持</strong><br>
+長文脈ベンチマーク（RULERやHELMET）の平均スコア低下を、通常の密なアテンションから1.2ポイント以内に抑えています。
+</p>
+    </body>
+</html>
