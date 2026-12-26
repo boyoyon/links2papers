@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_looped_wsp.html">[WSP] ループ式ウェイトスペースプログラミング： LLMが作成した、長大なアルゴリズム推論のためのトランスフォーマー</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_strongly_language_centri_causal_wm.html">言語中心の因果関係世界モデル</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_rsi_bench.html">RSIBench：AIエージェントは自身のハーネスを改善できるか？</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nesterov_policy_optimization.html">ネステロフ・ポリシー最適化</a><br>
