@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>DoSA++</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://www.alphaxiv.org/ja/abs/2612.dosa-plus-plus-sparse-attention">DoSA++：1つのクエリーにつき1回のスキャンで実現するスパースアテンション</a></center></h1>
+
+<p>
+DoSA++の位置づけは、DeepSeek Sparse Attention（DSA）などの長文脈スパースアテンションにおける「インデクサー（重要なトークンを探索する処理）のボトルネック」を解消する、追加学習不要（Training-free）な高速近似探索手法です。
+</p>
+
+<h3>解決しようとしている課題</h3>
+
+<p>
+<strong>計算コストの逆転</strong><br>
+従来のDSAでは、注目すべき上位K個のキー（トークン）を選び出す「インデクシング処理」にマルチヘッド計算が必要であり、実際のAttention計算よりも多くの時間がかかる（100万トークン入力時、DeepSeek-V3.2のプリフィル時間の90.8%を占有）という課題がありました。
+,/p>
+
+<h3>先行研究との違い（技術的位置づけ）</h3>
+
+<p>
+先行する近似・高速化手法の弱点を補うアプローチをとっています。
+</p>
+
+<p>
+<strong>DoSA（前身手法）との違い</strong><br>
+元のDoSAはスコアの上限値（Upper bound）を用いて厳密な選択を維持しようとしましたが、1つのキーに対して複数回の内積計算が必要になる場合がありました。DoSA++は、ヘッドの活性頻度を統計的に推定してクエリ方向を1つに畳み込む（Query folding）ことで、キーあたり1回の内積計算で候補をスクリーニングできます。
+</p>
+
+<p>
+<strong>LISAとの違い</strong><br>
+LISAも1つの線形スコアで高速にスクリーニングを行いますが、キーに依存するReLUゲート（どのヘッドが活性化するか）を無視してしまうため精度が落ちる課題がありました。DoSA++はサンプルからゲートの活性頻度を推定して重み付けに組み込むことで、高い再現率を維持しています。
+</p>
+
+<h3>実用上のインパクトと限界</h3>
+
+<p>
+<strong>圧倒的な高速化と高い再現率</strong><br>
+隣接する4つのクエリで候補を共有（プーリング）して元のスコアラーで再ランキングする仕組みを組み合わせることで、100万トークン処理時のインデクサー速度を14.17倍〜17.50倍、最初のトークンが出力されるまでの時間（TTFT）を2.72倍〜6.04倍高速化しつつ、元のDSAが選ぶ上位キーの99.5%以上を再現（Recall）します。
+</p>
+
+<p>
+<strong>残された課題</strong><br>
+キーごとの計算量は劇的に減らしたものの、「すべてのキーを1回はスキャンする（トークン長に対する二乗オーダーの走査自体はなくならない）」という構造的な制約は残っています。
+</p>
+    </body>
+</html>

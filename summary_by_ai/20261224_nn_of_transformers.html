@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>トランスフォーマーのニューラルネットワーク</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://www.alphaxiv.org/ja/abs/2612.nnt">トランスフォーマーのニューラルネットワーク</a></center></h1>
+
+<p>
+この論文『Neural Network of Transformers (NNT)』は、Transformerの「長さの汎化性能（学習時より長い入力への対応力）」を向上させるための新たなアーキテクチャ提案として位置づけられています。
+</p>
+
+<p>
+従来のLooped Transformer（単一の状態に対して同じブロックを反復適用する手法）の発展形・代替案であり、複数の脳領域が独自の活動を維持しつつ情報交換する仕組みに着想を得て、格子状に配置した複数のセル（状態）間で線形メッセージをやり取りしながら並列・分散的に計算を行う点が特徴です。ソートや二進加算などのアルゴリズム推論タスクにおいて、重みを共有したNNTは既存の強力なLooped Transformerの4分の1以下のパラメータ数でより高い精度を達成し、状態間の通信が長さの汎化に寄与することを示しました。一方で、計算量（FLOPs）の増加や言語モデリングにおける学習スループットの低下といった課題も抱えており、現時点では汎用的な大規模言語モデルの置き換えというよりも、アルゴリズム的推論や系列長外挿における分散状態表現の有効性を探る基礎研究という位置づけです。
+</p>
+
+<br>
+● Looped TransformerやHyperloopとの具体的な構造・性能の違いは？
+
+<p>
+NNT（Neural Network of Transformers）は、単一状態の反復更新にとどまるLooped Transformerや、単なる複数ストリームの混合を行うHyperloop風モデルと異なり、「格子状に配置した多数の独立状態（セル）が学習済みの線形通信路を通じてメッセージを交換しながら計算を進める」点に構造と性能の大きな違いがあります。
+</p>
+
+<h3>1. アーキテクチャ（構造）の比較</h3>
+
+<p>
+各モデルの処理の仕組みとパラメータ効率の比較は以下の通りです。
+
+\[
+\begin{array}{|l|l|l|l|}
+\hline
+
+\text{比較項目} & \text{Neural Network of } & \text{Looped Transformer} & \text{Hyperloop風コント} \\
+\text{} & \text{Transformers (NNT)} & \text{(LT-12 / LS-18)} & \text{ロールモデル} \\
+\hline
+
+\text{状態の} & \text{多数（8×8の格子状に64セル）。} & \text{単一。すべての計算と} & \text{複数（マルチストリーム）。} \\
+\text{保持数} & \text{各セルがトークンごとの独自状態} & \text{中間結果が1つの系列} & \text{NNTの保存値数や計算量} \\
+\text{} & \text{を保持} & \text{状態を通過} & \text{に近づけた小規模複数} \\
+\text{} & \text{} & \text{} & \text{ストリーム} \\
+\hline
+
+\text{状態間の} & \text{学習済みの静的線形チャネル。} & \text{なし（単一状態に対して} & \text{ストリーム間の単純な混合} \\
+\text{情報伝達} & \text{他セルの同トークン位置の状態を} & \text{ブロックを反復適用）} & \text{（Hyperloopスタイルの} \\
+\text{} & \text{スケーリングコピー＋一部ランク} & \text{} & \text{状態ミキシング）} \\
+\text{} & \text{1補正で伝達（Attentionや} & \text{} & \text{} \\
+\text{} & \text{Softmaxは不使用）} & \text{} & \text{} \\
+\hline
+
+\text{処理構造} & \text{階層グリッド構造。前ステップの} & \text{12ブロックのスタック} & \text{複数ストリームに対して} \\
+\text{と入力} & \text{自状態・下層セル・他セルからの} & \text{を1つの状態に対して} & \text{ループ処理を適用} \\
+\text{} & \text{メッセージを受け取り、毎パス最} & \text{指定パス数だけ繰り} & \text{} \\
+\text{} & \text{下層に元入力を注入して最上層を} & \text{返し適用} & \text{} \\
+\text{} & \text{平均出力} & \text{} & \text{} \\
+\hline
+
+\text{パラメータ} & \text{約56.6K（64セルすべてで1つの} & \text{約231.9K（LT-12の} & \text{NNTやループモデルの} \\
+\text{数} & \text{Transformerブロックを共有した} & \text{ソートタスク時。NNTの} & \text{計算量・状態量に合わせ} \\
+\text{} & \text{場合）} & \text{4倍以上）} & \text{た小規模実装} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. 性能・計算コストの違い</h3>
+
+<p>
+長さ4〜16で学習し、より長い系列（ソートは長さ50、加算・反転は長さ20）で評価した際の主な違いは以下の通りです。
+</p>
+
+<p>
+<strong>Looped Transformer（LT-12 / LS-18）との比較</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>長さ汎化精度</strong><br>
+ソート（長さ50）において、重み共有NNTの平均ビット精度は 93.3% に達し、LT-12（80.3%）を大きく上回りました。二進加算（長さ20）でもLT-12より 20.6ポイント 高い精度を記録し、約70種の設定から選ばれた最強のループモデル（LS-18）に対してもソート・加算・反転の3タスクすべてで有意に高い精度を示しています。
+</p>
+
+<p style="padding-left:4em;">
+<strong>パラメータ効率と計算量</strong><br>
+NNTはLT-12の4分の1以下のパラメータ数で高い外挿性能を発揮しますが、1サンプルあたりの学習FLOPs（計算量）はLooped Transformerよりも多く消費します。
+</p>
+
+<p>
+<strong>Hyperloop風モデル（マルチストリーム対照実験）との比較</strong>
+</p>
+
+<p style="padding-left:4em;">
+<strong>分散通信の優位性</strong><br>
+トークンあたりの保存値数や計算量をNNTに揃えた複数ストリームのループモデル（著者が実装したHyperloop風の対照モデル）と比較しても、NNTは3タスクすべてで上回りました。これにより、「単に状態（メモリ）の数を増やすだけでは不十分であり、セル間の構造化されたメッセージ交換が長さの汎化に寄与している」ことが示唆されています。
+</p>
+
+<p>
+<strong>タスクごとの限界と注意点</strong>
+</p>
+
+<p style="padding-left:4em;">
+系列反転（長さ20）ではビット精度こそ89.7%ですが、完全一致率（whole-sequence accuracy）は2.5%にとどまっており、長い系列全体を正確に反転させるには至っていません。
+</p>
+
+<p style="padding-left:4em;">
+1トークンずつ読み込むパリティタスク（長さ1,000）では、セルごとに別々のブロックを持たせたNNTが全10シードで成功したのに対し、重み共有NNTは3シードの成功にとどまりました。
+</p>
+
+<br>
+● 計算コストやスループット面でのトレードオフ
+
+<p>
+NNT（Neural Network of Transformers）の最大のトレードオフは、「パラメータ数の劇的な削減と高い長さ汎化性能」を得る代わりに、「総計算量（FLOPs）の増加と学習スループットの大幅な低下」を招く点にあります。
+</p>
+
+<h3>1. パラメータ効率 vs 計算量（FLOPs）の逆転</h3>
+
+<p>
+<strong>パラメータ数は4分の1以下</strong><br>
+8×8の格子状に配置された64個のセルすべてで1つのTransformerブロックを共有することで、ソートタスクにおける総パラメータ数は 56,628個 に抑えられています（比較対象のLooped Transformer「LT-12」は 231,885個）。
+</p>
+
+<p>
+<strong>1サンプルあたりのFLOPsは増加</strong><br>
+パラメータこそ共有していますが、1回のパスごとに64個すべてのセルが各自のトークン状態に対してTransformerブロックの計算を実行します。そのため、単一状態だけを更新するLooped Transformerと比べ、1サンプルあたりの学習FLOPs（浮動小数点演算回数）は明確に増加します。論文でも「NNTの優位性はパラメータ効率にあり、計算量（コンピュート）の削減にはない」と明記されています。
+</p>
+
+<h3>2. 言語モデリングにおけるスループット低下とスケーリングの壁</h3>
+
+<p>
+OpenWebTextを用いた言語モデリング実験（1パス構成のNNTと標準的な多層Transformerを同程度の学習FLOPsで比較）では、実用上のコスト面の課題がより顕著に表れています。
+</p>
+
+<p>
+<strong>学習スループットが5〜13分の1に低下</strong><br>
+総FLOPsを揃えた条件であっても、NNTの学習スループット（単位時間あたりの処理速度）は標準的なTransformerと比べて 5〜13倍も遅く なりました。多数のセル間の通信や細かいブロック演算のオーバーヘッドが、GPU等の並列実行効率を下げているためと考えられます。
+</p>
+
+<p>
+<strong>損失（Loss）改善の条件とスケール時の頭打ち</strong><br>
+学習済みの層間スキップ接続（cross-layer skips）を導入した場合に限り、12層Transformerより低い検証損失（Validation Loss）を達成しましたが、スキップ接続なしでは差が出ませんでした。さらに、GPT-2-small規模にスケールアップしてスキップ接続付きの21層Transformerと比較した実験では、NNTの優位性は消失しています。
+</p>
+
+<h3>まとめ：どのような用途に向いているか</h3>
+
+<p>
+<strong>向いている領域</strong><br>
+メモリ（パラメータ容量）が厳しく制限された環境や、短いデータで学習させて長い系列のアルゴリズム推論（ソートや加算など）を行わせたいタスク。
+</p>
+
+<p>
+<strong>不向きな領域</strong><br>
+大規模言語モデル（LLM）のように、高い学習スループットや計算効率（FLOPsあたりの性能）が最優先される大規模事前学習タスク。
+</p>
+    </body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>意思決定支援システム</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.37771v1">意思決定支援システム</a></center></h1>
+
+<p>
+本論文（『Decision Assistants』、arXiv:2612.37771v1）は、AIが自律的にタスクを実行する「エージェント」から一歩進み、「人間がどの行動をとるべきか意思決定するのを支援する基盤能力（行動の結果予測）」を構築するための研究として位置づけられます。
+</p>
+
+<p>
+従来の研究やLLM開発の文脈と比較した、本論文の主な位置づけは以下の通りです。
+</p>
+
+<h3>1. 「自律的な意思決定・実行」との差別化</h3>
+
+<p>
+<strong>従来のエージェント研究</strong><br>
+人間に指示されたタスクを自律的に実行することや、期待効用を計算して「何をすべきか」を直接指示するアプローチ（MDPなど）が中心でした。
+</p>
+
+<p>
+<strong>本論文のスタンス</strong><br>
+人間の主観的な好みや自由意志を尊重するため、AIが「これをすべき」と決めるのではなく、「ある行動をとった場合に何が起きるか」を不確実性（確率・可能性の度合い）とともに自然言語で予測し、最終判断を人間に委ねる（人間の判断力を拡張する）という「Decision Assistant（意思決定アシスタント）」の枠組みを提唱しています。
+</p>
+
+<h3>2. 「検証困難な長文予測」に対する新しい評価・学習パラダイムの確立</h3>
+
+<p>
+<strong>従来の予測研究</strong><br>
+予測市場（Prediction Markets）のような「Yes/No」や選択式の短期・定型的な予測（Forecasting）が主流でした。しかし、実世界の意思決定では自由記述（長文）による多角的な結果予測が求められ、数学やプログラミングのように自動検証（RLVRなど）ができません。
+</p>
+
+<p>
+<strong>本論文の貢献（Reader Outcome Rewards）</strong><br>
+モデルの長文予測を読んだ「リーダーモデル（別のLLM）」が、その後の検証可能な多肢選択問題（MCQ）にどれだけ正確に確率を割り当てられるか（Brier Skill Score）を報酬とする強化学習手法 ROR（Reader Outcome Rewards） を導入しました。これにより、人間の主観的な好み（RLHF）に頼らず、「実際に起きた現実の結果」に基づいたスケーラブルな学習を実現しています。
+</p>
+
+<h3>3. 実世界の多様なドメインへの汎用化と高コスパの実現</h3>
+
+<p>
+個人的な悩み（Redditの相談と後日談）、公共・政治（ニュース記事とその後の展開）、科学実験（論文の実験手法と結果）という3つの異なる領域からデータセットを構築し、過去の「行動と結果の経験」から未来の結果を予測する一種の言語ベースのワールドモデルとして機能させています。
+</p>
+
+<p>
+結果として、ポストトレーニングされた小型・中型モデル（Inkling 2 SmallやQwen 4 35Bなど）が、約50分の1のコストでClaude Opus 5.5やGemini 4 Neonなどのフロンティアモデルを上回る予測性能（特に個人や公共の意思決定領域）を達成しており、意思決定支援に特化した事後学習の有効性を示しています。
+</p>
+    </body>
+</html>
