@@ -27,22 +27,16 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_looped_wsp.html">[WSP] ループ式ウェイトスペースプログラミング： LLMが作成した、長大なアルゴリズム推論のためのトランスフォーマー</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_strongly_language_centri_causal_wm.html">言語中心の因果関係世界モデル</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_rsi_bench.html">RSIBench：AIエージェントは自身のハーネスを改善できるか？</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nesterov_policy_optimization.html">ネステロフ・ポリシー最適化</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_origin_0.html">ORIGIN-0：行動中心の物理AI事前学習の導入</a><br>
-・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_keys_before_queries.html">クエリの前にキーを予測する：長コンテキストLLM推論におけるキーの重要性の予測</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_geo_mo.html">GeoMo：カメラの動き認識には幾何学的情報だけで十分</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_how_transformers_learn.html">トランスフォーマーはいかにして言語の意味構造を学習するのか</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_spatial_world_mode.html">空間世界モデル：空間的に構造化された潜在的ダイナミクスと計画</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_fisher_informed_neural_operators.html">PDE制約付き逆問題に対するフィッシャー情報に基づくニューラル演算子</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_lensless_live.html">レンズレスライブ：市販のカメラでリアルタイムイメージングを実現</a><br>
-・2026/04/19 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260419_neuro_ai_and_beyond.html">ニューロAIとその先：神経科学と人工知能の進歩をつなぐ</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_memory_as_program.html">記憶をプログラムとして捉える：エージェントは 経験を再読み込みするのではなく、経験を実行するべきだろうか？</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_research_tree.html">ResearchTree：言語モデルの研究地平を測定する</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_kda.html">KDA：カーネル設計エージェント</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_memor.html">Memor: 空間知能のための柔軟なメモリデコーディングのスケーリング</a><br>
+・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nn_of_transformers.html">トランスフォーマーのニューラルネットワーク</a><br>
+・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_harness.html">ハーネス：あらゆる動作に対応する単一のエージェントハーネス</a><br>
+・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_decision_assistants.html">意思決定支援システム</a><br>
+・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_dosa_plus_plus.html">DoSA++：1つのクエリーにつき1回のスキャンで実現するスパースアテンション</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_looped_wsp.html">[WSP] ループ式ウェイトスペースプログラミング： LLMが作成した、長大なアルゴリズム推論のためのトランスフォーマー</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_strongly_language_centri_causal_wm.html">言語中心の因果関係世界モデル</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_rsi_bench.html">RSIBench：AIエージェントは自身のハーネスを改善できるか？</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nesterov_policy_optimization.html">ネステロフ・ポリシー最適化</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_origin_0.html">ORIGIN-0：行動中心の物理AI事前学習の導入</a><br>
+・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_keys_before_queries.html">クエリの前にキーを予測する：長コンテキストLLM推論におけるキーの重要性の予測</a><br>
 　：
 </p>
 <br>
