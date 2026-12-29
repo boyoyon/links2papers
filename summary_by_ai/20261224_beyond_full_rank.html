@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>フルランクを超えて</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41268v1">フルランクを超えて： ガウス化JEPAにおけるヤコビアン体積の反転</a></center></h1>
+
+<p>
+この論文（『Beyond Full Rank: Jacobian Volume Inversion in Gaussianized JEPAs』）の学術的な位置づけは、自己教師あり学習（特にJEPA系モデル）における「ゼロショット密度推定・分布外検知（OOD検出）」の理論的限界を解明し、従来の表現健全性指標の盲点を突いた研究です。
+</p>
+
+<p>
+大きく以下の4つの観点からその位置づけを整理できます。
+</p>
+
+<h3>1. 「JEPA-SCORE」の前提に対する批判的検証（反証研究）</h3>
+
+<p>
+<strong>背景</strong><br>
+Balestrieroら（2025）によって提案された「LeJEPA」や「JEPA-SCORE」では、エンコーダの出力を標準ガウス分布に近づける（ガウス化）ことで、エンコーダのヤコビアンの対数体積（\(\log \vert{}\det J_f(x)\vert{}\)）から入力データの確率密度をゼロショットで読み取れるとされ、OOD検出や少数派サンプルの生成誘導に活用されていました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+表現空間がフルランクで共分散誤差が小さく、線形プローブ（下流タスク）の精度が高く「一見健康」であっても、ヤコビアン体積による密度ランキングが完全に逆転する（OODデータを正常データより高密度と誤認する）現象「体積反転（Volume Inversion）」が発生することを理論と実験の両面で証明しました。
+</p>
+
+<h3>2. 深層生成モデルにおける「OODパラドックス」の自己教師あり学習版</h3>
+
+<p>
+<strong>背景</strong><br>
+正規化流（Normalizing Flows）などの尤度ベース生成モデルでは、SVHNのような単純な画像がCIFAR-10のような複雑な画像より高い尤度（高密度）と判定される「OOD検出のパラドックス（Nalisnickら, 2019など）」が広く知られていました。また同時期のLuら（2026）は、ネットワークが視覚的に単純なデータを好む傾向を指摘しています。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+データの「複雑さ」を変化させない（ピクセルヒストグラムを完全に保持したままタイル状にシャッフルした PatchShuf 画像を使う）対照実験を通じて、反転の真の原因が「データ拡張に対する不変性（View Invariance）の学習」にあることを特定しました。データをガウス分布に引き伸ばす力と、データ拡張（クロップや色調変化）に対して出力を平坦（不変）に保とうとする力が衝突し、結果として学習データ周辺（高密度領域）の体積が最も押し潰されるメカニズムを数理的に解明しています。
+</p>
+
+<h3>3. 表現の「大域的指標」と「局所的幾何」の乖離の指摘</h3>
+
+<p>
+<strong>背景</strong><br>
+従来の自己教師あり学習（VICReg, Barlow Twins, LeJEPAなど）では、次元崩壊（Dimensional Collapse）を防ぐために有効ランク（RankMe）や共分散行列の単位行列への近さ（CovErr）が健全性の指標として用いられてきました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+これらの指標は埋め込み空間全体の「大域的な広がり」を測るものに過ぎず、入力空間における「局所的なヤコビアンの伸縮」を保証しないことを示しました。また、定理証明支援系 Lean 4 を用いてコアとなる数学的境界（SIGRegによる勾配上限 \(O(1/p(x))\) とKLダイバージェンスとの違い、ランダム射影VJPスケッチの上方バイアスなど）を機械検証（形式証明）しており、理論的な厳密性が非常に高い点も特徴です。
+</p>
+
+<h3>4. 実務上のガイドラインと代替手法の提示</h3>
+
+<p>
+単なる問題提起にとどまらず、実践的な処方箋も示しています。
+</p>
+
+<p>
+• ヤコビアンベースのOODスコアを使う前は、必ずシャッフル画像（PatchShuf）などでランキングが逆転していないか直接テストすること。
+</p>
+
+<p>
+• 最終層のLayerNormによって潰れる特異値（1〜2次元分）を除外して計算すること。
+</p>
+
+<p>
+• ゼロショットのヤコビアン体積に頼るよりも、特徴空間でのクラスタ化マハラノビス距離（SSD）や深層近傍法（Deep \(k\)-NN）、あるいはLayerNorm前の特徴量ノルムなど、モデルの読み出し構造に適した微分不要な手法を用いるべきであると結論づけています。
+</p>
+    </body>
+</html>

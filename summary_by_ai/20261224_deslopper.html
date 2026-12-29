@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>デスロッパー</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.41139v1">デスロッパー</a></center></h1>
+
+<p>
+本論文（『Deslopper』）の研究における位置づけは、「AI生成文章特有の文体（スロップ）を、ブラックボックスなAI検出器に頼らず、ドメイン固有の参照コーパスとの文体的な乖離として解釈可能（ホワイトボックス）に定量化・修正する、初の学習不要な事後（ポストホック）フレームワーク」です。
+</p>
+
+<p>
+従来のアプローチや関連研究と比較した具体的な位置づけは以下の通りです。
+</p>
+
+<h3>1. 既存の商用AI検出器（Pangram, GPTZeroなど）に対するアンチテーゼ</h3>
+
+<p>
+<strong>ブラックボックス性と不安定さの指摘</strong><br>
+既存の検出器は、テキストが属する分野（ドメイン）やタスクを明示的に考慮せず、判断根拠が不透明（ブラックボックス）です。また、1単語の変更でスコアが激変する（最小編集の不安定性）、無関係な他文のスコアまで変わる（文間スピルオーバー）、高スコア帯で頭打ちになる（飽和）といった欠陥があり、文章修正の指針としては機能しないことを実証しています。
+</p>
+
+<p>
+<strong>「相対的な乖離」としての再定義</strong><br>
+本研究は、スロップをテキスト固有の絶対的な性質ではなく、「対象となる分野・タスクの慣習（参照コーパス）との文体的なズレ」として再定義しました。
+</p>
+
+<h3>2. 既存の文章修正・スロップ除去手法との違い</h3>
+
+<p>
+従来の「脱スロップ（Deslopping）」やスタイル変換技術が抱えていた制約を、以下のように克服する位置づけにあります。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{比較軸} & \text{既存手法（Antislop, PASTA, } & \text{本研究（Deslopper）の位置づけ} \\
+\text{} & \text{学習済みリライター等）} & \text{} \\
+\hline
+
+\text{適用} & \text{生成中（デコーディング時）に} & \text{完成後のテキスト（ポストホック）に対して} \\
+\text{タイミング} & \text{介入するため、完成済みの原稿や} & \text{ドロップインで適用可能。} \\
+\text{} & \text{クローズドなLLMには使えない。} & \text{} \\
+\hline
+
+\text{学習・計算} & \text{モデルの重みやトークン確率への} & \text{学習不要（Training-free）。ユーザーが用意} \\
+\text{コスト} & \text{アクセス、あるいは大量の対訳} & \text{した少数の参照コーパス（例：LLM普及前の論文）} \\
+\text{} & \text{データでのファインチューニング} & \text{から文体基準を動的に構築。} \\
+\text{} & \text{が必要。} & \text{} \\
+\hline
+
+\text{解釈性と} & \text{特定のNGワードや正規表現パターン} & \text{語彙だけでなく、構文、談話構造、リズムなど} \\
+\text{分析粒度} & \text{など、表層的な語彙レベルに} & \text{162の文体特徴量で段落を多角的にスコア化} \\
+\text{} & \text{偏りがち。} & \text{し、修正箇所を特定。} \\
+\hline
+
+\text{事実の保持} & \text{冗長性を削る過程で、重要な主張} & \text{5段階の粗密（Coarse-to-fine）修正の各} \\
+\text{（安全性）} & \text{や引用文献まで削除してしまう} & \text{ステップで、数値・数式・引用・否定表現など} \\
+\text{} & \text{リスクがある。} & \text{の元の主張（Content contract）が維持されて} \\
+&&\text{いるか自動検証する。}\\
+\hline
+
+\end{array}
+\]
+
+</p>
+
+<h3>3. 社会的・学術的な意義</h3>
+
+<p>
+<strong>非ネイティブ研究者の支援</strong><br>
+英語を母語としない研究者が論文執筆の補助にLLMを使う際、従来のAI検出器に不当にフラグを立てられたり、不自然な「AIっぽい文体」によって査読で不利になったりする問題（言語的障壁）に対し、「科学的な中身を損なわずに、その分野の自然な文体へ整える」ための実用的な解決策を提供しています。
+</p>
+    </body>
+</html>
