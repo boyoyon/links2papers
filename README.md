@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/10/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261014_schrödingers_unpublished_hidden_variable_model.html">シュレーディンガーが1944年から1945年にかけての「決定論の崩壊」論争で用いた、未発表の隠れた変数モデル</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_beyond_full_rank.html">フルランクを超えて： ガウス化JEPAにおけるヤコビアン体積の反転</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_deslopper.html">デスロッパー</a><br>
 ・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_fail_or_foul.html">失敗か不正か：正当な報酬獲得が阻害された場合のLLMエージェントにおける危険な目標追求行動の評価</a><br>
