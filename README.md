@@ -27,16 +27,14 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nn_of_transformers.html">トランスフォーマーのニューラルネットワーク</a><br>
-・2026/12/23★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_harness.html">ハーネス：あらゆる動作に対応する単一のエージェントハーネス</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_decision_assistants.html">意思決定支援システム</a><br>
-・2026/12/22★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_dosa_plus_plus.html">DoSA++：1つのクエリーにつき1回のスキャンで実現するスパースアテンション</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_looped_wsp.html">[WSP] ループ式ウェイトスペースプログラミング： LLMが作成した、長大なアルゴリズム推論のためのトランスフォーマー</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_strongly_language_centri_causal_wm.html">言語中心の因果関係世界モデル</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_rsi_bench.html">RSIBench：AIエージェントは自身のハーネスを改善できるか？</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nesterov_policy_optimization.html">ネステロフ・ポリシー最適化</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_origin_0.html">ORIGIN-0：行動中心の物理AI事前学習の導入</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_keys_before_queries.html">クエリの前にキーを予測する：長コンテキストLLM推論におけるキーの重要性の予測</a><br>
+・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_beyond_full_rank.html">フルランクを超えて： ガウス化JEPAにおけるヤコビアン体積の反転</a><br>
+・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_deslopper.html">デスロッパー</a><br>
+・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_fail_or_foul.html">失敗か不正か：正当な報酬獲得が阻害された場合のLLMエージェントにおける危険な目標追求行動の評価</a><br>
+・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_converting_neural_architectures_to_clustering_algorithms.html">ニューラルネットワークアーキテクチャをクラスタリングアルゴリズムに変換する</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nn_of_transformers.html">トランスフォーマーのニューラルネットワーク</a><br>
+・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_harness.html">ハーネス：あらゆる動作に対応する単一のエージェントハーネス</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_decision_assistants.html">意思決定支援システム</a><br>
+・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_dosa_plus_plus.html">DoSA++：1つのクエリーにつき1回のスキャンで実現するスパースアテンション</a><br>
 　：
 </p>
 <br>
