@@ -27,15 +27,16 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/10/14★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261014_schrödingers_unpublished_hidden_variable_model.html">シュレーディンガーが1944年から1945年にかけての「決定論の崩壊」論争で用いた、未発表の隠れた変数モデル</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_beyond_full_rank.html">フルランクを超えて： ガウス化JEPAにおけるヤコビアン体積の反転</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_deslopper.html">デスロッパー</a><br>
-・2026/12/24★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_fail_or_foul.html">失敗か不正か：正当な報酬獲得が阻害された場合のLLMエージェントにおける危険な目標追求行動の評価</a><br>
-・2026/12/21★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_converting_neural_architectures_to_clustering_algorithms.html">ニューラルネットワークアーキテクチャをクラスタリングアルゴリズムに変換する</a><br>
-・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_nn_of_transformers.html">トランスフォーマーのニューラルネットワーク</a><br>
-・2026/12/23 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261223_harness.html">ハーネス：あらゆる動作に対応する単一のエージェントハーネス</a><br>
-・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_decision_assistants.html">意思決定支援システム</a><br>
-・2026/12/22 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261222_dosa_plus_plus.html">DoSA++：1つのクエリーにつき1回のスキャンで実現するスパースアテンション</a><br>
+・2026/12/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_evo4d.html">Evo4D：映像生成のための、見える世界と見えない世界の4D世界のエージェント進化</a><br>
+・2026/12/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_rl_can_be_unscrambled.html">RLは解読可能： LLMチェックポイントが、実際に何が報酬として与えられたかを明らかにする</a><br>
+・2026/12/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_implicit_thompson_sampling.html">想像報酬による暗黙的トンプソンサンプリング</a><br>
+・2026/12/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_molecular_dynamics.html">化学空間全体にわたる普遍的なハミルトニアンフローマップを用いた分子動力学</a><br>
+・2026/12/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261226_grand_challenge_of_neuro_ai.html">ニューロAIの壮大な挑戦：脳、心、そして思考する機械に対する人間の理解</a><br>
+・2026/10/14 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261014_schrödingers_unpublished_hidden_variable_model.html">シュレーディンガーが1944年から1945年にかけての「決定論の崩壊」論争で用いた、未発表の隠れた変数モデル</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_beyond_full_rank.html">フルランクを超えて： ガウス化JEPAにおけるヤコビアン体積の反転</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_deslopper.html">デスロッパー</a><br>
+・2026/12/24 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261224_fail_or_foul.html">失敗か不正か：正当な報酬獲得が阻害された場合のLLMエージェントにおける危険な目標追求行動の評価</a><br>
+・2026/12/21 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261221_converting_neural_architectures_to_clustering_algorithms.html">ニューラルネットワークアーキテクチャをクラスタリングアルゴリズムに変換する</a><br>
 　：
 </p>
 <br>
