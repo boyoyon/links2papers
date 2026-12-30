@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>当たりくじの確保</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.42119v1">当たりくじの確保：ニューラルネットワークアーキテクチャの学習</a></center></h1>
+
+<p>
+本論文『Securing the Winning Ticket: Neural Network Architecture Learning』（arXiv:2612.42119v1）は、「強い宝くじ仮説（Strong Lottery Ticket Hypothesis: SLTH）」の枠組みにおいて、誤差逆伝播法（バックプロパゲーション）や勾配降下法による重み更新を一切行わず、統計的・理論的な保証付きで最もコンパクトかつ高性能なサブネットワーク（当たりくじ）を高速に特定する手法「LITE」を提案した研究という位置づけです。
+</p>
+
+<p>
+従来の研究課題に対する本論文の貢献と立ち位置は以下の通りです。
+</p>
+
+<h3>1. 研究背景と従来手法の課題</h3>
+
+<p>
+<strong>強い宝くじ仮説（SLTH）の限界</strong><br>
+十分に大きなランダム初期化ネットワークの中には、重みを一切学習（更新）しなくても、適切な枝刈り（プルーニング）を行うだけで学習済みモデルに匹敵する精度を出すサブネットワーク（「当たりくじ」）が存在することが知られていました。
+</p>
+
+<p>
+<strong>計算コストの問題</strong><br>
+従来のSLTH手法（Ramanujanら[17]など）では、「どの結合を残すべきか」の重要度スコアを学習するためにネットワーク全体の勾配計算やバックプロパゲーションを用いていました。また、遺伝的アルゴリズムを用いる手法[20, 21]も膨大な探索コストがかかり、結果として通常の学習（SGD）と比べて学習時間の短縮につながらないという課題がありました。
+</p>
+
+<h3>2. 本論文のブレークスルー（提案手法：LITE）</h3>
+
+<p>
+本論文は、この「当たりくじの探索コストが高い」というボトルネックに対し、Layerwise wInning Ticket Estimator (LITE) を提案しています。
+</p>
+
+<p>
+<strong>バックプロパゲーションの完全排除</strong><br>
+隠れ層の重みはランダムに固定したまま、各層ごとに単純な線形分類モデルを解くだけでノードの重要度を判定し、不要なノード（やCNNのフィルタ）を枝刈りします。
+</p>
+
+<p>
+<strong>動的なアーキテクチャ学習</strong><br>
+前の層で生き残った重要な特徴量を次の層へ引き継ぎ（連結し）、そこに新たなランダムノードを追加して再度枝刈りを行うことで、学習中にネットワーク構造自体を層ごとに最適化していきます。
+</p>
+
+<p>
+<strong>ハイパーパラメータ不要の自動枝刈り</strong><br>
+学習した線形重みをソートした際の「ニーポイント（変曲点・膝点）」を検出することで、どの程度の割合を枝刈りすべきか（スパース性）をデータから自動的に決定します。
+</p>
+
+<h3>3. 理論と実験の両面での新規性</h3>
+
+<p>
+<strong>理論的保証（PAC学習理論）</strong><br>
+従来の遺伝的アルゴリズム等によるヒューリスティックな探索とは異なり、PAC（Probably Approximately Correct）境界を用いることで、「十分なデータがあれば、高い確率で最も無駄のない（最小計算コストの）当たりくじを特定できる」ことを数学的に証明しています。
+</p>
+
+<p>
+<strong>大幅な高速化の実証</strong><br>
+CNNに適用した実験（LITE-CNN）では、通常の学習済みCNNと同等の分類精度（MNISTやFashion-MNISTなど）を維持しつつ、学習時間を4倍以上、推論時間を3倍以上高速化し、平均で約60%のノード削減を達成しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+これまで「理論的には存在するが、見つけるのに結局通常の学習と同じくらい時間がかかる」とされていた強い宝くじ仮説を、実用的な「超高速・省リソースな学習代替パラダイム」へと引き上げた論文と言えます。
+</p>
+    </body>
+</html>
