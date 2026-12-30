@@ -27,6 +27,7 @@
 </p>
 <p>
 ★：追加・変更項目<br>
+・2026/12/25★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261225_securing_the_winning_ticket.html">当たりくじの確保：ニューラルネットワークアーキテクチャの学習</a><br>
 ・2026/12/26★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261226_transformers_subsume_mlps.html">トランスフォーマーはMLPを包含する：近似率の直接転送</a><br>
 ・2026/12/17★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_weight_footprints.html">重みフットプリント：データなしでビジョンネットワークを比較する</a><br>
 ・2026/12/28★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_evo4d.html">Evo4D：映像生成のための、見える世界と見えない世界の4D世界のエージェント進化</a><br>
