@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>コンパイルとしてのウェイト空間プログラミング</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.46094v1">コンパイルとしてのウェイト空間プログラミング</a></center></h1>
+
+<p>
+本論文（『Weight-Space Programming as Compilation』）は、近年の「ウェイト空間プログラミング（Weight-Space Programming: WSP）」という研究潮流に対し、「フロンティアLLMに重みを直接推測・生成させる必要はなく、決定論的なコンパイラ技術に還元できる」と再定義・実証した技術的ブレークスルーとなる研究という位置づけです。
+</p>
+
+<p>
+これまでの研究との違いや、学術的・実務的な意義は以下の4点に集約されます。
+</p>
+
+<h3>1. 「LLMによるブラックボックスな重み生成」からの脱却</h3>
+
+<p>
+<strong>従来研究の課題</strong><br>
+Takehiら（2026）やWeightBench（Marasiniら, 2026）などの先行研究では、高性能なクローズドLLM（GPTやClaudeの次世代モデルなど）にニューラルネットワークの重み（浮動小数点数）を直接読み書き・編集させていました。しかし、この手法は「推論コストが高い」「内部で何をしているか不透明」「未見の入力に対する動作保証（形式検証）がない」という課題を抱えていました。
+</p>
+
+<p>
+<strong>本論文の解決策</strong><br>
+著者は「ロジック（Pythonコード）の記述」と「PyTorchの重みへの変換」を分離するオープンソースフレームワーク wsp-compiler を提案しました。勾配降下法（SGD）もLLMによる数値の当て推量も一切使わず、従来のWSPタスクをスプライシング（接ぎ木）・フィンガープリンティング・AST変換・枝刈り（IBP）といった単純な決定論的処理に落とし込んでいます。
+</p>
+
+<h3>2. RASP / Tracr などの「プログラムからTransformerへのコンパイル研究」の発展形</h3>
+
+<p>
+<strong>先行研究とのつながり</strong><br>
+記号的なプログラムをTransformerの重みにコンパイルする研究としては、RASP（Weissら, 2021）やTracr（Lindnerら, 2023）、またループ型Transformerを計算機として扱う研究（Giannouら, 2023; Elsayedら, 2026）が存在しました。
+</p>
+
+<p>
+<strong>本論文の拡張</strong><br>
+本研究はこれらの理論を実用的な単一のPyTorchコンパイラへと統合・拡張しました。特に、一般のPython制御構文、連想メモリ（read_match）、A*探索、さらには3層のRISC CPUまでもループ型Transformerとしてコンパイルし、かつ「停止後の状態がドリフトしない（不動点安定性）」「FFNのルールを人間が読める形に逆コンパイルできる」という形式的な保証を与えた点が新しい貢献です。
+</p>
+
+<h3>3. コンパイル技術と勾配ベース学習の「双方向の架け橋」</h3>
+
+<p>
+単にルールをネットワーク化するだけでなく、通常の深層学習と組み合わせる新しいパラダイムを提示しています。
+</p>
+
+<p>
+<strong>微分可能なプランニング</strong><br>
+コンパイルして凍結（Freeze）した迷路探索アルゴリズム（BFSやダイクストラ法）の後ろに視覚モデルを繋ぎ、逆伝播（バックプロパゲーション）させることで、地形の正解ラベルなしで画像から障害物や地形を学習させることに成功しています。
+</p>
+
+<p>
+<strong>コンテキスト内最適化のコンパイル</strong><br>
+勾配降下法（モメンタム付き逆伝播）そのものをPythonで書いてTransformerにコンパイルすることで、「重みが固定されたTransformerの順伝播（フォワードパス）を実行するだけで、入力データとして渡された別のニューラルネットワークが学習される」というメタ学習的な挙動を実現しています。
+</p>
+
+<h3>4. 事前学習済みLLMへの実践的な応用（ZeroGrad-LoRA）と限界の明示</h3>
+
+<p>
+<strong>実用性</strong><br>
+小規模なモデルだけでなく、4.9億パラメータの事前学習済みLLM（Qwen2.5-0.5B）に対しても、閉形式（勾配計算ゼロ）でLoRAアダプタをコンパイルする ZeroGrad-LoRA を実証しました。わずか1ニューロン（全パラメータの0.0035%）の編集で、通常の文章生成能力を損なうことなく危険なバイオ関連プロンプト（WMDP-Bio）の99%を拒否させることに成功しています。
+</p>
+
+<p>
+<strong>明確な線引き</strong><br>
+同時に、事前学習済みモデルの残差空間（Residual stream）で複雑な数学ルール（(3a+2b)%10）を再現しようとすると精度が頭打ちになることも示しており、「既知のアルゴリズムや厳格なガードレールはコンパイルで実装し、未知のパターン認識やオープンな推論は勾配降下法（SGD）やRLVRに任せるべき」という明確な役割分担を提唱しています。
+</p>
+    </body>
+</html>

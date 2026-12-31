@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>サンプリングの最前線を超えて</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.46850v1">サンプリングの最前線を超えて： 進化論的発見から汎用的な能力へ</a></center></h1>
+
+<p>
+この論文（『Beyond the Sampling Frontier: From Evolutionary Discoveries to Generalizable Capability』）は、LLMの推論時探索（進化的探索）によって得られた発見をモデルの重みへと転移（償却）させ、「推論時の探索や検証器（Verifier）なしで、未知の難問を直接解けるようにする」ことを実証した研究です。
+</p>
+
+<p>
+従来の研究との違いや技術的な位置づけは、以下の3点に整理できます。
+</p>
+
+<h3>1. 従来の「進化的探索」と「自己学習」の限界の突破</h3>
+
+<p>
+<strong>従来の進化的探索（FunSearch, AlphaEvolveなど）</strong><br>
+検証器のフィードバックを使って候補を修正・組み換えすることで難問を解けますが、その恩恵は推論時（テスト時）の計算に限定されており、新しい問題には毎回高コストな探索が必要でした。
+</p>
+
+<p>
+<strong>従来の自己学習（STaR, ReSTなど）</strong><br>
+独立サンプリング（単純な多数回生成）で正解したデータを使ってファインチューニングを行いますが、これは「すでに解ける問題をより安く・速く解けるように圧縮する」だけで、モデルが直接解ける問題の限界（フロンティア）を広げることは困難でした。
+</p>
+
+<p>
+<strong>本研究（ESI: Evolutionary Self-Improvement）の立ち位置</strong><br>
+単純なサンプリングでは1つも正解が出ない「サンプリング・フロンティア（境界領域）」の難問に対し、進化的探索（ESI-Search）で正解プログラムを発見し、探索の軌跡や検証器をすべて捨てて「最終的な正解コードのみ」でベースモデルを学習（ESI-SFT）させます。これにより、探索コストを償却するだけでなく、未知の難問に対する直接生成能力（汎化性能）そのものを拡張できることを示しました。
+</p>
+
+<h3>2. 「探索中の学習（Search-Learn Loops）」との違い</h3>
+
+<p>
+<strong>EvoTune / ThetaEvolve / TTT-Discover など</strong><br>
+探索とファインチューニングを交互に回したり、テスト問題そのものに適応させたりする手法も存在しますが、これらは「同じタスクの最適化を続ける」か「評価時も探索の枠組みや検証器に依存する」前提でした。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+評価時には探索アルゴリズムも実行フィードバック（テストスイート）も一切使わず、純粋な1回の直接生成（Direct Generation）のみで評価を行っています。それでも未知の難問357問に対し、ベースモデル（20問正解）や通常のサンプリング自己学習（BoN-SFT：21問正解）を大きく上回る29問正解（pass@16）を達成しており、「探索プロセスの模倣」ではなく「問題解決の汎用的なパターンが転移した」ことを証明しています。
+</p>
+
+<h3>3. 進化的探索を使うべき「最適な領域」の特定</h3>
+
+<p>
+すべての問題に進化的探索を使うのではなく、初期サンプリング（\(K=16\)）で正解率がゼロだった最難関の「サンプリング・フロンティア」にこそ進化的探索の優位性が集中する（到達率 51.4% → 79.4%、構文的多様性 8.73倍）ことを定量的に示しました。
+</p>
+
+<p>
+簡単な問題では通常のサンプリングの方が多様性・効率ともに優れているため、「フロンティア領域に絞って進化させ、その成果を学習データにする」という実用的なデータ生成レシピを確立した点も重要な貢献です。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「推論時の高コストな『進化的探索』の成果を、テスト時の探索・検証器を一切不要にする『モデルの基礎能力（重み）』へと変換し、LLMが自力で解ける難問の限界を押し広げた研究」という位置づけです
+</p>
+    </body>
+</html>

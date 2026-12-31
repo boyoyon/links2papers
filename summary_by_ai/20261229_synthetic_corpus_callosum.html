@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>合成脳梁</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.47086v1">合成脳梁： プラトンの鍵と世界のランク予想を超えた生成アフィンリレー</a></center></h1>
+
+<p>
+この論文（「Synthetic Corpus Callosum: Generative Affine Relays Beyond Plato's Key and the Rank of the World Conjecture」、arXiv:2612.47086v1）の学術的・技術的な位置づけは、「機械的解釈可能性（Mechanistic Interpretability）とモデルスティッチング（Model Stitching）の領域において、従来の『受動的な類似度測定』や『単一トークンの知識転送』を超え、異なるLLM同士を単一の線形変換（アフィン写像）だけで接続し、自律的な長文・多段階推論（数学やコーディングなど）を可能にした研究」です。
+</p>
+
+<p>
+これまでの先行研究や同時期の関連研究と比較して、以下の3つの点で画期的な位置づけにあります。
+</p>
+
+<h3>1. 「単一トークンの介入」から「全シーケンスの自律生成」への拡張</h3>
+
+<p>
+<strong>従来の限界</strong><br>
+既存の「モデルスティッチング（モデルの中間層同士を繋ぐ技術）」や、直前の話題作である『Plato's Key』（1つのエンティティの隠れ状態を回転させて事実知識を転送する手法）は、1トークン単位の事実検索（Single-hop factual recall）や、与えられたテキストに対するパープレキシティ評価・選択式問題（MCQ）のスコア測定にとどまっていました。自己回帰的な自由生成（自律生成）を行うと、わずかな変換誤差が蓄積して文章が崩壊してしまうのが課題でした。
+</p>
+
+<p>
+<strong>本研究の突破口</strong><br>
+モデル本体の重みを一切更新（ファインチューニング）せず（完全フリーズ状態）、たった1つの静的なアフィン変換行列（\(z_t = W x_t + b\)）だけで、異なるモデルファミリー・異なるトークナイザー・異なるアテンション構造・最大31B規模のLLM同士（例：Gemma-4 31B と Qwen3.8 27B）を接続し、単体モデルに匹敵する精度でGSM8K（82.2%）やMATH-500（75.8%）などの複雑な多段階推論を自律生成させることに成功しました。
+</p>
+
+<h3>2. 「隠れ状態の回帰（MSE）」から「出力分布の蒸留（KL）」へのパラダイムシフト</h3>
+
+<p>
+<strong>従来の手法の失敗</strong><br>
+これまで異なるモデルの隠れ層を繋ぐ際は、隠れ状態同士の距離を近づける手法（MSE、リッジ回帰、直交変換など）が主流でしたが、これらは次トークン予測特有の「モデル固有のノイズ（表面的な nuisance）」に容量を奪われ、自由生成では正答率0%に崩壊していました。
+</p>
+
+<p>
+<strong>本研究の貢献</strong><br>
+後半のフリーズされたモデル（Reader）を通して、最終的な出力語彙全体の確率分布に対するフォワードKLダイバージェンス（出力KL蒸留）で変換行列を学習させることで、モデル固有のノイズを無視し「出力に本当に影響を与える本質的な意味空間（behavioral quotient）」だけをアライメントできることを示しました。また、トークナイザーが異なるモデル間でも未来のバイト情報をリークさせない厳密な因果的アライメント規則（Piece-by-piece causal alignment）を導入しています。
+</p>
+
+<h3>3. プラトン的表現仮説（PRH）の実証と「世界のランク（Rank of the World）」予想の提唱</h3>
+
+<p>
+<strong>PRHとLRHの架け橋</strong><br>
+テキストのみで学習した変換行列が、未知の言語（スペイン語など）や視覚情報（VLMの視覚トークンをテキスト専用LLMにそのまま渡すゼロショットVQA）、さらには『Plato's Key』の単一位置スワップまでゼロショットでこなすことを実証し、「異なるAIモデルであっても世界の統計的構造を共通の表現空間に収束させている」というプラトン的表現仮説（PRH）に強力な因果的証拠を与えました。
+</p>
+
+<p>
+<strong>新しい理論的枠組み（Rank of the World Conjecture）</strong><br>
+変換行列 \(W\) を「モデル間の通信路（脳梁＝Corpus Callosum）」として直接介入・ランク削減（低ランク再埋め込み）することで、タスクごとに必要な情報帯域（次元数）が異なることを発見しました（単純な事実検索や読解はわずか64次元＝全体の2.5%程度で機能するが、数学推論にはより高い次元が必要）。これにより、「共有された世界表現そのものが非線形であっても、コンパクトでタスクごとに階層化された線形部分空間に埋め込んでモデル間で転送可能である」という検証可能な『世界のランク（Rank of the World）予想』を新たに提唱しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+これまで「別々のLLMの脳みそを1枚の変換シートで直接つないで、自律的に数学を解かせたり画像を見せたりする」ことは不可能とされていましたが、「出力分布のKL蒸留」という学習法によってそれを30Bクラスで実現し、その結果として「AIが世界を理解するために必要な最小限の次元数（世界のランク）」を解明しようとした最先端の論文という位置づけです。
+</p>
+    </body>
+</html>

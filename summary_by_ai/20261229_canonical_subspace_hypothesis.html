@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>正準部分空間仮説</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.46713v1">正準部分空間仮説：LLM生成のための持続的な低ランク幾何学</a></center></h1>
+
+<p>
+この論文（「The Canonical Subspace Hypothesis: A Persistent Low-Rank Geometry for LLM Generation」）のLLM研究における位置づけは、「モデルの内部構造やロジット（出力直前の値）ではなく、最終的な『確率分布そのもの』の幾何学的構造を解明し、ファインチューニングの効率性の本質を説明した研究」です。
+</p>
+
+<p>
+従来の研究との違いや貢献を整理すると、以下の3点に集約されます。
+</p>
+
+<h3>1. 従来研究の盲点（「ロジット空間」から「確率空間」への転換）</h3>
+
+<p>
+<strong>従来の限界</strong><br>
+これまでも「LLMの挙動は低次元（低ランク）である」という研究は多くありましたが、対象は「パラメータの更新（LoRAなど）」「隠れ層の状態」「ソフトマックス関数を通す前のロジット」に限定されていました。
+</p>
+
+<p>
+<strong>本研究のアプローチ</strong><br>
+ソフトマックス関数は非線形であり、単語ごとの出現頻度（周辺確率）にも大きな偏りがあるため、ロジットが低ランクでも出力される確率分布がどう振る舞うかは自明ではありませんでした。本研究は、実際に生成される「次トークン確率分布」を直接スペクトル分解する枠組みを初めて確立しました。
+</p>
+
+<h3>2. 「語彙数の爆発」に対する新たな知見</h3>
+
+<p>
+<strong>発見</strong><br>
+現代のLLMは10万〜15万語以上の巨大な語彙空間を持っていますが、文脈に応じて確率が変動する方向（正準モード）は極めて限定的であることを示しました。
+</p>
+
+<p>
+<strong>具体例</strong><br>
+Llama-3.1やQwen2.5の分析では、全語彙次元のわずか9.7%〜24.0%の方向だけで、文脈依存の予測変動の99.9%が説明できることを実証しました。
+</p>
+
+<h3>3. ファインチューニング（事後学習）のメカニズムの解明</h3>
+
+<p>
+<strong>正準部分空間仮説（Canonical Subspace Hypothesis）</strong><br>
+事前学習によって獲得された「低次元の予測幾何学（トークン空間の主要な方向）」は、ファインチューニング（SFTなど）を行っても破壊・再構築されず、ほぼそのまま再利用されるという仮説を提唱・実証しました。
+</p>
+
+<p>
+<strong>意義</strong><br>
+異なるタスク（数学のGSM8KやQAのELI5など）でファインチューニングしてモデルの出力が大きく変化しても、土台となる確率変動の空間（部分空間）は70〜90%ほど維持されます。これは「なぜLoRAのような少数のパラメータ更新でLLMの振る舞いを大きく適応させられるのか」という疑問に対し、出力確率の幾何学という側面から明確な裏付けを与えるものです。
+</p>
+    </body>
+</html>
