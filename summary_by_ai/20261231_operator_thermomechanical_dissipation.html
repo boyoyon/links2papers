@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>演算子熱力学的散逸</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.49561v1">演算子熱力学的散逸：四面体方向記憶を持つ連続時間熱力学的に閉じた構成ニューラル演算子</a></center></h1>
+
+<p>
+この論文（Operator Thermomechanical Dissipation: A Continuous-Time Thermodynamically Closed Constitutive Neural Operator with Tetrahedral Directional Memory）の位置づけは、「従来のブラックボックス型や固定時間刻み型の構成則ニューラルネットワーク（NN）の限界を打破し、熱力学的な整合性と連続時間での一貫性をアーキテクチャの構造自体で保証した、工学シミュレーション（有限要素法など）への実装を見据えた軽量・高信頼な神経作用素モデル」です。
+</p>
+
+<p>
+計算固体力学やAIによる材料モデリング（Neural Constitutive Modeling）の文脈において、以下の4つの観点からその位置づけが明確になります。
+</p>
+
+<h3>1. 「ペナルティによる近似」から「計算グラフ構造による厳密な熱力学的閉包」へ</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+物理情報ニューラルネットワーク（PINN）などの多くは、損失関数（Loss）に熱力学法則のペナルティ項を追加することで物理的妥当性を学習させようとしていました。しかし、このアプローチでは未知の負荷経路や推論時に熱力学第二法則（非負の散逸）が破られるリスクが残ります。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+自由エネルギーの厳密な勾配から応力を算出し、塑性・粘性・損傷の発展則に非負の増分と正のゲイン構造を組み込む「作用素熱力学散逸（OTD: Operator Thermomechanical Dissipation）」を提案しました。これにより、学習の収束度合いに依存せず、計算グラフの構造そのものによって熱力学的整合性が100%保証されます。
+</p>
+
+<h3>2. 「固定時間ステップ」から「連続時間一貫性・時間刻み独立性」への拡張</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+既存の再帰型ニューラルネットワーク（GRUなど）を用いた構成則モデルは、学習時の時間刻み（タイムグリッド）に依存しており、時間ステップや初期状態が変わると再学習が必要になり、陽解法有限要素法（Explicit FEM）などのソルバーに組み込む際の障壁となっていました。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+ネットワークの重みを時間離散化から切り離し、連続時間のベクトル場とリターンマップとして定式化しています。これにより、学習済みの固定重みのまま、任意の時刻でのクエリ、時間グリッドの細分化（リファインメント）、途中からの再スタートが可能となり、約1次の時間一貫性（observed order ≈ 0.99）を達成しています。
+</p>
+
+<h3>3. 「ブラックボックス潜在変数」から「正四面体マイクロプレーンによる物理的解釈性」へ</h3>
+
+<p>
+<strong>従来の課題</strong><br>
+従来のデータ駆動型モデルは、内部状態変数がブラックボックス化しており、異方性や履歴依存性、損傷の方向性を物理的に解釈・監査することが困難でした。
+</p>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+古典力学のマイクロプレーン理論と最小2-デザイン（minimal 2-design）の数学的性質を取り入れ、正四面体の4つの単位方向（計52個の内部状態成分）にひずみと履歴を射影しています。これにより、偏差ひずみの二次形式を厳密に再構成しつつ、わずか6,082個という極めて少ないパラメータ数で、引張・せん断・静水圧などのモードに応じた物理的に解釈・監査可能な損傷発展を実現しています。
+</p>
+
+<h3>4. 実工学シミュレーション（陽解法FEM・PBX爆薬など）への橋渡し</h3>
+
+<p>
+<strong>本研究の位置づけ</strong><br>
+単なるベンチマーク上の精度競争（同規模のDeepONetと比較して誤差を約4分の1に低減）にとどまらず、3次元陽解法有限要素法のガウス点ループに実際に組み込んでクローズドループで安定稼働することを実証しています。さらに、高ひずみ速度・多軸負荷・損傷が複雑に絡み合う高分子結合爆薬（PBX）の貫通・過負荷シミュレーション（LS-DYNA）や実験データへの適用を見据えており、「監査可能性（Auditability）」と「計算効率」が求められる実務レベルの工学シミュレーションへの実用的な道筋を示した研究と位置づけられます。
+</p>
+    </body>
+</html>

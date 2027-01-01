@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>強化学習における局所情報からの最適決定の特定</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.49488v1">強化学習における局所情報からの最適決定の特定</a></center></h1>
+
+<p>
+本論文（Identifying Optimal Decisions from Local Information in Reinforcement Learning）は、強化学習（RL）において「現在の参照方策（reference policy）のもとでの局所的な報酬の微分情報（勾配やヘッセ行列など）だけから、将来の最適方策を特定できるのか？」という情報理論的・構造的な限界（決定可観測性：Decision Observability）を解明し、その限界を突破する計画アルゴリズム（Decision Reconstruction: DR）を提案する理論・基礎研究としての位置づけを持ちます。
+</p>
+
+<p>
+これまでの強化学習や関連分野の研究と比較すると、以下の4つの観点からその位置づけが明確になります。
+</p>
+
+<h3>1. 方策勾配法・最適化理論に対する位置づけ</h3>
+
+<p>
+<strong>従来研究の焦点</strong><br>
+方策勾配法（Policy Gradient）やヘッセ行列を用いた2次最適化手法では、「局所的な微分情報をどのように推定し、パラメータをどう更新すれば収束するか（最適化アルゴリズムの設計と収束性）」が主に議論されてきました。
+</p>
+
+<p>
+<strong>本論文の立ち位置</strong><br>
+最適化の更新則そのものではなく、「そもそも観測された局所的な報酬情報に、最適意思決定を特定するのに十分な情報が含まれているか？」という、最適化の前段階にある情報の十分性（識別可能性）を定式化しています。現在の参照方策のもとでは期待報酬に差が出ない行動であっても、将来の方策が改善された後に決定的な差を生む場合、局所的な報酬情報だけではその影響が隠蔽される（報酬誘導型決定盲目性：reward-induced decision blindness）ことを証明しました。
+</p>
+
+<h3>2. 時間的信用割当（Credit Assignment）・制限付きフィードバックに対する位置づけ</h3>
+
+<p>
+<strong>従来研究の焦点</strong><br>
+遅延報酬に対する信用割当や、軌跡全体の集約報酬（aggregate/trajectory feedback）のみが与えられる設定でのサンプル複雑性などが研究されてきました。
+</p>
+
+<p>
+<strong>本論文の立ち位置</strong><br>
+状態自体は完全に観測可能（Full Observability）なマルコフ決定過程（MDP）であっても、「スカラー報酬の局所微分（オラクル）のみ」という観測チャネルの制限によって本質的な情報損失が生じることを示しました。特に、最悪ケースではホライズン \(H\) 次までの高次微分が必要になること、またスカラー報酬のみの適応的クエリでは指数関数的なエピソード数が必要になるのに対し、完全な軌跡（または後述のプローブ）を用いれば多項式オーダーで済むという、観測チャネル間の本質的な分離（サンプル複雑性のギャップ）を明らかにしています。
+</p>
+
+<h3>3. 後継表現（Successor Representations）・報酬なし探索に対する位置づけ</h3>
+
+<p>
+<strong>従来研究の焦点</strong><br>
+後継表現（SR）や後継特徴（Successor Features）、Forward-Backward表現などは、環境ダイナミクス（状態遷移）の予測情報とタスク報酬を分離して学習し、転移学習やゼロショットRLに活用してきました。
+</p>
+
+<p>
+<strong>本論文の立ち位置</strong><br>
+局所的な報酬のヘッセ行列が「訪問確率（visitation）」「報酬に依存しない状態遷移への影響（influence）」「タスク依存の報酬コントラスト（task contrast）」の3つの積に因数分解できることを示しました。そして、タスク報酬のコントラストがゼロに近いことで隠れてしまう「影響（influence）」を抽出するために、中心化された観測プローブ（centered reward probe）を導入しています。これは従来の「報酬シェイピング（Reward Shaping）」のように目的関数自体を書き換えるものではなく、観測チャネルのみに補助報酬を流すことで、タスク目的関数を変えずに2次情報のみで最適解を特定可能にするアプローチです。
+</p>
+
+<h3>4. オフライン強化学習（Offline RL）の実践に対する位置づけ</h3>
+
+<p>
+<strong>従来研究の焦点</strong><br>
+オフラインRLでは、データ分布外（OOD）の行動に対する過大評価を防ぐための保守的手法（CQL, IQLなど）や、経験的モデルに基づく動的計画法（FQIなど）が主流です。
+</p>
+
+<p>
+<strong>本論文の立ち位置</strong><br>
+抽出した「意思決定の影響（influence）」と「現在の参照方策のクリティック（行動価値の差）」を組み合わせ、後ろ向きに将来の改善利得を伝播させて行動スコアを補正する Decision Reconstruction（DR） およびそのニューラル版（Neural DR）を提案しています。これにより、弱いタスクコントラストで割り算をするような不安定な逆演算を避けつつ、17のオフラインタスク（60試行中58試行）で単なる参照クリティックの貪欲法（Neural Greedy）を上回る性能を実証しています。
+まとめ
+本論文は、強化学習における「局所的な報酬シグナルの限界」を微分幾何・多項式表現の観点から厳密に特徴づけた基礎理論論文であると同時に、そこで得られた「報酬非依存の影響度（influence）を用いた将来利得の逆伝播補正」という知見を、スケーラブルなオフラインRLアルゴリズム（Neural DR）へと昇華させた橋渡し的な研究と位置づけられます。
+</p>
+    </body>
+</html>

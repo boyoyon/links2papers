@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ニューラル空間プログラミング</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.50985v1">ニューラル空間プログラミング： 自然言語を生物学的神経系にコンパイルする</a></center></h1>
+
+<p>
+この論文（arXiv:2612.50985v1、タイトル：Neural Space Programming: Compiling Natural Language into Biological Neural Systems）の位置づけは、自然言語から生物学的神経回路（スパイキング神経回路など）の重み・配線そのものを直接コンパイル（生成）し、事前解析・局所編集・モジュール移植まで可能にした新しいパラダイム（Neural Space Programming: NSP）を提案した基礎研究です。
+</p>
+
+<p>
+従来のニューラルネットワーク構築や解釈性研究のギャップを埋める位置づけにあり、具体的には以下の3つの観点から整理できます。
+</p>
+
+<h3>1. 従来のネットワーク構築手法との違い（中間的・革新的アプローチ）</h3>
+
+<p>
+従来の神経回路モデリングや機械学習の手法と比較すると、NSPは「手作業の設計」と「データ駆動のブラックボックス学習」の中間（いいとこ取り）に位置しています。
+
+\[
+\begin{array}{|l|l|l|}
+\hline
+
+\text{手法} & \text{特徴} & \text{課題} \\
+\hline
+
+\text{勾配法・強化学習} & \text{データから多様な振る舞いを} & \text{重みが密で役割が絡み合い、事後の} \\
+\text{（BPTT, PPOなど）} & \text{学習できる。} & \text{解析や再学習なしの修正が困難。} \\
+\text{} & \text{} & \text{生物学的制約下では学習効率が低い。} \\
+\hline
+
+\text{従来のニューラル} & \text{明示的で解釈可能な重みを} & \text{人間が数式やアルゴリズムを} \\
+\text{コンパイラ（NEF, } & \text{生成できる。} & \text{手作業で記述する必要がある。} \\
+\text{Nengo, Tracrなど）} & \text{} & \text{} \\
+\hline
+
+\text{既存の重み空間} & \text{LLMを用いて重みを直接} & \text{静的な離散マッピング（単純なMLP} \\
+\text{プログラミング} & \text{生成する。} & \text{やゲームルールなど）に限定され} \\
+\text{} & \text{} & \text{ていた。} \\
+\hline
+
+\text{NSP} & \text{自然言語の仕様からLLMが配線} & \text{（現状の限界）6脚歩行の精密な運動} \\
+\text{（本論文の提案）} & \text{コードを生成し、連続時間・閉} & \text{制御など、高度に結合した運動ダイナ} \\
+\text{} & \text{ループの生物学的神経回路} & \text{ミクスでは最適化手法との併用が} \\
+\text{} & \text{を自動コンパイルする。} & \text{望ましい。} \\
+\hline
+
+\end{array}
+\]
+</p>
+
+<h3>2. 「解釈可能性（Mechanistic Interpretability）」のパラダイムシフト</h3>
+
+<p>
+これまでの機械学習や計算論的神経科学では、学習済みのブラックボックスなネットワークに対して「事後的なリバースエンジニアリング」を行うのが主流でした。
+</p>
+
+<p>
+本論文は、NSPによって疎（スパース）でモジュール性の高い回路が生成されるため、「シミュレーションを実行する前の静的な重みデータだけ」から、独立したLLMが記憶ニューロンや制御シナプスを92.0%の精度で特定できることを示しました。これにより、事後解析ではなく「設計・監査・保守可能な回路エンジニアリング」へと視点を転換させています。
+</p>
+
+<h3>3. 実践的な価値：「ハードウェアのようなモジュール性」の実現</h3>
+
+<p>
+NSPでコンパイルされた回路は、ソフトウェアのコードやハードウェア部品のように扱える点が大きな特徴です。
+</p>
+
+<p>
+<strong>再学習なしの局所編集</strong><br>
+特定のシナプスを切断したりニューロン活動を入れ替えたりするだけで、他の機能を損なわずに特定の行動（恐怖による一時停止や忌避学習の反転など）だけを書き換えられます。
+</p>
+
+<p>
+<strong>ゼロからの再構築不要な機能追加</strong><br>
+既存の完成したネットワークの重みをわずかに編集するだけで、元の6つの行動を維持したまま新しいルール（持続的な手がかりのみに反応するフィルタリングなど）を追加できます。
+</p>
+
+<p>
+<strong>システム間でのモジュール移植</strong><br>
+異なるLLM（GPT系とGemini系など）が独立して作成したネットワーク間でも、再学習なしで機能モジュール（匂い認識や記憶回路など）を移植できます。
+総じて、本論文は「自然言語を、検査・編集・再利用が可能な生物学的神経回路の直接的なインターフェースにする」という新しい設計思想を確立した研究と言えます。
+</p>
+    </body>
+</html>
