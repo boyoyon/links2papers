@@ -27,22 +27,21 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_from_goal_competence_to_predictive_wm_in_pomdp.html">POMDPにおける目標達成能力から予測世界モデルへ</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_unifying_and_explaining_modern_nn.html">ニューラルフローと演算子分割による現代ニューラルネットワークの統一と説明</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_wsp_as_compilation.html">[WSP] コンパイルとしてのウェイト空間プログラミング</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_beyond_the_sampling_frontier.html">サンプリングの最前線を超えて： 進化論的発見から汎用的な能力へ</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_nn_programming.html">アーキテクチャとモダリティを横断するニューラルネットワークプログラミング</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_synthetic_corpus_callosum.html">合成脳梁： プラトンの鍵と世界のランク予想を超えた生成アフィンリレー</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_canonical_subspace_hypothesis.html">正準部分空間仮説：LLM生成のための持続的な低ランク幾何学</a><br>
-・2026/12/29★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_not_a_lottery_but_lottery.html">Not a Lottery but LOTTERY: 堅牢なマルチビュージオメトリのための局所的に最適化されたトリミング済みタイラー推定器</a><br>
-・2026/12/25 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261225_securing_the_winning_ticket.html">当たりくじの確保：ニューラルネットワークアーキテクチャの学習</a><br>
-・2026/12/26 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261226_transformers_subsume_mlps.html">トランスフォーマーはMLPを包含する：近似率の直接転送</a><br>
-・2026/12/17 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261217_weight_footprints.html">重みフットプリント：データなしでビジョンネットワークを比較する</a><br>
-・2026/12/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_evo4d.html">Evo4D：映像生成のための、見える世界と見えない世界の4D世界のエージェント進化</a><br>
-・2026/12/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_rl_can_be_unscrambled.html">RLは解読可能： LLMチェックポイントが、実際に何が報酬として与えられたかを明らかにする</a><br>
-・2026/12/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_implicit_thompson_sampling.html">想像報酬による暗黙的トンプソンサンプリング</a><br>
-・2026/12/28 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261228_molecular_dynamics.html">化学空間全体にわたる普遍的なハミルトニアンフローマップを用いた分子動力学</a><br>
-・2026/12/26 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261226_grand_challenge_of_neuro_ai.html">ニューロAIの壮大な挑戦：脳、心、そして思考する機械に対する人間の理解</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_operator_thermomechanical_dissipation.html">演算子熱力学的散逸：四面体方向記憶を持つ連続時間熱力学的に閉じた構成ニューラル演算子</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_neural_space_programming.html">ニューラル空間プログラミング： 自然言語を生物学的神経系にコンパイルする</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_peacodec.html">Peacodec：AIによる自動圧縮器の検出</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_fighting_goodharts_law.html">グッドハートの法則に挑む： AIにおける汎化の驚きを測定する</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_gnn.html">GNN：深層における補間</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_identifying_optimal_decisions.html">強化学習における局所情報からの最適決定の特定</a><br>
+・2026/02/05★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260205_ripples_precede_insight.html">右海馬における洞察に先行する波紋</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_from_goal_competence_to_predictive_wm_in_pomdp.html">POMDPにおける目標達成能力から予測世界モデルへ</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_unifying_and_explaining_modern_nn.html">ニューラルフローと演算子分割による現代ニューラルネットワークの統一と説明</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_wsp_as_compilation.html">[WSP] コンパイルとしてのウェイト空間プログラミング</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_beyond_the_sampling_frontier.html">サンプリングの最前線を超えて： 進化論的発見から汎用的な能力へ</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_nn_programming.html">アーキテクチャとモダリティを横断するニューラルネットワークプログラミング</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_synthetic_corpus_callosum.html">合成脳梁： プラトンの鍵と世界のランク予想を超えた生成アフィンリレー</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_canonical_subspace_hypothesis.html">正準部分空間仮説：LLM生成のための持続的な低ランク幾何学</a><br>
+・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_not_a_lottery_but_lottery.html">Not a Lottery but LOTTERY: 堅牢なマルチビュージオメトリのための局所的に最適化されたトリミング済みタイラー推定器</a><br>
 　：
 </p>
 <br>
