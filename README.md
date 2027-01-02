@@ -27,21 +27,17 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_operator_thermomechanical_dissipation.html">演算子熱力学的散逸：四面体方向記憶を持つ連続時間熱力学的に閉じた構成ニューラル演算子</a><br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_neural_space_programming.html">ニューラル空間プログラミング： 自然言語を生物学的神経系にコンパイルする</a><br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_peacodec.html">Peacodec：AIによる自動圧縮器の検出</a><br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_fighting_goodharts_law.html">グッドハートの法則に挑む： AIにおける汎化の驚きを測定する</a><br>
-・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_gnn.html">GNN：深層における補間</a><br>
-・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_identifying_optimal_decisions.html">強化学習における局所情報からの最適決定の特定</a><br>
-・2026/02/05★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260205_ripples_precede_insight.html">右海馬における洞察に先行する波紋</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_from_goal_competence_to_predictive_wm_in_pomdp.html">POMDPにおける目標達成能力から予測世界モデルへ</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_unifying_and_explaining_modern_nn.html">ニューラルフローと演算子分割による現代ニューラルネットワークの統一と説明</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_wsp_as_compilation.html">[WSP] コンパイルとしてのウェイト空間プログラミング</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_beyond_the_sampling_frontier.html">サンプリングの最前線を超えて： 進化論的発見から汎用的な能力へ</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_nn_programming.html">アーキテクチャとモダリティを横断するニューラルネットワークプログラミング</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_synthetic_corpus_callosum.html">合成脳梁： プラトンの鍵と世界のランク予想を超えた生成アフィンリレー</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_canonical_subspace_hypothesis.html">正準部分空間仮説：LLM生成のための持続的な低ランク幾何学</a><br>
-・2026/12/29 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261229_not_a_lottery_but_lottery.html">Not a Lottery but LOTTERY: 堅牢なマルチビュージオメトリのための局所的に最適化されたトリミング済みタイラー推定器</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/20261231_agentic_data_quality_control.html">地理空間における現場観測時系列データに対する、エージェント型品質管理</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/20261231_superhuman_ai_for_real_world_multiplayer_poker.html">現実世界のマルチプレイヤーポーカーのための超人的AI</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/20261230_revisiting_universal_online_convex_optimization.html">ユニバーサルオンライン凸最適化の再検討</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/20261230_aster.html">ASTER：ビデオワールドシミュレーターのためのインタラクション事前トレーニング</a><br>
+・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_operator_thermomechanical_dissipation.html">演算子熱力学的散逸：四面体方向記憶を持つ連続時間熱力学的に閉じた構成ニューラル演算子</a><br>
+・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_neural_space_programming.html">ニューラル空間プログラミング： 自然言語を生物学的神経系にコンパイルする</a><br>
+・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_peacodec.html">Peacodec：AIによる自動圧縮器の検出</a><br>
+・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_fighting_goodharts_law.html">グッドハートの法則に挑む： AIにおける汎化の驚きを測定する</a><br>
+・2026/12/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_gnn.html">GNN：深層における補間</a><br>
+・2026/12/30 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_identifying_optimal_decisions.html">強化学習における局所情報からの最適決定の特定</a><br>
+・2026/02/05 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20260205_ripples_precede_insight.html">右海馬における洞察に先行する波紋</a><br>
 　：
 </p>
 <br>
