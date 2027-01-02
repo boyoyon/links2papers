@@ -27,10 +27,10 @@
 </p>
 <p>
 ★：追加・変更項目<br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/20261231_agentic_data_quality_control.html">地理空間における現場観測時系列データに対する、エージェント型品質管理</a><br>
-・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/20261231_superhuman_ai_for_real_world_multiplayer_poker.html">現実世界のマルチプレイヤーポーカーのための超人的AI</a><br>
-・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/20261230_revisiting_universal_online_convex_optimization.html">ユニバーサルオンライン凸最適化の再検討</a><br>
-・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/20261230_aster.html">ASTER：ビデオワールドシミュレーターのためのインタラクション事前トレーニング</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_agentic_data_quality_control.html">地理空間における現場観測時系列データに対する、エージェント型品質管理</a><br>
+・2026/12/31★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_superhuman_ai_for_real_world_multiplayer_poker.html">現実世界のマルチプレイヤーポーカーのための超人的AI</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_revisiting_universal_online_convex_optimization.html">ユニバーサルオンライン凸最適化の再検討</a><br>
+・2026/12/30★ <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261230_aster.html">ASTER：ビデオワールドシミュレーターのためのインタラクション事前トレーニング</a><br>
 ・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_operator_thermomechanical_dissipation.html">演算子熱力学的散逸：四面体方向記憶を持つ連続時間熱力学的に閉じた構成ニューラル演算子</a><br>
 ・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_neural_space_programming.html">ニューラル空間プログラミング： 自然言語を生物学的神経系にコンパイルする</a><br>
 ・2026/12/31 <a href="https://boyoyon.github.io/links2papers/summary_by_ai/20261231_peacodec.html">Peacodec：AIによる自動圧縮器の検出</a><br>
