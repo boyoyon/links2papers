@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+        <meta charset="utf-8" />
+        <title>ユニバーサルオンライン凸最適化の再検討</title>
+        <style type="text/css">
+            p
+            {
+                padding-left: 2em;
+            }
+           .margin-abstract {
+               margin-left: 60px; /* 左マージンを広くする */
+               margin-right: 60px; /* 右マージンを広くする */
+           }
+        </style>
+    <style>
+        .styleRef { 
+            text-indent: -40px; /* 最初の行の字下げを逆方向に */
+            margin-left: 10px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+    <style>
+        .styleBullet { 
+            text-indent: -20px; /* 最初の行の字下げを逆方向に */
+            margin-left: 30px; /* 2行目以降の字下げを調整 */
+            ul {
+                  list-style-type: none; /* 箇条書き記号を非表示 */
+                  padding-left: 40px; /* 全体の左余白 */
+            }
+            li {
+            }
+        }
+    </style>
+<style>
+.container {
+  display: flex;
+  flex-wrap: wrap;
+}
+.column {
+  flex: 0.50%; /* 幅を50%に設定して2列に */
+  box-sizing: border-box;
+  padding: 10px;
+}
+</style>
+
+    </head>
+    <body>
+        <h1><center><a href="https://arxiv.org/html/2612.49342v1">ユニバーサルオンライン凸最適化の再検討</a></center></h1>
+
+<p>
+この論文（『Revisiting Universal Online Convex Optimization』）の位置づけは、オンライン凸最適化（OCO）における「普遍的（Universal）アルゴリズムの設計パラダイムを、従来の複数エキスパートによるアンサンブル構造から単一学習者（Single Learner）へと刷新した画期的な研究」です。
+</p>
+
+<h3>1. 従来の常識と課題（2層オンラインアンサンブル）</h3>
+
+<p>
+損失関数の性質（一般凸、指数凹、強凸）やその曲率パラメータが事前に分からない状況で、それぞれの最適なリグレット（後悔）を達成する「普遍的OCO」は、これまで2層のオンラインアンサンブル（Online Ensemble）フレームワークに依存してきました。
+</p>
+
+<p>
+<strong>手法</strong><br>
+異なる設定や学習率を持つ \(O(\log T)\) 個の「エキスパート」を並列に走らせ、メタアルゴリズムでそれらの出力を統合する。
+</p>
+
+<p>
+<strong>課題</strong><br>
+複数のエキスパートを維持するため計算コストが高く、「普遍性を達成するには複数エキスパートの維持が避けられないコストである」と広く考えられていました。
+</p>
+
+<h3>2. 先行する「単一学習者」アプローチの限界</h3>
+
+<p>
+アンサンブルを使わずに単一の学習者で普遍性を目指す試みも一部ありましたが、理論的な最適性やカバー範囲に限界がありました。
+</p>
+
+<p>
+<strong>Cutkosky & Orabona (2018)</strong><br>
+単一ベース学習者で強凸性に適応する手法を提案しましたが、強凸関数に対するリグレットが \(O(\log^2 T)\) と準最適（最適は \(O(\log T)\)）にとどまり、一般凸関数でも対数因子が余分にかかりました。
+</p>
+
+<p>
+<strong>Asgari (2026)</strong><br>
+持ち上げられた領域（lifted domain）を用いて単一学習者で一般凸と強凸に最適適応しましたが、指数凹（exp-concave）関数に対する対数リグレット保証がありませんでした（また一般凸用には別途OGDの反復列を組み合わせていました）。
+</p>
+
+<h3>3. 本論文のブレイクスルーと貢献</h3>
+
+<p>
+本論文は、上記の限界をすべて突破し、「単一のベース学習者のみ」で3種類の凸関数すべてに対してミニマックス最適なリグレットを同時に達成しました。
+</p>
+
+<p>
+<strong>3大クラスすべてで最適リグレットを達成</strong><br>
+一般凸で \(O(\sqrt{T})\)、指数凹で \(O(d \log T)\)、強凸で \(O(\log T)\) という理論限界のバウンドを、複数エキスパートなしで実現しました。
+</p>
+
+<p>
+<strong>技術的ブレイクスルー（持ち上げられた領域＋並列和）</strong><br>
+決定変数と学習率を同時最適化する「持ち上げられた領域（lifted domain）」を導入し、指数凹用と強凸用の2次正則化項を「並列和（parallel sum）」で結合することで、事前の関数特定なしに両方の曲率に適応させることに成功しました。さらにユークリッド正則化項の重みも同時最適化することで、別個のOGDなしで一般凸の最適レートも達成しています。
+</p>
+
+<p>
+<strong>完全なパラメータフリー化</strong><br>
+時間ホライズン \(T\)、曲率パラメータ、領域の直径 \(D\)、勾配の上界 \(G\) の事前知識を一切必要としないパラメータフリー版へと拡張しています。
+</p>
+
+<h3>まとめ</h3>
+
+<p>
+「普遍的オンライン学習＝複数エキスパートのアンサンブル」という長年の前提を覆し、単一学習者による新しい設計基盤を確立した論文と位置づけられます。
+</p>
+    </body>
+</html>
